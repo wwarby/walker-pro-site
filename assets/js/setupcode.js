@@ -44,7 +44,10 @@ export function encode(settings, setupKeys) {
     if (!(property in settings)) continue;
     const value = settings[property];
     bytes.push(key);
-    const number = type === "boolean" ? (value ? 1 : 0) : type === "tenths" ? Math.round(Number(value) * 10) : Number(value);
+    const number = type === "boolean" ? (value ? 1 : 0)
+      : type === "tenths" ? Math.round(Number(value) * 10)
+      : type === "coordinate" ? Math.round((Number(value) + 180) * 100000)
+      : Number(value);
     varint(number, bytes);
   }
   bytes.push(crc8(bytes));
@@ -78,7 +81,10 @@ export function decode(code, setupKeys) {
     }
     const known = byKey.get(key);
     if (known) {
-      settings[known.property] = known.type === "boolean" ? value !== 0 : known.type === "tenths" ? value / 10 : value;
+      settings[known.property] = known.type === "boolean" ? value !== 0
+        : known.type === "tenths" ? value / 10
+        : known.type === "coordinate" ? Math.round((value / 100000 - 180) * 100000) / 100000
+        : value;
     }
   }
   return settings;

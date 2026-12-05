@@ -725,7 +725,418 @@
    "icon": "gps",
    "badge": "",
    "units": 0,
+   "template": "Cloudy"
+  },
+  {
+   "id": 67,
+   "key": "SUN_NEXT",
+   "name": "Next sunrise or sunset",
+   "label": "SUN",
+   "group": "Time",
+   "icon": "horizon",
+   "badge": "",
+   "units": 0,
+   "template": "12:59pm"
+  },
+  {
+   "id": 68,
+   "key": "DAYLIGHT_LEFT",
+   "name": "Daylight left (time to sunset)",
+   "label": "DAYLIGHT",
+   "group": "Time",
+   "icon": "sun",
+   "badge": "",
+   "units": 0,
+   "template": "88:88"
+  },
+  {
+   "id": 69,
+   "key": "DISTANCE_LEFT",
+   "name": "Distance left to target",
+   "label": "TO TARGET",
+   "group": "Distance and pace",
+   "icon": "route",
+   "badge": "goal",
+   "units": 1,
+   "template": "88.88"
+  },
+  {
+   "id": 70,
+   "key": "TIME_LEFT",
+   "name": "Time left to target (at moving pace)",
+   "label": "TIME LEFT",
+   "group": "Distance and pace",
+   "icon": "hourglass",
+   "badge": "goal",
+   "units": 0,
+   "template": "8:88:88"
+  },
+  {
+   "id": 71,
+   "key": "ETA_TARGET",
+   "name": "Arrival time at target",
+   "label": "ETA",
+   "group": "Distance and pace",
+   "icon": "clock",
+   "badge": "goal",
+   "units": 0,
+   "template": "12:59pm"
+  },
+  {
+   "id": 72,
+   "key": "REQUIRED_PACE",
+   "name": "Pace needed for target time",
+   "label": "REQ PACE",
+   "group": "Distance and pace",
+   "icon": "pace",
+   "badge": "goal",
+   "units": 2,
+   "template": "88:88"
+  },
+  {
+   "id": 73,
+   "key": "TIME_ABOVE_ZONE",
+   "name": "Time above a set heart rate zone",
+   "label": "ABOVE ZONE",
+   "group": "Heart",
+   "icon": "zones",
+   "badge": "up",
+   "units": 0,
+   "template": "8:88:88"
+  },
+  {
+   "id": 74,
+   "key": "HEIGHT_TO_SUMMIT",
+   "name": "Height left to summit",
+   "label": "TO SUMMIT",
+   "group": "Elevation and climbing",
+   "icon": "summit",
+   "badge": "",
+   "units": 4,
    "template": "8888"
+  },
+  {
+   "id": 75,
+   "key": "ASCENT_LEFT",
+   "name": "Ascent left to target",
+   "label": "ASC LEFT",
+   "group": "Elevation and climbing",
+   "icon": "ascent",
+   "badge": "goal",
+   "units": 4,
+   "template": "8888"
+  },
+  {
+   "id": 76,
+   "key": "TIME_TO_SUMMIT",
+   "name": "Time to summit at current climb rate",
+   "label": "SUMMIT IN",
+   "group": "Elevation and climbing",
+   "icon": "summit",
+   "badge": "rate",
+   "units": 0,
+   "template": "8:88:88"
+  },
+  {
+   "id": 77,
+   "key": "NAISMITH_LEFT",
+   "name": "Naismith time left (walking time for distance and climb left)",
+   "label": "NAISMITH",
+   "group": "Elevation and climbing",
+   "icon": "hourglass",
+   "badge": "up",
+   "units": 0,
+   "template": "8:88:88"
+  },
+  {
+   "id": 78,
+   "key": "DIST_TO_DEST",
+   "name": "Distance to destination",
+   "label": "TO DEST",
+   "group": "Navigation",
+   "icon": "pin",
+   "badge": "",
+   "units": 1,
+   "template": "88.88"
+  },
+  {
+   "id": 79,
+   "key": "DIST_TO_NEXT",
+   "name": "Distance to next point",
+   "label": "TO NEXT",
+   "group": "Navigation",
+   "icon": "pin",
+   "badge": "next",
+   "units": 1,
+   "template": "88.88"
+  },
+  {
+   "id": 80,
+   "key": "ETA_DEST",
+   "name": "Arrival time at destination",
+   "label": "ETA DEST",
+   "group": "Navigation",
+   "icon": "clock",
+   "badge": "route",
+   "units": 0,
+   "template": "12:59pm"
+  },
+  {
+   "id": 81,
+   "key": "TIME_TO_DEST",
+   "name": "Time to destination (at moving pace)",
+   "label": "DEST IN",
+   "group": "Navigation",
+   "icon": "hourglass",
+   "badge": "route",
+   "units": 0,
+   "template": "8:88:88"
+  },
+  {
+   "id": 82,
+   "key": "HEIGHT_TO_DEST",
+   "name": "Height to destination",
+   "label": "DEST ELEV",
+   "group": "Navigation",
+   "icon": "mountain",
+   "badge": "route",
+   "units": 4,
+   "template": "-88.8"
+  },
+  {
+   "id": 83,
+   "key": "OFF_COURSE",
+   "name": "Off-course distance",
+   "label": "OFF COURSE",
+   "group": "Navigation",
+   "icon": "offcourse",
+   "badge": "",
+   "units": 1,
+   "template": "88.88"
+  },
+  {
+   "id": 84,
+   "key": "HEADING",
+   "name": "Heading",
+   "label": "HEADING",
+   "group": "Navigation",
+   "icon": "compass",
+   "badge": "",
+   "units": 0,
+   "template": "NNW 359"
+  },
+  {
+   "id": 85,
+   "key": "DIST_FROM_START",
+   "name": "Distance from start (straight line)",
+   "label": "FROM START",
+   "group": "Navigation",
+   "icon": "home",
+   "badge": "",
+   "units": 1,
+   "template": "88.88"
+  },
+  {
+   "id": 86,
+   "key": "DIR_TO_START",
+   "name": "Direction to start (compass bearing)",
+   "label": "TO START",
+   "group": "Navigation",
+   "icon": "home",
+   "badge": "dir",
+   "units": 0,
+   "template": "NNW 359"
+  },
+  {
+   "id": 87,
+   "key": "WAYPOINT",
+   "name": "Distance to your waypoint",
+   "label": "WAYPOINT",
+   "group": "Navigation",
+   "icon": "flag",
+   "badge": "route",
+   "units": 1,
+   "template": "88.88"
+  },
+  {
+   "id": 88,
+   "key": "OS_GRID",
+   "name": "OS grid reference (Great Britain)",
+   "label": "OS GRID",
+   "group": "Position",
+   "icon": "grid",
+   "badge": "",
+   "units": 0,
+   "template": "SK 8888 8888"
+  },
+  {
+   "id": 89,
+   "key": "IRISH_GRID",
+   "name": "Irish grid reference",
+   "label": "IRISH GRID",
+   "group": "Position",
+   "icon": "grid",
+   "badge": "ie",
+   "units": 0,
+   "template": "SK 8888 8888"
+  },
+  {
+   "id": 90,
+   "key": "UTM",
+   "name": "UTM",
+   "label": "UTM",
+   "group": "Position",
+   "icon": "grid",
+   "badge": "utm",
+   "units": 0,
+   "template": "30U 888888 8888888"
+  },
+  {
+   "id": 91,
+   "key": "MGRS",
+   "name": "MGRS",
+   "label": "MGRS",
+   "group": "Position",
+   "icon": "grid",
+   "badge": "mgrs",
+   "units": 0,
+   "template": "30U WB 8888 8888"
+  },
+  {
+   "id": 92,
+   "key": "LAT_LON",
+   "name": "Latitude and longitude",
+   "label": "LAT LON",
+   "group": "Position",
+   "icon": "globe",
+   "badge": "",
+   "units": 0,
+   "template": "-88.88888 -188.88888"
+  },
+  {
+   "id": 93,
+   "key": "GPS_ACCURACY",
+   "name": "GPS accuracy",
+   "label": "GPS ACC",
+   "group": "Position",
+   "icon": "crosshair",
+   "badge": "",
+   "units": 0,
+   "template": "Cloudy"
+  },
+  {
+   "id": 94,
+   "key": "TEMPERATURE",
+   "name": "Temperature (watch sensor)",
+   "label": "TEMP",
+   "group": "Environment",
+   "icon": "thermo",
+   "badge": "",
+   "units": 0,
+   "template": "-88\u00b0"
+  },
+  {
+   "id": 95,
+   "key": "PRESSURE",
+   "name": "Sea level pressure",
+   "label": "PRESSURE",
+   "group": "Environment",
+   "icon": "barometer",
+   "badge": "",
+   "units": 8,
+   "template": "8888"
+  },
+  {
+   "id": 96,
+   "key": "PRESSURE_TREND",
+   "name": "Pressure change over 3 hours (! warns of a storm)",
+   "label": "TREND",
+   "group": "Environment",
+   "icon": "barometer",
+   "badge": "rate",
+   "units": 0,
+   "template": "-88.8!"
+  },
+  {
+   "id": 97,
+   "key": "WEATHER_TEMP",
+   "name": "Weather temperature (from your phone)",
+   "label": "WEATHER",
+   "group": "Environment",
+   "icon": "thermo",
+   "badge": "cloud",
+   "units": 0,
+   "template": "-88\u00b0",
+   "needs": "weather"
+  },
+  {
+   "id": 98,
+   "key": "WEATHER",
+   "name": "Weather conditions (from your phone)",
+   "label": "WEATHER",
+   "group": "Environment",
+   "icon": "cloud",
+   "badge": "",
+   "units": 0,
+   "template": "Cloudy",
+   "needs": "weather"
+  },
+  {
+   "id": 99,
+   "key": "WIND",
+   "name": "Wind speed and direction (from your phone)",
+   "label": "WIND",
+   "group": "Environment",
+   "icon": "wind",
+   "badge": "",
+   "units": 0,
+   "template": "88 NNW",
+   "needs": "weather"
+  },
+  {
+   "id": 100,
+   "key": "RAIN_CHANCE",
+   "name": "Chance of rain (from your phone)",
+   "label": "RAIN",
+   "group": "Environment",
+   "icon": "rain",
+   "badge": "",
+   "units": 6,
+   "template": "888",
+   "needs": "weather"
+  },
+  {
+   "id": 101,
+   "key": "BATTERY_DAYS",
+   "name": "Battery days left",
+   "label": "BATT DAYS",
+   "group": "Device",
+   "icon": "battery",
+   "badge": "week",
+   "units": 0,
+   "template": "88.8"
+  },
+  {
+   "id": 102,
+   "key": "PHONE",
+   "name": "Phone connection",
+   "label": "PHONE",
+   "group": "Device",
+   "icon": "phone",
+   "badge": "",
+   "units": 0,
+   "template": "Cloudy"
+  },
+  {
+   "id": 103,
+   "key": "NOTIFICATIONS",
+   "name": "Notifications",
+   "label": "NOTIFS",
+   "group": "Device",
+   "icon": "bell",
+   "badge": "",
+   "units": 0,
+   "template": "888"
   }
  ],
  "layouts": [
@@ -1033,6 +1444,50 @@
    "default": 0
   }
  ],
+ "targets": [
+  {
+   "property": "distanceTarget",
+   "type": "tenths",
+   "name": "Target distance (km or miles)",
+   "default": 0
+  },
+  {
+   "property": "timeTarget",
+   "type": "number",
+   "name": "Target time (minutes, for the pace needed)",
+   "default": 0
+  },
+  {
+   "property": "summitElevation",
+   "type": "number",
+   "name": "Summit elevation (m or ft)",
+   "default": 0
+  },
+  {
+   "property": "ascentTarget",
+   "type": "number",
+   "name": "Target ascent (m or ft)",
+   "default": 0
+  },
+  {
+   "property": "zoneThreshold",
+   "type": "number",
+   "name": "Heart rate zone for time above zone",
+   "default": 3
+  },
+  {
+   "property": "waypointLat",
+   "type": "coordinate",
+   "name": "Waypoint latitude (decimal degrees)",
+   "default": 0
+  },
+  {
+   "property": "waypointLon",
+   "type": "coordinate",
+   "name": "Waypoint longitude (decimal degrees)",
+   "default": 0
+  }
+ ],
  "setupKeys": [
   {
    "key": 0,
@@ -1198,6 +1653,41 @@
    "key": 46,
    "property": "ring2Goal",
    "type": "tenths"
+  },
+  {
+   "key": 47,
+   "property": "distanceTarget",
+   "type": "tenths"
+  },
+  {
+   "key": 48,
+   "property": "timeTarget",
+   "type": "number"
+  },
+  {
+   "key": 49,
+   "property": "summitElevation",
+   "type": "number"
+  },
+  {
+   "key": 50,
+   "property": "ascentTarget",
+   "type": "number"
+  },
+  {
+   "key": 51,
+   "property": "zoneThreshold",
+   "type": "number"
+  },
+  {
+   "key": 52,
+   "property": "waypointLat",
+   "type": "coordinate"
+  },
+  {
+   "key": 53,
+   "property": "waypointLon",
+   "type": "coordinate"
   }
  ],
  "defaults": {

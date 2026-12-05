@@ -241,18 +241,28 @@ export function renderWatch(o) {
       const labelLeft = cx - halfChord(farEdge(labelY, labelCap)) + margin / 2;
       const labelRight = cx - margin / 2 - (centre ? W * 0.0625 : 0);
       const labelIcon = Math.round(W * (round ? 0.065 : 0.055));
+      // With icons on everywhere, the icon sits beside the label; the label shrinks to make room, then the
+      // icon goes, and a label too long for any room is left out (as on the watch)
       outerFields.forEach((f, i) => {
         if (!f) return;
         const x = i === 0 ? columnX : W - columnX;
-        const icon = (iconMode === 1 || iconMode === 2) && iconFile(f);
-        if (icon && labelY - labelIcon / 2 >= b.top && labelY + labelIcon / 2 <= valueY - valueCap * 0.55) {
-          image(icon, x - labelIcon / 2, labelY - labelIcon / 2, labelIcon);
-        } else {
-          const half = textWidth(f.label, labelSize, 500) / 2;
-          if (half * 2 <= labelRight - labelLeft) {
-            const left = Math.min(Math.max(columnX, labelLeft + half), labelRight - half);
-            text(i === 0 ? left : W - left, labelY, labelSize, f.label, "middle", COLORS.label, 500);
-          }
+        const room = labelRight - labelLeft;
+        let icon = (iconMode === 1 || iconMode === 2) && iconFile(f);
+        if (icon && !(labelY - labelIcon / 2 >= b.top && labelY + labelIcon / 2 <= valueY - valueCap * 0.55)) icon = null;
+        let iconSpace = icon ? labelIcon + margin / 2 : 0;
+        let sizeNow = fit(f.label, labelSize, room - iconSpace, 500);
+        if (icon && sizeNow < labelSize * 0.6) {
+          icon = null;
+          iconSpace = 0;
+          sizeNow = fit(f.label, labelSize, room, 500);
+        }
+        const width = textWidth(f.label, sizeNow, 500);
+        if (iconSpace + width <= room) {
+          const total = iconSpace + width;
+          let left = Math.min(Math.max(columnX - total / 2, labelLeft), labelRight - total);
+          if (i === 1) left = W - left - total;
+          if (icon) image(icon, left, labelY - labelIcon / 2, labelIcon);
+          text(left + iconSpace, labelY, sizeNow, f.label, "start", COLORS.label, 500);
         }
         text(x, valueY, size, value(f), "middle");
       });

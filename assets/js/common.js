@@ -34,6 +34,7 @@ export function defaultSettings(catalogue) {
     showHrZone: false,
     units: 0,
     icons: 0,
+    ...Object.fromEntries((catalogue.targets || []).map((t) => [t.property, t.default])),
     ...catalogue.defaults,
   };
 }

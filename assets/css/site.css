@@ -257,6 +257,10 @@ dialog.picker::backdrop { background: rgba(0, 0, 0, 0.65); backdrop-filter: blur
 .picker h3 { color: var(--muted); font-size: 0.78rem; letter-spacing: 0.1em; text-transform: uppercase; margin: 18px 0 8px; }
 .picker .options { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 8px; }
 .picker .option { display: flex; align-items: center; gap: 10px; text-align: left; cursor: pointer; background: var(--surface-2); color: var(--text); border: 1px solid var(--line); border-radius: 10px; padding: 9px 12px; font: inherit; font-size: 0.93rem; }
+.picker .option.unavailable { opacity: 0.55; }
+.picker .option small { display: block; color: var(--muted); font-size: 0.78rem; margin-top: 2px; }
+.field-chip sup { color: var(--muted); margin-left: 2px; }
+.field-note { font-size: 0.85rem; margin-top: 14px; }
 .picker .option:hover, .picker .option:focus { border-color: var(--accent); outline: none; }
 .picker .option.current { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, var(--surface-2)); }
 .picker .option img { width: 24px; height: 24px; flex: none; }

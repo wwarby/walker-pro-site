@@ -142,6 +142,33 @@ for (const b of catalogue.progressBars) {
   });
 }
 
+// ---------- Targets ----------
+
+$("#targets").innerHTML = catalogue.targets
+  .map(
+    (t) => `<div class="field-row"><label for="target-${t.property}">${esc(t.name)}</label>
+      <input type="number" id="target-${t.property}" step="any" inputmode="decimal"
+        ${t.type === "coordinate" ? 'min="-180" max="180" placeholder="e.g. 53.38123"' : 'min="0" max="100000"'}></div>`,
+  )
+  .join("");
+
+function syncTargets() {
+  for (const t of catalogue.targets) {
+    const value = settings[t.property];
+    $(`#target-${t.property}`).value = value ? String(value) : "";
+  }
+}
+
+for (const t of catalogue.targets) {
+  $(`#target-${t.property}`).addEventListener("input", (e) => {
+    const value = Number(e.target.value);
+    const limit = t.type === "coordinate" ? 180 : 100000;
+    const ok = e.target.value !== "" && Number.isFinite(value) && Math.abs(value) <= limit && (t.type === "coordinate" || value >= 0);
+    settings[t.property] = ok ? (t.type === "number" ? Math.round(value) : value) : t.default;
+    render();
+  });
+}
+
 // ---------- Field picker ----------
 
 const picker = $("#picker");
@@ -151,11 +178,18 @@ function metric() {
   return settings.units === 2 ? false : settings.units === 1 ? true : !/^en-US$/i.test(navigator.language);
 }
 
+// Why a field shows "--" on the chosen watch, or null when it works there
+function unavailable(f) {
+  if (f?.needs === "weather" && !device.weather) return "Not on this watch: it's too old for phone weather";
+  return null;
+}
+
 function fieldOption(f, current) {
   const sample = f ? formatValue(f.key, metric()) : "";
-  return `<button type="button" class="option${current ? " current" : ""}" data-id="${f ? f.id : 0}">
+  const why = unavailable(f);
+  return `<button type="button" class="option${current ? " current" : ""}${why ? " unavailable" : ""}" data-id="${f ? f.id : 0}"${why ? ` title="${why}"` : ""}>
     ${f ? `<img src="${iconBase}${iconFile(f)}" alt="" width="24" height="24">` : `<span style="width:24px"></span>`}
-    <span>${f ? f.name : "Nothing"}</span><span class="sample">${sample}</span></button>`;
+    <span>${f ? f.name : "Nothing"}${why ? `<small>${why}</small>` : ""}</span><span class="sample">${why ? "--" : sample}</span></button>`;
 }
 
 function fillPicker(filter = "") {
@@ -305,6 +339,7 @@ $("#reset").addEventListener("click", () => {
   for (const id of ["icons", "units", "paceAveraging", "hrAveraging"]) $(`#${id}`).value = String(settings[id]);
   $("#showHrZone").value = "0";
   syncBars();
+  syncTargets();
   render();
   toast("Back to Walker's screen");
 });
@@ -318,6 +353,7 @@ $("#load").addEventListener("click", () => {
   for (const id of ["icons", "units", "paceAveraging", "hrAveraging"]) $(`#${id}`).value = String(settings[id]);
   $("#showHrZone").value = settings.showHrZone ? "1" : "0";
   syncBars();
+  syncTargets();
   $("#import-result").textContent = "Loaded. Your screen is shown on the left.";
   render();
 });
@@ -343,5 +379,6 @@ function render() {
 }
 
 syncBars();
+syncTargets();
 render();
 if (linked) toast("Screen loaded from your link");
