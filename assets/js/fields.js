@@ -73,6 +73,44 @@ const SAMPLE = {
   GRADE: { text: "+8" },
   BATTERY: { text: "75" },
   GPS: { text: "Good" },
+  // Phase 2, on Kinder Scout heading for Kinder Low, with a 12 km target in 4 hours
+  SUN_NEXT: { clock: [16, 2] },
+  DAYLIGHT_LEFT: { ms: 6660000 },
+  DISTANCE_LEFT: { metres: 8910 },
+  TIME_LEFT: { ms: 3743000 },
+  ETA_TARGET: { clock: [15, 13] },
+  REQUIRED_PACE: { pace: 0.7189 },
+  TIME_ABOVE_ZONE: { ms: 410000 },
+  HEIGHT_TO_SUMMIT: { elevation: 221 },
+  ASCENT_LEFT: { elevation: 214 },
+  TIME_TO_SUMMIT: { ms: 1973000 },
+  NAISMITH_LEFT: { ms: 3311000 },
+  DIST_TO_DEST: { metres: 4120 },
+  DIST_TO_NEXT: { metres: 380 },
+  ETA_DEST: { clock: [14, 40] },
+  TIME_TO_DEST: { ms: 1731000 },
+  HEIGHT_TO_DEST: { elevation: 221, signed: true },
+  OFF_COURSE: { metres: 12 },
+  HEADING: { text: "NE 46" },
+  DIST_FROM_START: { metres: 2970 },
+  DIR_TO_START: { text: "ESE 113" },
+  WAYPOINT: { metres: 1540 },
+  OS_GRID: { text: "SK 0833 8716" },
+  IRISH_GRID: { text: "--" },
+  UTM: { text: "30U 574756 5915269" },
+  MGRS: { text: "30U WE 7475 1526" },
+  LAT_LON: { text: "53.38123 -1.87612" },
+  GPS_ACCURACY: { text: "Good" },
+  TEMPERATURE: { text: "12°" },
+  PRESSURE: { pressure: 101320 },
+  PRESSURE_TREND: { pressureChange: -160 },
+  WEATHER_TEMP: { text: "9°" },
+  WEATHER: { text: "Cloudy" },
+  WIND: { wind: 5.2, from: "SW" },
+  RAIN_CHANCE: { text: "30" },
+  BATTERY_DAYS: { text: "6.5" },
+  PHONE: { text: "On" },
+  NOTIFICATIONS: { text: "2" },
 };
 
 function duration(ms, short) {
@@ -106,7 +144,16 @@ export function formatValue(key, metric, clock24 = true) {
   if (s.metres != null) return decimal(s.metres / (metric ? KM : MILE));
   if (s.pace != null) return duration(((metric ? KM : MILE) / s.pace) * 1000, true);
   if (s.speed != null) return ((s.speed * 3.6) / (metric ? 1 : 1.609344)).toFixed(1);
-  if (s.elevation != null) return String(Math.round(metric ? s.elevation : s.elevation / FOOT));
+  if (s.elevation != null) {
+    const value = Math.round(metric ? s.elevation : s.elevation / FOOT);
+    return s.signed && value > 0 ? `+${value}` : String(value);
+  }
+  if (s.pressure != null) return metric ? String(Math.round(s.pressure / 100)) : (s.pressure / 3386.389).toFixed(2);
+  if (s.pressureChange != null) {
+    const value = metric ? (s.pressureChange / 100).toFixed(1) : (s.pressureChange / 3386.389).toFixed(2);
+    return s.pressureChange >= 0 ? `+${value}` : value;
+  }
+  if (s.wind != null) return `${Math.round((s.wind * 3.6) / (metric ? 1 : 1.609344))} ${s.from}`;
   if (s.stride != null) return (metric ? s.stride : s.stride / FOOT).toFixed(2);
   if (s.perDistance != null) return String(Math.floor(s.perDistance * (metric ? KM : MILE)));
   if (s.vertical != null) {
@@ -119,7 +166,7 @@ export function formatValue(key, metric, clock24 = true) {
 // Units shown after a value in the row bands, by Catalogue units kind
 export function unitSuffix(kind, metric) {
   return ["", metric ? "km" : "mi", metric ? "/km" : "/mi", metric ? "km/h" : "mph", metric ? "m" : "ft",
-    metric ? "m/h" : "ft/h", "%", metric ? "m" : "ft"][kind] ?? "";
+    metric ? "m/h" : "ft/h", "%", metric ? "m" : "ft", metric ? "hPa" : "inHg"][kind] ?? "";
 }
 
 export function iconFile(field) {

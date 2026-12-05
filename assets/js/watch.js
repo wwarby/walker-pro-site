@@ -12,6 +12,25 @@ const EM_PER_CAP = 1.4;
 
 const COLORS = { text: "#ffffff", grey: "#8a8a8a", divider: "#9a9a9a", progress: "#29d65f", label: "#ffffff" };
 
+// Progress measures: a sample fill for the preview, and the watch's colour for each (source/Progress.mc)
+const PROGRESS_SAMPLE = {
+  PROGRESS_STEP_GOAL: [0.75, "#00ff00"],
+  PROGRESS_STEPS: [0.23, "#00ff00"],
+  PROGRESS_DISTANCE: [0.62, "#00aaff"],
+  PROGRESS_TIME: [0.36, "#ffaa00"],
+  PROGRESS_ASCENT: [0.45, "#00ff00"],
+  PROGRESS_CALORIES: [0.4, "#ff5500"],
+  PROGRESS_CALORIES_TODAY: [0.7, "#ff5500"],
+  PROGRESS_INTENSITY_WEEK: [0.55, "#ff00ff"],
+  PROGRESS_FLOORS: [0.7, "#00ff00"],
+  PROGRESS_LAP_DISTANCE: [0.88, "#00aaff"],
+  PROGRESS_LAP_TIME: [0.67, "#ffaa00"],
+  PROGRESS_HEART_RATE: [0.6, "#ff0000"],
+  PROGRESS_BODY_BATTERY: [0.72, "#00ff00"],
+  PROGRESS_BATTERY: [0.81, "#00ff00"],
+};
+const RING_TRACK = "#555555";
+
 let measureContext = null;
 function textWidth(text, size, weight = 400) {
   if (!measureContext) measureContext = document.createElement("canvas").getContext("2d");
@@ -38,7 +57,7 @@ export function effectiveLayout(catalogue, layoutId, width) {
 /**
  * options:
  *   catalogue   the catalogue JSON
- *   settings    { layout, top, bottom, progress, icons, units, showHrZone, s1..s13, t6..t9 }
+ *   settings    { layout, top, bottom, progress, progress2, ring, ring2, icons, units, showHrZone, s1..s13, t6..t9 }
  *   width, height, shape ("round" or "rectangle")
  *   metric      true for km/m
  *   iconBase    URL of the icon folder, ending in /
@@ -62,10 +81,16 @@ export function renderWatch(o) {
   const iconSize = Math.round(W * (round ? 0.11 : 0.085));
   const smallIcon = Math.round(W * (round ? 0.065 : 0.055));
 
+  // Edge ring (round screens only): text keeps clear of it, as on the watch (WalkerLayout.ringWidth)
+  const progressKey = (id) => (o.catalogue.progress.find((p) => p.id === (id | 0)) || {}).key;
+  const ringMeasures = round ? [st.ring, st.ring2].map(progressKey).filter((k) => k && k !== "PROGRESS_NONE") : [];
+  const ringWidth = ringMeasures.length ? Math.max(3, Math.round(W * 0.022)) : 0;
+  const edgeInset = ringWidth ? ringWidth + Math.max(2, Math.round(W * 0.01)) : 0;
   const halfChord = (y) => {
     if (!round) return W / 2;
+    const rr = r - edgeInset;
     const dy = Math.abs(y - r);
-    return dy >= r ? 0 : Math.sqrt(r * r - dy * dy);
+    return dy >= rr ? 0 : Math.sqrt(rr * rr - dy * dy);
   };
   const farEdge = (y, cap) => (y < H / 2 ? y - cap / 2 : y + cap / 2);
 
@@ -89,27 +114,71 @@ export function renderWatch(o) {
   const bottomShare = many ? 0.115 : BOTTOM_SHARE;
   const body = 1 - topShare - bottomShare;
   const weights = layout.bands.reduce((sum, b) => sum + SHARES[b.kind], 0);
-  let y = H * topShare;
+  // With an edge ring, everything is laid out inside it, as on a slightly smaller screen
+  const top0 = edgeInset;
+  const inner = H - edgeInset * 2;
+  let y = top0 + inner * topShare;
   const bands = layout.bands.map((b) => {
     const top = Math.round(y);
-    y += (H * body * SHARES[b.kind]) / weights;
+    y += (inner * body * SHARES[b.kind]) / weights;
     return { ...b, top, bottom: Math.round(y) };
   });
   const bottomTop = bands[bands.length - 1].bottom;
 
   // Dividers
-  const lines = [Math.round(H * topShare), ...bands.map((b) => b.bottom)];
-  for (const ly of lines) parts.push(`<line x1="0" y1="${ly}" x2="${W}" y2="${ly}" stroke="${COLORS.divider}" stroke-width="${Math.max(1, W / 260)}"/>`);
+  const lines = [Math.round(top0 + inner * topShare), ...bands.map((b) => b.bottom)];
+  for (const ly of lines) {
+    const half = ringWidth ? halfChord(ly) : W / 2;
+    parts.push(`<line x1="${cx - half}" y1="${ly}" x2="${cx + half}" y2="${ly}" stroke="${COLORS.divider}" stroke-width="${Math.max(1, W / 260)}"/>`);
+  }
   for (const b of bands) {
     if (b.kind !== "large") parts.push(`<line x1="${cx}" y1="${b.top}" x2="${cx}" y2="${b.bottom}" stroke="${COLORS.divider}" stroke-width="${Math.max(1, W / 260)}"/>`);
   }
 
-  // Progress bar along the top of the first small band
-  const firstSmall = bands.find((b) => b.kind === "small");
-  if (firstSmall && (st.progress | 0) === 1) {
-    const ph = Math.max(2, Math.round(H * 0.013));
-    const inset = Math.round(W * 0.013);
-    parts.push(`<rect x="${inset}" y="${firstSmall.top - ph / 2}" width="${(W - inset * 2) * 0.75}" height="${ph}" fill="${COLORS.progress}"/>`);
+  // Progress bars along the top of the first small band and the top of the large band
+  const ph = Math.max(2, Math.round(H * 0.013));
+  const bar = (id, band) => {
+    const sample = PROGRESS_SAMPLE[progressKey(id)];
+    if (!band || !sample) return;
+    const yTop = band.top - Math.floor(ph / 2);
+    let left = Math.round(W * 0.013);
+    let right = W - left;
+    if (ringWidth) {
+      const half = halfChord(yTop);
+      left = cx - half;
+      right = cx + half;
+    }
+    parts.push(`<rect x="${left}" y="${yTop}" width="${(right - left) * sample[0]}" height="${ph}" fill="${sample[1]}"/>`);
+  };
+  bar(st.progress, bands.find((b) => b.kind === "small"));
+  bar(st.progress2, bands.find((b) => b.kind === "large"));
+
+  // Edge ring: one measure clockwise from the top, or two filling up the left and right halves
+  if (ringWidth) {
+    const rr = r - ringWidth / 2 - 1;
+    const point = (deg) => [cx + rr * Math.cos((deg * Math.PI) / 180), H / 2 - rr * Math.sin((deg * Math.PI) / 180)];
+    // Arc from one angle to another (degrees, 0 at 3 o'clock, anticlockwise positive), drawn clockwise or not
+    const arc = (from, to, clockwise, color) => {
+      const [x0, y0] = point(from);
+      const [x1, y1] = point(to);
+      const large = Math.abs(to - from) > 180 ? 1 : 0;
+      parts.push(`<path d="M${x0.toFixed(1)} ${y0.toFixed(1)} A${rr} ${rr} 0 ${large} ${clockwise ? 1 : 0} ${x1.toFixed(1)} ${y1.toFixed(1)}" fill="none" stroke="${color}" stroke-width="${ringWidth}"/>`);
+    };
+    parts.push(`<circle cx="${cx}" cy="${H / 2}" r="${rr}" fill="none" stroke="${RING_TRACK}" stroke-width="${ringWidth}"/>`);
+    if (ringMeasures.length === 1) {
+      const [value, color] = PROGRESS_SAMPLE[ringMeasures[0]];
+      arc(90, 90 - 360 * value, true, color);
+    } else {
+      const gapDeg = 3;
+      ringMeasures.forEach((key, i) => {
+        const [value, color] = PROGRESS_SAMPLE[key];
+        const sweep = (180 - gapDeg * 2) * value;
+        if (i === 0) arc(270 - gapDeg, 270 - gapDeg - sweep, true, color);
+        else arc(270 + gapDeg, 270 + gapDeg + sweep, false, color);
+      });
+      parts.push(`<line x1="${cx}" y1="0" x2="${cx}" y2="${ringWidth + 2}" stroke="#000" stroke-width="2"/>`);
+      parts.push(`<line x1="${cx}" y1="${H - ringWidth - 2}" x2="${cx}" y2="${H}" stroke="#000" stroke-width="2"/>`);
+    }
   }
 
   // One line of value + units, with an optional small icon, centred or either side of the centre line
@@ -120,7 +189,8 @@ export function renderWatch(o) {
     let size = cap * EM_PER_CAP;
     let icon = allowIcon && iconMode !== 3 && f.key !== "CLOCK" ? iconFile(f) : null;
     let iconSpace = icon ? smallIcon + margin / 2 : 0;
-    if (icon && iconMode !== 2 && textWidth(str, size) > maxWidth - iconSpace) {
+    // "Where there's room": the value may shrink by about one font size (20%) to make room for its icon
+    if (icon && iconMode !== 2 && fit(str, size, maxWidth - iconSpace) < 0.8 * fit(str, size, maxWidth)) {
       icon = null;
       iconSpace = 0;
     }
@@ -132,8 +202,8 @@ export function renderWatch(o) {
   };
 
   // Top and bottom lines
-  const topBand = H * topShare;
-  const topY = topBand / 2;
+  const topBand = inner * topShare;
+  const topY = top0 + topBand / 2;
   inline(st.top, cx, topY, topBand * 0.42, halfChord(topY - topBand * 0.2) * 2 - margin * 2, "middle", false);
   hit("top", cx - W * 0.22, 0, W * 0.44, topBand, "Top line");
 
@@ -167,10 +237,33 @@ export function renderWatch(o) {
       for (const f of outerFields) if (f) size = fit(value(f), size, columnWidth);
       let labelSize = labelCap * EM_PER_CAP;
       for (const f of outerFields) if (f) labelSize = fit(f.label, labelSize, (cx - columnX) * 2 - margin * 2, 500);
+      // Labels slide towards the centre to stay on screen, but not into the badge, and are left out if they can't fit
+      const labelLeft = cx - halfChord(farEdge(labelY, labelCap)) + margin / 2;
+      const labelRight = cx - margin / 2 - (centre ? W * 0.0625 : 0);
+      const labelIcon = Math.round(W * (round ? 0.065 : 0.055));
+      // With icons on everywhere, the icon sits beside the label; the label shrinks to make room, then the
+      // icon goes, and a label too long for any room is left out (as on the watch)
       outerFields.forEach((f, i) => {
         if (!f) return;
         const x = i === 0 ? columnX : W - columnX;
-        text(x, labelY, labelSize, f.label, "middle", COLORS.label, 500);
+        const room = labelRight - labelLeft;
+        let icon = (iconMode === 1 || iconMode === 2) && iconFile(f);
+        if (icon && !(labelY - labelIcon / 2 >= b.top && labelY + labelIcon / 2 <= valueY - valueCap * 0.55)) icon = null;
+        let iconSpace = icon ? labelIcon + margin / 2 : 0;
+        let sizeNow = fit(f.label, labelSize, room - iconSpace, 500);
+        if (icon && sizeNow < labelSize * 0.6) {
+          icon = null;
+          iconSpace = 0;
+          sizeNow = fit(f.label, labelSize, room, 500);
+        }
+        const width = textWidth(f.label, sizeNow, 500);
+        if (iconSpace + width <= room) {
+          const total = iconSpace + width;
+          let left = Math.min(Math.max(columnX - total / 2, labelLeft), labelRight - total);
+          if (i === 1) left = W - left - total;
+          if (icon) image(icon, left, labelY - labelIcon / 2, labelIcon);
+          text(left + iconSpace, labelY, sizeNow, f.label, "start", COLORS.label, 500);
+        }
         text(x, valueY, size, value(f), "middle");
       });
       if (centre) {
@@ -214,7 +307,7 @@ export function renderWatch(o) {
         let size = (single ? h * 0.4 : h * 0.31) * EM_PER_CAP;
         let width = narrow;
         let icon = iconMode !== 3 ? iconFile(f) : null;
-        if (icon && iconMode === 1 && (textWidth(upper, size) > narrow || textWidth(lower, size) > narrow)) icon = null;
+        if (icon && iconMode === 1 && (fit(upper, size, narrow) < 0.8 * fit(upper, size, wide) || (lower && fit(lower, size, narrow) < 0.8 * fit(lower, size, wide)))) icon = null;
         if (!icon) width = wide;
         if (icon) image(icon, left ? iconX : W - iconX - iconSize, iconY - iconSize / 2, iconSize);
         if (single) {
@@ -228,8 +321,8 @@ export function renderWatch(o) {
   }
 
   // Bottom line: the battery, or a value
-  const bottomY = (bottomTop + H) / 2;
-  const bottomBand = H - bottomTop;
+  const bottomY = (bottomTop + H - edgeInset) / 2;
+  const bottomBand = H - edgeInset - bottomTop;
   if (st.bottom === 65) {
     const bw = W * 0.13;
     const bh = bottomBand * 0.42;

@@ -6,7 +6,8 @@
   "height": 390,
   "shape": "round",
   "amoled": true,
-  "premium": true
+  "premium": true,
+  "weather": true
  },
  {
   "id": "approachs7042mm",
@@ -15,7 +16,8 @@
   "height": 390,
   "shape": "round",
   "amoled": true,
-  "premium": true
+  "premium": true,
+  "weather": true
  },
  {
   "id": "approachs7047mm",
@@ -24,7 +26,8 @@
   "height": 454,
   "shape": "round",
   "amoled": true,
-  "premium": true
+  "premium": true,
+  "weather": true
  },
  {
   "id": "approachs7243mm",
@@ -33,7 +36,8 @@
   "height": 416,
   "shape": "round",
   "amoled": true,
-  "premium": true
+  "premium": true,
+  "weather": true
  },
  {
   "id": "approachs7247mm",
@@ -42,7 +46,8 @@
   "height": 454,
   "shape": "round",
   "amoled": true,
-  "premium": true
+  "premium": true,
+  "weather": true
  },
  {
   "id": "d2airx10",
@@ -51,7 +56,8 @@
   "height": 416,
   "shape": "round",
   "amoled": true,
-  "premium": true
+  "premium": true,
+  "weather": true
  },
  {
   "id": "d2delta",
@@ -60,7 +66,8 @@
   "height": 240,
   "shape": "round",
   "amoled": false,
-  "premium": false
+  "premium": false,
+  "weather": false
  },
  {
   "id": "d2deltapx",
@@ -69,7 +76,8 @@
   "height": 240,
   "shape": "round",
   "amoled": false,
-  "premium": false
+  "premium": false,
+  "weather": false
  },
  {
   "id": "d2deltas",
@@ -78,7 +86,8 @@
   "height": 240,
   "shape": "round",
   "amoled": false,
-  "premium": false
+  "premium": false,
+  "weather": false
  },
  {
   "id": "d2mach1",
@@ -87,7 +96,8 @@
   "height": 416,
   "shape": "round",
   "amoled": true,
-  "premium": true
+  "premium": true,
+  "weather": true
  },
  {
   "id": "d2mach2",
@@ -96,7 +106,8 @@
   "height": 454,
   "shape": "round",
   "amoled": true,
-  "premium": false
+  "premium": false,
+  "weather": true
  },
  {
   "id": "d2mach2pro",
@@ -105,7 +116,8 @@
   "height": 454,
   "shape": "round",
   "amoled": true,
-  "premium": false
+  "premium": false,
+  "weather": true
  },
  {
   "id": "descentg2",
@@ -114,7 +126,8 @@
   "height": 390,
   "shape": "round",
   "amoled": true,
-  "premium": true
+  "premium": true,
+  "weather": true
  },
  {
   "id": "descentmk1",
@@ -123,7 +136,8 @@
   "height": 240,
   "shape": "round",
   "amoled": false,
-  "premium": false
+  "premium": false,
+  "weather": false
  },
  {
   "id": "descentmk2",
@@ -132,7 +146,8 @@
   "height": 280,
   "shape": "round",
   "amoled": false,
-  "premium": false
+  "premium": false,
+  "weather": true
  },
  {
   "id": "descentmk2s",
@@ -141,7 +156,8 @@
   "height": 240,
   "shape": "round",
   "amoled": false,
-  "premium": false
+  "premium": false,
+  "weather": true
  },
  {
   "id": "descentmk343mm",
@@ -150,7 +166,8 @@
   "height": 390,
   "shape": "round",
   "amoled": true,
-  "premium": true
+  "premium": true,
+  "weather": true
  },
  {
   "id": "descentmk351mm",
@@ -159,7 +176,8 @@
   "height": 454,
   "shape": "round",
   "amoled": true,
-  "premium": true
+  "premium": true,
+  "weather": true
  },
  {
   "id": "enduro3",
@@ -168,7 +186,8 @@
   "height": 280,
   "shape": "round",
   "amoled": false,
-  "premium": false
+  "premium": false,
+  "weather": true
  },
  {
   "id": "enduro4",
@@ -177,7 +196,8 @@
   "height": 280,
   "shape": "round",
   "amoled": false,
-  "premium": false
+  "premium": false,
+  "weather": true
  },
  {
   "id": "epix2",
@@ -186,7 +206,8 @@
   "height": 416,
   "shape": "round",
   "amoled": true,
-  "premium": true
+  "premium": true,
+  "weather": true
  },
  {
   "id": "epix2pro42mm",
@@ -195,7 +216,8 @@
   "height": 390,
   "shape": "round",
   "amoled": true,
-  "premium": true
+  "premium": true,
+  "weather": true
  },
  {
   "id": "epix2pro47mm",
@@ -204,7 +226,8 @@
   "height": 416,
   "shape": "round",
   "amoled": true,
-  "premium": true
+  "premium": true,
+  "weather": true
  },
  {
   "id": "epix2pro51mm",
@@ -213,7 +236,8 @@
   "height": 454,
   "shape": "round",
   "amoled": true,
-  "premium": true
+  "premium": true,
+  "weather": true
  },
  {
   "id": "fr165",
@@ -222,7 +246,8 @@
   "height": 390,
   "shape": "round",
   "amoled": true,
-  "premium": true
+  "premium": true,
+  "weather": true
  },
  {
   "id": "fr165m",
@@ -231,7 +256,8 @@
   "height": 390,
   "shape": "round",
   "amoled": true,
-  "premium": true
+  "premium": true,
+  "weather": true
  },
  {
   "id": "fr170",
@@ -240,7 +266,8 @@
   "height": 390,
   "shape": "round",
   "amoled": true,
-  "premium": true
+  "premium": true,
+  "weather": true
  },
  {
   "id": "fr170m",
@@ -249,7 +276,8 @@
   "height": 390,
   "shape": "round",
   "amoled": true,
-  "premium": true
+  "premium": true,
+  "weather": true
  },
  {
   "id": "fr245m",
@@ -258,7 +286,8 @@
   "height": 240,
   "shape": "round",
   "amoled": false,
-  "premium": false
+  "premium": false,
+  "weather": true
  },
  {
   "id": "fr255",
@@ -267,7 +296,8 @@
   "height": 260,
   "shape": "round",
   "amoled": false,
-  "premium": true
+  "premium": true,
+  "weather": true
  },
  {
   "id": "fr255m",
@@ -276,7 +306,8 @@
   "height": 260,
   "shape": "round",
   "amoled": false,
-  "premium": true
+  "premium": true,
+  "weather": true
  },
  {
   "id": "fr255s",
@@ -285,7 +316,8 @@
   "height": 218,
   "shape": "round",
   "amoled": false,
-  "premium": true
+  "premium": true,
+  "weather": true
  },
  {
   "id": "fr255sm",
@@ -294,7 +326,8 @@
   "height": 218,
   "shape": "round",
   "amoled": false,
-  "premium": true
+  "premium": true,
+  "weather": true
  },
  {
   "id": "fr265",
@@ -303,7 +336,8 @@
   "height": 416,
   "shape": "round",
   "amoled": true,
-  "premium": true
+  "premium": true,
+  "weather": true
  },
  {
   "id": "fr265s",
@@ -312,7 +346,8 @@
   "height": 360,
   "shape": "round",
   "amoled": true,
-  "premium": true
+  "premium": true,
+  "weather": true
  },
  {
   "id": "fr57042mm",
@@ -321,7 +356,8 @@
   "height": 390,
   "shape": "round",
   "amoled": true,
-  "premium": true
+  "premium": true,
+  "weather": true
  },
  {
   "id": "fr57047mm",
@@ -330,7 +366,8 @@
   "height": 454,
   "shape": "round",
   "amoled": true,
-  "premium": true
+  "premium": true,
+  "weather": true
  },
  {
   "id": "fr70",
@@ -339,7 +376,8 @@
   "height": 390,
   "shape": "round",
   "amoled": true,
-  "premium": true
+  "premium": true,
+  "weather": true
  },
  {
   "id": "fr745",
@@ -348,7 +386,8 @@
   "height": 240,
   "shape": "round",
   "amoled": false,
-  "premium": false
+  "premium": false,
+  "weather": true
  },
  {
   "id": "fr945",
@@ -357,7 +396,8 @@
   "height": 240,
   "shape": "round",
   "amoled": false,
-  "premium": false
+  "premium": false,
+  "weather": true
  },
  {
   "id": "fr945lte",
@@ -366,7 +406,8 @@
   "height": 240,
   "shape": "round",
   "amoled": false,
-  "premium": false
+  "premium": false,
+  "weather": true
  },
  {
   "id": "fr955",
@@ -375,7 +416,8 @@
   "height": 260,
   "shape": "round",
   "amoled": false,
-  "premium": true
+  "premium": true,
+  "weather": true
  },
  {
   "id": "fr965",
@@ -384,7 +426,8 @@
   "height": 454,
   "shape": "round",
   "amoled": true,
-  "premium": true
+  "premium": true,
+  "weather": true
  },
  {
   "id": "fr970",
@@ -393,7 +436,8 @@
   "height": 454,
   "shape": "round",
   "amoled": true,
-  "premium": false
+  "premium": false,
+  "weather": true
  },
  {
   "id": "fenix5plus",
@@ -402,7 +446,8 @@
   "height": 240,
   "shape": "round",
   "amoled": false,
-  "premium": false
+  "premium": false,
+  "weather": true
  },
  {
   "id": "fenix5splus",
@@ -411,7 +456,8 @@
   "height": 240,
   "shape": "round",
   "amoled": false,
-  "premium": false
+  "premium": false,
+  "weather": true
  },
  {
   "id": "fenix5x",
@@ -420,7 +466,8 @@
   "height": 240,
   "shape": "round",
   "amoled": false,
-  "premium": false
+  "premium": false,
+  "weather": false
  },
  {
   "id": "fenix5xplus",
@@ -429,7 +476,8 @@
   "height": 240,
   "shape": "round",
   "amoled": false,
-  "premium": false
+  "premium": false,
+  "weather": true
  },
  {
   "id": "fenix6pro",
@@ -438,7 +486,8 @@
   "height": 260,
   "shape": "round",
   "amoled": false,
-  "premium": false
+  "premium": false,
+  "weather": true
  },
  {
   "id": "fenix6spro",
@@ -447,7 +496,8 @@
   "height": 240,
   "shape": "round",
   "amoled": false,
-  "premium": false
+  "premium": false,
+  "weather": true
  },
  {
   "id": "fenix6xpro",
@@ -456,7 +506,8 @@
   "height": 280,
   "shape": "round",
   "amoled": false,
-  "premium": false
+  "premium": false,
+  "weather": true
  },
  {
   "id": "fenix7",
@@ -465,7 +516,8 @@
   "height": 260,
   "shape": "round",
   "amoled": false,
-  "premium": true
+  "premium": true,
+  "weather": true
  },
  {
   "id": "fenix7pro",
@@ -474,7 +526,8 @@
   "height": 260,
   "shape": "round",
   "amoled": false,
-  "premium": true
+  "premium": true,
+  "weather": true
  },
  {
   "id": "fenix7pronowifi",
@@ -483,7 +536,8 @@
   "height": 260,
   "shape": "round",
   "amoled": false,
-  "premium": true
+  "premium": true,
+  "weather": true
  },
  {
   "id": "fenix7s",
@@ -492,7 +546,8 @@
   "height": 240,
   "shape": "round",
   "amoled": false,
-  "premium": true
+  "premium": true,
+  "weather": true
  },
  {
   "id": "fenix7spro",
@@ -501,7 +556,8 @@
   "height": 240,
   "shape": "round",
   "amoled": false,
-  "premium": true
+  "premium": true,
+  "weather": true
  },
  {
   "id": "fenix7x",
@@ -510,7 +566,8 @@
   "height": 280,
   "shape": "round",
   "amoled": false,
-  "premium": true
+  "premium": true,
+  "weather": true
  },
  {
   "id": "fenix7xpro",
@@ -519,7 +576,8 @@
   "height": 280,
   "shape": "round",
   "amoled": false,
-  "premium": true
+  "premium": true,
+  "weather": true
  },
  {
   "id": "fenix7xpronowifi",
@@ -528,7 +586,8 @@
   "height": 280,
   "shape": "round",
   "amoled": false,
-  "premium": true
+  "premium": true,
+  "weather": true
  },
  {
   "id": "fenix843mm",
@@ -537,7 +596,8 @@
   "height": 416,
   "shape": "round",
   "amoled": true,
-  "premium": false
+  "premium": false,
+  "weather": true
  },
  {
   "id": "fenix847mm",
@@ -546,7 +606,8 @@
   "height": 454,
   "shape": "round",
   "amoled": true,
-  "premium": false
+  "premium": false,
+  "weather": true
  },
  {
   "id": "fenix8pro47mm",
@@ -555,7 +616,8 @@
   "height": 454,
   "shape": "round",
   "amoled": true,
-  "premium": false
+  "premium": false,
+  "weather": true
  },
  {
   "id": "fenix8solar47mm",
@@ -564,7 +626,8 @@
   "height": 260,
   "shape": "round",
   "amoled": false,
-  "premium": false
+  "premium": false,
+  "weather": true
  },
  {
   "id": "fenix8solar51mm",
@@ -573,7 +636,8 @@
   "height": 280,
   "shape": "round",
   "amoled": false,
-  "premium": false
+  "premium": false,
+  "weather": true
  },
  {
   "id": "fenix943mm",
@@ -582,7 +646,8 @@
   "height": 416,
   "shape": "round",
   "amoled": true,
-  "premium": false
+  "premium": false,
+  "weather": true
  },
  {
   "id": "fenix947mm",
@@ -591,7 +656,8 @@
   "height": 454,
   "shape": "round",
   "amoled": true,
-  "premium": false
+  "premium": false,
+  "weather": true
  },
  {
   "id": "fenix9pro43mm",
@@ -600,7 +666,8 @@
   "height": 416,
   "shape": "round",
   "amoled": true,
-  "premium": false
+  "premium": false,
+  "weather": true
  },
  {
   "id": "fenix9pro47mm",
@@ -609,7 +676,8 @@
   "height": 454,
   "shape": "round",
   "amoled": true,
-  "premium": false
+  "premium": false,
+  "weather": true
  },
  {
   "id": "fenix9pro51mm",
@@ -618,7 +686,8 @@
   "height": 466,
   "shape": "round",
   "amoled": true,
-  "premium": false
+  "premium": false,
+  "weather": true
  },
  {
   "id": "fenix9prosolar47mm",
@@ -627,7 +696,8 @@
   "height": 260,
   "shape": "round",
   "amoled": false,
-  "premium": false
+  "premium": false,
+  "weather": true
  },
  {
   "id": "fenix9prosolar51mm",
@@ -636,7 +706,8 @@
   "height": 280,
   "shape": "round",
   "amoled": false,
-  "premium": false
+  "premium": false,
+  "weather": true
  },
  {
   "id": "fenixe",
@@ -645,7 +716,8 @@
   "height": 416,
   "shape": "round",
   "amoled": true,
-  "premium": false
+  "premium": false,
+  "weather": true
  },
  {
   "id": "instinct3amoled45mm",
@@ -654,7 +726,8 @@
   "height": 390,
   "shape": "round",
   "amoled": true,
-  "premium": false
+  "premium": false,
+  "weather": true
  },
  {
   "id": "instinct3amoled50mm",
@@ -663,7 +736,8 @@
   "height": 416,
   "shape": "round",
   "amoled": true,
-  "premium": false
+  "premium": false,
+  "weather": true
  },
  {
   "id": "instinctcrossoveramoled",
@@ -672,7 +746,8 @@
   "height": 390,
   "shape": "round",
   "amoled": true,
-  "premium": false
+  "premium": false,
+  "weather": true
  },
  {
   "id": "marq2",
@@ -681,7 +756,8 @@
   "height": 390,
   "shape": "round",
   "amoled": true,
-  "premium": true
+  "premium": true,
+  "weather": true
  },
  {
   "id": "marq2aviator",
@@ -690,7 +766,8 @@
   "height": 390,
   "shape": "round",
   "amoled": true,
-  "premium": true
+  "premium": true,
+  "weather": true
  },
  {
   "id": "marq3",
@@ -699,7 +776,8 @@
   "height": 454,
   "shape": "round",
   "amoled": true,
-  "premium": false
+  "premium": false,
+  "weather": true
  },
  {
   "id": "marqadventurer",
@@ -708,7 +786,8 @@
   "height": 240,
   "shape": "round",
   "amoled": false,
-  "premium": false
+  "premium": false,
+  "weather": true
  },
  {
   "id": "marqathlete",
@@ -717,7 +796,8 @@
   "height": 240,
   "shape": "round",
   "amoled": false,
-  "premium": false
+  "premium": false,
+  "weather": true
  },
  {
   "id": "marqaviator",
@@ -726,7 +806,8 @@
   "height": 240,
   "shape": "round",
   "amoled": false,
-  "premium": false
+  "premium": false,
+  "weather": true
  },
  {
   "id": "marqcaptain",
@@ -735,7 +816,8 @@
   "height": 240,
   "shape": "round",
   "amoled": false,
-  "premium": false
+  "premium": false,
+  "weather": true
  },
  {
   "id": "marqcommander",
@@ -744,7 +826,8 @@
   "height": 240,
   "shape": "round",
   "amoled": false,
-  "premium": false
+  "premium": false,
+  "weather": true
  },
  {
   "id": "marqdriver",
@@ -753,7 +836,8 @@
   "height": 240,
   "shape": "round",
   "amoled": false,
-  "premium": false
+  "premium": false,
+  "weather": true
  },
  {
   "id": "marqexpedition",
@@ -762,7 +846,8 @@
   "height": 240,
   "shape": "round",
   "amoled": false,
-  "premium": false
+  "premium": false,
+  "weather": true
  },
  {
   "id": "marqgolfer",
@@ -771,7 +856,8 @@
   "height": 240,
   "shape": "round",
   "amoled": false,
-  "premium": false
+  "premium": false,
+  "weather": true
  },
  {
   "id": "venu2",
@@ -780,7 +866,8 @@
   "height": 416,
   "shape": "round",
   "amoled": true,
-  "premium": true
+  "premium": true,
+  "weather": true
  },
  {
   "id": "venu2plus",
@@ -789,7 +876,8 @@
   "height": 416,
   "shape": "round",
   "amoled": true,
-  "premium": true
+  "premium": true,
+  "weather": true
  },
  {
   "id": "venu2s",
@@ -798,7 +886,8 @@
   "height": 360,
   "shape": "round",
   "amoled": true,
-  "premium": true
+  "premium": true,
+  "weather": true
  },
  {
   "id": "venu3",
@@ -807,7 +896,8 @@
   "height": 454,
   "shape": "round",
   "amoled": true,
-  "premium": true
+  "premium": true,
+  "weather": true
  },
  {
   "id": "venu3s",
@@ -816,7 +906,8 @@
   "height": 390,
   "shape": "round",
   "amoled": true,
-  "premium": true
+  "premium": true,
+  "weather": true
  },
  {
   "id": "venu441mm",
@@ -825,7 +916,8 @@
   "height": 390,
   "shape": "round",
   "amoled": true,
-  "premium": true
+  "premium": true,
+  "weather": true
  },
  {
   "id": "venu445mm",
@@ -834,7 +926,8 @@
   "height": 454,
   "shape": "round",
   "amoled": true,
-  "premium": true
+  "premium": true,
+  "weather": true
  },
  {
   "id": "venusq2",
@@ -843,7 +936,8 @@
   "height": 360,
   "shape": "rectangle",
   "amoled": true,
-  "premium": true
+  "premium": true,
+  "weather": true
  },
  {
   "id": "venusq2m",
@@ -852,7 +946,8 @@
   "height": 360,
   "shape": "rectangle",
   "amoled": true,
-  "premium": true
+  "premium": true,
+  "weather": true
  },
  {
   "id": "venux1",
@@ -861,7 +956,8 @@
   "height": 486,
   "shape": "rectangle",
   "amoled": true,
-  "premium": true
+  "premium": true,
+  "weather": true
  },
  {
   "id": "vivoactive5",
@@ -870,7 +966,8 @@
   "height": 390,
   "shape": "round",
   "amoled": true,
-  "premium": true
+  "premium": true,
+  "weather": true
  },
  {
   "id": "vivoactive6",
@@ -879,6 +976,7 @@
   "height": 390,
   "shape": "round",
   "amoled": true,
-  "premium": true
+  "premium": true,
+  "weather": true
  }
 ]
