@@ -1137,6 +1137,52 @@
    "badge": "",
    "units": 0,
    "template": "888"
+  },
+  {
+   "id": 104,
+   "key": "RAIN_AHEAD",
+   "name": "Rain ahead: hours until rain is likely (from your phone)",
+   "label": "RAIN IN",
+   "group": "Environment",
+   "icon": "rain",
+   "badge": "next",
+   "units": 0,
+   "template": "Now 88%",
+   "needs": "weather"
+  },
+  {
+   "id": 105,
+   "key": "SOLAR",
+   "name": "Solar intensity (watches with a solar lens)",
+   "label": "SOLAR",
+   "group": "Device",
+   "icon": "sun",
+   "badge": "percent",
+   "units": 6,
+   "template": "888",
+   "needs": "solar"
+  },
+  {
+   "id": 106,
+   "key": "WORKOUT_STEP",
+   "name": "Workout step (brisk or easy, and round)",
+   "label": "WORKOUT",
+   "group": "Workout",
+   "icon": "intervals",
+   "badge": "",
+   "units": 0,
+   "template": "Brisk 8/8"
+  },
+  {
+   "id": 107,
+   "key": "STEP_LEFT",
+   "name": "Time left in this workout step",
+   "label": "STEP LEFT",
+   "group": "Workout",
+   "icon": "intervals",
+   "badge": "rate",
+   "units": 0,
+   "template": "88:88"
   }
  ],
  "layouts": [
@@ -1488,6 +1534,48 @@
    "default": 0
   }
  ],
+ "graphs": [
+  {
+   "id": 0,
+   "key": "GRAPH_NONE",
+   "name": "None"
+  },
+  {
+   "id": 1,
+   "key": "GRAPH_ELEVATION",
+   "name": "Elevation profile"
+  },
+  {
+   "id": 2,
+   "key": "GRAPH_HEART_RATE",
+   "name": "Heart rate, coloured by zone"
+  },
+  {
+   "id": 3,
+   "key": "GRAPH_PRESSURE",
+   "name": "Sea level pressure"
+  }
+ ],
+ "intervals": [
+  {
+   "property": "intervalRounds",
+   "name": "Interval walking: rounds (0 is off)",
+   "default": 0,
+   "max": 99
+  },
+  {
+   "property": "intervalBrisk",
+   "name": "Interval walking: brisk minutes",
+   "default": 3,
+   "max": 60
+  },
+  {
+   "property": "intervalEasy",
+   "name": "Interval walking: easy minutes",
+   "default": 3,
+   "max": 60
+  }
+ ],
  "setupKeys": [
   {
    "key": 0,
@@ -1688,6 +1776,26 @@
    "key": 53,
    "property": "waypointLon",
    "type": "coordinate"
+  },
+  {
+   "key": 54,
+   "property": "graph",
+   "type": "number"
+  },
+  {
+   "key": 55,
+   "property": "intervalRounds",
+   "type": "number"
+  },
+  {
+   "key": 56,
+   "property": "intervalBrisk",
+   "type": "number"
+  },
+  {
+   "key": 57,
+   "property": "intervalEasy",
+   "type": "number"
   }
  ],
  "defaults": {

@@ -111,6 +111,10 @@ const SAMPLE = {
   BATTERY_DAYS: { text: "6.5" },
   PHONE: { text: "On" },
   NOTIFICATIONS: { text: "2" },
+  RAIN_AHEAD: { text: "2h 70%" },
+  SOLAR: { text: "64" },
+  WORKOUT_STEP: { text: "Brisk 2/5" },
+  STEP_LEFT: { ms: 106000 },
 };
 
 function duration(ms, short) {
