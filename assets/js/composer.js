@@ -1,0 +1,277 @@
+import { loadCatalogue, loadDevices, defaultSettings, iconBase, ready } from "./common.js";
+import { renderWatch, effectiveLayout } from "./watch.js";
+import { formatValue, iconFile } from "./fields.js";
+import { encode, decode } from "./setupcode.js";
+
+const [catalogue, devices] = await Promise.all([loadCatalogue(), loadDevices(), ready]);
+const fieldsById = new Map(catalogue.fields.map((f) => [f.id, f]));
+const DEVICE_KEY = "walkerpro.device";
+const STATE_KEY = "walkerpro.settings";
+
+const $ = (selector) => document.querySelector(selector);
+
+// Places on the screen, for the slot list and the picker's title
+const PLACES = {
+  top: "Top line", bottom: "Bottom line",
+  s1: "Top row, left", s2: "Top row, right",
+  s10: "Second row, left", s11: "Second row, right",
+  s3: "Middle, left", s4: "Middle, centre", s5: "Middle, right",
+  s6: "Lower row, left", t6: "Lower row, left, second line",
+  s7: "Lower row, right", t7: "Lower row, right, second line",
+  s8: "Second lower row, left", t8: "Second lower row, left, second line",
+  s9: "Second lower row, right", t9: "Second lower row, right, second line",
+  s12: "Bottom row, left", s13: "Bottom row, right",
+};
+
+let settings = defaultSettings(catalogue);
+let device = null;
+let selected = null;
+
+// ---------- Start-up: code from the link, then the last session, then Walker's defaults ----------
+
+const fromLink = new URLSearchParams(location.search).get("code");
+const linked = fromLink ? decode(fromLink, catalogue.setupKeys) : null;
+if (linked) {
+  settings = { ...settings, ...linked };
+} else {
+  try {
+    const saved = JSON.parse(localStorage.getItem(STATE_KEY) || "null");
+    if (saved) settings = { ...settings, ...saved };
+  } catch {
+    // Ignore a corrupt saved state
+  }
+}
+
+// ---------- Watch list ----------
+
+const deviceSelect = $("#device");
+const sizeGroups = new Map();
+for (const d of devices) {
+  const key = d.shape === "rectangle" ? "Rectangular screens" : `Round, ${d.width} pixels`;
+  if (!sizeGroups.has(key)) sizeGroups.set(key, []);
+  sizeGroups.get(key).push(d);
+}
+const sortedGroups = [...sizeGroups].sort((a, b) => b[1][0].width - a[1][0].width);
+deviceSelect.innerHTML = sortedGroups
+  .map(([label, list]) => `<optgroup label="${label}">${list.map((d) => `<option value="${d.id}">${d.name}</option>`).join("")}</optgroup>`)
+  .join("");
+device = devices.find((d) => d.id === localStorage.getItem(DEVICE_KEY)) || devices.find((d) => d.id === "fenix7") || devices[0];
+deviceSelect.value = device.id;
+deviceSelect.addEventListener("change", () => {
+  device = devices.find((d) => d.id === deviceSelect.value);
+  localStorage.setItem(DEVICE_KEY, device.id);
+  render();
+});
+
+// ---------- Options ----------
+
+$("#progress").innerHTML = catalogue.progress.map((p) => `<option value="${p.id}">${p.name}</option>`).join("");
+for (const id of ["icons", "units", "paceAveraging", "hrAveraging", "progress", "showHrZone"]) {
+  const el = $(`#${id}`);
+  el.value = String(id === "showHrZone" ? (settings.showHrZone ? 1 : 0) : settings[id]);
+  el.addEventListener("change", () => {
+    settings[id] = id === "showHrZone" ? el.value === "1" : Number(el.value);
+    render();
+  });
+}
+
+// ---------- Field picker ----------
+
+const picker = $("#picker");
+const search = $("#picker-search");
+
+function metric() {
+  return settings.units === 2 ? false : settings.units === 1 ? true : !/^en-US$/i.test(navigator.language);
+}
+
+function fieldOption(f, current) {
+  const sample = f ? formatValue(f.key, metric()) : "";
+  return `<button type="button" class="option${current ? " current" : ""}" data-id="${f ? f.id : 0}">
+    ${f ? `<img src="${iconBase}${iconFile(f)}" alt="" width="24" height="24">` : `<span style="width:24px"></span>`}
+    <span>${f ? f.name : "Nothing"}</span><span class="sample">${sample}</span></button>`;
+}
+
+function fillPicker(filter = "") {
+  const current = settings[selected] ?? 0;
+  const words = filter.toLowerCase().split(/\s+/).filter(Boolean);
+  const matches = (f) => words.every((w) => `${f.name} ${f.label} ${f.group}`.toLowerCase().includes(w));
+  const groups = new Map();
+  for (const f of catalogue.fields) {
+    if (!matches(f)) continue;
+    if (!groups.has(f.group)) groups.set(f.group, []);
+    groups.get(f.group).push(f);
+  }
+  const none = !words.length && selected !== "top" ? `<div class="options" style="margin-top:12px">${fieldOption(null, current === 0)}</div>` : "";
+  $("#picker-groups").innerHTML = none + [...groups]
+    .map(([group, list]) => `<h3>${group}</h3><div class="options">${list.map((f) => fieldOption(f, f.id === current)).join("")}</div>`)
+    .join("") || `<p class="muted">No fields match.</p>`;
+}
+
+function openPicker(target) {
+  selected = target;
+  $("#picker-title").textContent = PLACES[target] || "Choose a field";
+  search.value = "";
+  fillPicker();
+  render();
+  picker.showModal();
+  if (matchMedia("(pointer: fine)").matches) search.focus();
+  picker.querySelector(".option.current")?.scrollIntoView({ block: "center" });
+}
+
+function closePicker() {
+  picker.close();
+}
+
+picker.addEventListener("close", () => {
+  selected = null;
+  render();
+});
+$("#picker-close").addEventListener("click", closePicker);
+picker.addEventListener("click", (event) => {
+  if (event.target === picker) closePicker();
+  const option = event.target.closest(".option");
+  if (option) {
+    settings[selected] = Number(option.dataset.id);
+    closePicker();
+  }
+});
+search.addEventListener("input", () => fillPicker(search.value));
+
+// ---------- Preview ----------
+
+const watch = $("#watch");
+watch.addEventListener("click", (event) => {
+  const hit = event.target.closest(".hit");
+  if (hit) openPicker(hit.dataset.target);
+});
+watch.addEventListener("keydown", (event) => {
+  const hit = event.target.closest(".hit");
+  if (hit && (event.key === "Enter" || event.key === " ")) {
+    event.preventDefault();
+    openPicker(hit.dataset.target);
+  }
+});
+
+// ---------- Layout choice ----------
+
+function renderLayouts() {
+  $("#layouts").innerHTML = catalogue.layouts
+    .map((l) => {
+      const fits = device.width >= l.minWidth;
+      // A layout this watch can't show is drawn on the smallest round screen that can
+      const size = fits ? device : { width: l.minWidth, height: l.minWidth, shape: "round" };
+      const svg = renderWatch({
+        catalogue, width: size.width, height: size.height, shape: size.shape, metric: metric(), iconBase,
+        settings: { ...settings, layout: l.id },
+      });
+      const count = l.bands.reduce((n, b) => n + b.slots.length, 0);
+      return `<button type="button" class="layout-option${fits ? "" : " unavailable"}" data-layout="${l.id}" aria-pressed="${settings.layout === l.id}">
+        ${svg}<span class="name">${l.name}</span><span class="note">${fits ? `${count} fields` : `Needs a bigger screen`}</span></button>`;
+    })
+    .join("");
+}
+$("#layouts").addEventListener("click", (event) => {
+  const option = event.target.closest(".layout-option");
+  if (!option) return;
+  settings.layout = Number(option.dataset.layout);
+  render();
+});
+
+// ---------- Slot list ----------
+
+function slotTargets(layout) {
+  const targets = ["top"];
+  for (const band of layout.bands) {
+    for (const slot of band.slots) {
+      targets.push(`s${slot}`);
+      if (band.kind === "small" && `t${slot}` in settings) targets.push(`t${slot}`);
+    }
+  }
+  targets.push("bottom");
+  return targets;
+}
+
+function renderSlots(layout) {
+  $("#slots").innerHTML = slotTargets(layout)
+    .map((target) => {
+      const f = fieldsById.get(settings[target]);
+      return `<div class="field-row"><label>${PLACES[target] || target}</label>
+        <button type="button" class="slot-button${selected === target ? " selected" : ""}" data-target="${target}">
+          ${f ? `<img src="${iconBase}${iconFile(f)}" alt="" width="22" height="22">` : ""}
+          <span>${f ? f.name : "Nothing"}</span><span class="chev">›</span></button></div>`;
+    })
+    .join("");
+}
+$("#slots").addEventListener("click", (event) => {
+  const button = event.target.closest(".slot-button");
+  if (button) openPicker(button.dataset.target);
+});
+
+// ---------- Code ----------
+
+function code() {
+  return encode(settings, catalogue.setupKeys);
+}
+
+function toast(message) {
+  const el = $("#toast");
+  el.textContent = message;
+  el.classList.add("show");
+  clearTimeout(toast.timer);
+  toast.timer = setTimeout(() => el.classList.remove("show"), 1800);
+}
+
+async function copy(text, message) {
+  try {
+    await navigator.clipboard.writeText(text);
+    toast(message);
+  } catch {
+    prompt("Copy this:", text);
+  }
+}
+
+$("#copy").addEventListener("click", () => copy(code(), "Code copied"));
+$("#quick-copy").addEventListener("click", () => copy(code(), "Code copied"));
+$("#share").addEventListener("click", () => copy(`${location.origin}${location.pathname}?code=${code()}`, "Link copied"));
+$("#reset").addEventListener("click", () => {
+  settings = defaultSettings(catalogue);
+  for (const id of ["icons", "units", "paceAveraging", "hrAveraging", "progress"]) $(`#${id}`).value = String(settings[id]);
+  $("#showHrZone").value = "0";
+  render();
+  toast("Back to Walker's screen");
+});
+$("#load").addEventListener("click", () => {
+  const loaded = decode($("#import").value, catalogue.setupKeys);
+  if (!loaded) {
+    $("#import-result").textContent = "That isn't a Walker Pro setup code. Check it was copied in full.";
+    return;
+  }
+  settings = { ...defaultSettings(catalogue), ...loaded };
+  for (const id of ["icons", "units", "paceAveraging", "hrAveraging", "progress"]) $(`#${id}`).value = String(settings[id]);
+  $("#showHrZone").value = settings.showHrZone ? "1" : "0";
+  $("#import-result").textContent = "Loaded. Your screen is shown on the left.";
+  render();
+});
+
+// ---------- Everything ----------
+
+function render() {
+  const layout = effectiveLayout(catalogue, settings.layout, device.width);
+  watch.className = `watch${device.shape === "rectangle" ? " rectangle" : ""}`;
+  watch.innerHTML = renderWatch({
+    catalogue, width: device.width, height: device.height, shape: device.shape, metric: metric(), iconBase,
+    settings, interactive: true, selected,
+  });
+  const chosen = catalogue.layouts[settings.layout];
+  $("#device-note").textContent = layout.id !== chosen.id
+    ? `${chosen.name} needs a screen at least ${chosen.minWidth} pixels wide, so this watch shows ${layout.name}.`
+    : `${device.width} × ${device.height} pixels${device.amoled ? ", AMOLED" : ""}.`;
+  renderLayouts();
+  renderSlots(layout);
+  $("#code").textContent = code();
+  $("#quick-code").textContent = code();
+  localStorage.setItem(STATE_KEY, JSON.stringify(settings));
+}
+
+render();
+if (linked) toast("Screen loaded from your link");
