@@ -918,11 +918,119 @@
  "progress": [
   {
    "id": 0,
-   "name": "None"
+   "key": "PROGRESS_NONE",
+   "name": "None",
+   "defaultGoal": "-"
   },
   {
    "id": 1,
-   "name": "Daily step goal"
+   "key": "PROGRESS_STEP_GOAL",
+   "name": "Steps today, towards your step goal",
+   "defaultGoal": null
+  },
+  {
+   "id": 2,
+   "key": "PROGRESS_STEPS",
+   "name": "Steps this activity",
+   "defaultGoal": 10000
+  },
+  {
+   "id": 3,
+   "key": "PROGRESS_DISTANCE",
+   "name": "Distance (goal in km or miles)",
+   "defaultGoal": 5
+  },
+  {
+   "id": 4,
+   "key": "PROGRESS_TIME",
+   "name": "Timer (goal in minutes)",
+   "defaultGoal": 60
+  },
+  {
+   "id": 5,
+   "key": "PROGRESS_ASCENT",
+   "name": "Total ascent (goal in m or ft)",
+   "defaultGoal": 500
+  },
+  {
+   "id": 6,
+   "key": "PROGRESS_CALORIES",
+   "name": "Calories this activity",
+   "defaultGoal": 500
+  },
+  {
+   "id": 7,
+   "key": "PROGRESS_CALORIES_TODAY",
+   "name": "Calories today",
+   "defaultGoal": 2500
+  },
+  {
+   "id": 8,
+   "key": "PROGRESS_INTENSITY_WEEK",
+   "name": "Intensity minutes this week",
+   "defaultGoal": null
+  },
+  {
+   "id": 9,
+   "key": "PROGRESS_FLOORS",
+   "name": "Floors climbed today",
+   "defaultGoal": null
+  },
+  {
+   "id": 10,
+   "key": "PROGRESS_LAP_DISTANCE",
+   "name": "Lap distance (goal in km or miles)",
+   "defaultGoal": 1
+  },
+  {
+   "id": 11,
+   "key": "PROGRESS_LAP_TIME",
+   "name": "Lap time (goal in minutes)",
+   "defaultGoal": 10
+  },
+  {
+   "id": 12,
+   "key": "PROGRESS_HEART_RATE",
+   "name": "Heart rate, share of max",
+   "defaultGoal": "-"
+  },
+  {
+   "id": 13,
+   "key": "PROGRESS_BODY_BATTERY",
+   "name": "Body Battery",
+   "defaultGoal": "-"
+  },
+  {
+   "id": 14,
+   "key": "PROGRESS_BATTERY",
+   "name": "Watch battery",
+   "defaultGoal": "-"
+  }
+ ],
+ "progressBars": [
+  {
+   "property": "progress",
+   "goal": "progressGoal",
+   "name": "Progress bar above the lower row",
+   "default": 1
+  },
+  {
+   "property": "progress2",
+   "goal": "progress2Goal",
+   "name": "Progress bar above the middle row",
+   "default": 0
+  },
+  {
+   "property": "ring",
+   "goal": "ringGoal",
+   "name": "Edge ring (round screens)",
+   "default": 0
+  },
+  {
+   "property": "ring2",
+   "goal": "ring2Goal",
+   "name": "Second edge ring (splits the ring into left and right halves)",
+   "default": 0
   }
  ],
  "setupKeys": [
@@ -1055,6 +1163,41 @@
    "key": 39,
    "property": "t9",
    "type": "number"
+  },
+  {
+   "key": 40,
+   "property": "progressGoal",
+   "type": "tenths"
+  },
+  {
+   "key": 41,
+   "property": "progress2",
+   "type": "number"
+  },
+  {
+   "key": 42,
+   "property": "progress2Goal",
+   "type": "tenths"
+  },
+  {
+   "key": 43,
+   "property": "ring",
+   "type": "number"
+  },
+  {
+   "key": 44,
+   "property": "ringGoal",
+   "type": "tenths"
+  },
+  {
+   "key": 45,
+   "property": "ring2",
+   "type": "number"
+  },
+  {
+   "key": 46,
+   "property": "ring2Goal",
+   "type": "tenths"
   }
  ],
  "defaults": {

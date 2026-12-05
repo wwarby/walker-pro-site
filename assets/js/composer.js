@@ -60,17 +60,84 @@ deviceSelect.value = device.id;
 deviceSelect.addEventListener("change", () => {
   device = devices.find((d) => d.id === deviceSelect.value);
   localStorage.setItem(DEVICE_KEY, device.id);
+  syncBars();
   render();
 });
 
 // ---------- Options ----------
 
-$("#progress").innerHTML = catalogue.progress.map((p) => `<option value="${p.id}">${p.name}</option>`).join("");
-for (const id of ["icons", "units", "paceAveraging", "hrAveraging", "progress", "showHrZone"]) {
+for (const id of ["icons", "units", "paceAveraging", "hrAveraging", "showHrZone"]) {
   const el = $(`#${id}`);
   el.value = String(id === "showHrZone" ? (settings.showHrZone ? 1 : 0) : settings[id]);
   el.addEventListener("change", () => {
     settings[id] = id === "showHrZone" ? el.value === "1" : Number(el.value);
+    render();
+  });
+}
+
+// ---------- Progress bars ----------
+
+// Goal units for each measure; measures without a goal box use the watch's goal or a share of a maximum
+const GOAL_UNITS = {
+  PROGRESS_STEPS: "steps",
+  PROGRESS_DISTANCE: "km or mi",
+  PROGRESS_TIME: "minutes",
+  PROGRESS_ASCENT: "m or ft",
+  PROGRESS_CALORIES: "kcal",
+  PROGRESS_CALORIES_TODAY: "kcal",
+  PROGRESS_INTENSITY_WEEK: "minutes",
+  PROGRESS_FLOORS: "floors",
+  PROGRESS_LAP_DISTANCE: "km or mi",
+  PROGRESS_LAP_TIME: "minutes",
+};
+const measureById = new Map(catalogue.progress.map((p) => [p.id, p]));
+const measureOptions = catalogue.progress.map((p) => `<option value="${p.id}">${esc(p.name)}</option>`).join("");
+
+function esc(text) {
+  return String(text).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
+}
+
+$("#bars").innerHTML = catalogue.progressBars
+  .map(
+    (b) => `<div class="bar-block" data-bar="${b.property}">
+      <div class="field-row"><label for="bar-${b.property}">${esc(b.name)}</label>
+        <select id="bar-${b.property}">${measureOptions}</select></div>
+      <div class="field-row goal-row"><label for="goal-${b.property}">Goal <span class="unit"></span></label>
+        <input type="number" id="goal-${b.property}" min="0" max="100000" step="any" inputmode="decimal"></div>
+    </div>`,
+  )
+  .join("");
+
+// Shows each bar's measure and goal, and only the goal boxes that apply
+function syncBars() {
+  const round = device.shape !== "rectangle";
+  for (const b of catalogue.progressBars) {
+    const block = document.querySelector(`[data-bar="${b.property}"]`);
+    const ring = b.property.startsWith("ring");
+    block.hidden = ring && !round;
+    const measure = measureById.get(settings[b.property] | 0) || measureById.get(0);
+    $(`#bar-${b.property}`).value = String(measure.id);
+    const goalRow = block.querySelector(".goal-row");
+    const input = $(`#goal-${b.property}`);
+    const unit = GOAL_UNITS[measure.key];
+    goalRow.hidden = !unit;
+    input.placeholder = measure.defaultGoal == null ? "Your watch's goal" : `Usual: ${measure.defaultGoal}`;
+    input.value = settings[b.goal] ? String(settings[b.goal]) : "";
+    block.querySelector(".unit").textContent = unit ? `(${unit})` : "";
+  }
+  $("#ring-note").hidden = round;
+}
+
+for (const b of catalogue.progressBars) {
+  $(`#bar-${b.property}`).addEventListener("change", (e) => {
+    settings[b.property] = Number(e.target.value);
+    settings[b.goal] = 0;
+    syncBars();
+    render();
+  });
+  $(`#goal-${b.property}`).addEventListener("input", (e) => {
+    const value = Number(e.target.value);
+    settings[b.goal] = Number.isFinite(value) && value > 0 ? Math.min(value, 100000) : 0;
     render();
   });
 }
@@ -235,8 +302,9 @@ $("#quick-copy").addEventListener("click", () => copy(code(), "Code copied"));
 $("#share").addEventListener("click", () => copy(`${location.origin}${location.pathname}?code=${code()}`, "Link copied"));
 $("#reset").addEventListener("click", () => {
   settings = defaultSettings(catalogue);
-  for (const id of ["icons", "units", "paceAveraging", "hrAveraging", "progress"]) $(`#${id}`).value = String(settings[id]);
+  for (const id of ["icons", "units", "paceAveraging", "hrAveraging"]) $(`#${id}`).value = String(settings[id]);
   $("#showHrZone").value = "0";
+  syncBars();
   render();
   toast("Back to Walker's screen");
 });
@@ -247,8 +315,9 @@ $("#load").addEventListener("click", () => {
     return;
   }
   settings = { ...defaultSettings(catalogue), ...loaded };
-  for (const id of ["icons", "units", "paceAveraging", "hrAveraging", "progress"]) $(`#${id}`).value = String(settings[id]);
+  for (const id of ["icons", "units", "paceAveraging", "hrAveraging"]) $(`#${id}`).value = String(settings[id]);
   $("#showHrZone").value = settings.showHrZone ? "1" : "0";
+  syncBars();
   $("#import-result").textContent = "Loaded. Your screen is shown on the left.";
   render();
 });
@@ -273,5 +342,6 @@ function render() {
   localStorage.setItem(STATE_KEY, JSON.stringify(settings));
 }
 
+syncBars();
 render();
 if (linked) toast("Screen loaded from your link");

@@ -22,6 +22,13 @@ export function loadDevices() {
 export function defaultSettings(catalogue) {
   return {
     progress: 1,
+    progressGoal: 0,
+    progress2: 0,
+    progress2Goal: 0,
+    ring: 0,
+    ringGoal: 0,
+    ring2: 0,
+    ring2Goal: 0,
     paceAveraging: 5,
     hrAveraging: 0,
     showHrZone: false,

@@ -37,14 +37,15 @@ function fromBase64Url(text) {
   return Uint8Array.from(binary, (c) => c.charCodeAt(0));
 }
 
-// settings: { property: number or boolean }. setupKeys: catalogue.setupKeys, in the order to write them.
+// settings: { property: number or boolean }. Tenths values (goals) are stored as 10x their value. setupKeys: catalogue.setupKeys, in the order to write them.
 export function encode(settings, setupKeys) {
   const bytes = [VERSION];
   for (const { key, property, type } of setupKeys) {
     if (!(property in settings)) continue;
     const value = settings[property];
     bytes.push(key);
-    varint(type === "boolean" ? (value ? 1 : 0) : Number(value), bytes);
+    const number = type === "boolean" ? (value ? 1 : 0) : type === "tenths" ? Math.round(Number(value) * 10) : Number(value);
+    varint(number, bytes);
   }
   bytes.push(crc8(bytes));
   return toBase64Url(bytes);
@@ -76,7 +77,9 @@ export function decode(code, setupKeys) {
       if (!(byte & 0x80)) break;
     }
     const known = byKey.get(key);
-    if (known) settings[known.property] = known.type === "boolean" ? value !== 0 : value;
+    if (known) {
+      settings[known.property] = known.type === "boolean" ? value !== 0 : known.type === "tenths" ? value / 10 : value;
+    }
   }
   return settings;
 }

@@ -91,8 +91,6 @@
               <option value="30" data-i18n="setup.avg30">Average over 30 seconds</option>
               <option value="60" data-i18n="setup.avg60">Average over 60 seconds</option>
             </select></div>
-          <div class="field-row"><label for="progress" data-i18n="setup.progress">Progress bar</label>
-            <select id="progress"></select></div>
           <div class="field-row"><label for="showHrZone" data-i18n="setup.zone">Zone number in the heart</label>
             <select id="showHrZone">
               <option value="0" data-i18n="setup.off">Off</option>
@@ -100,8 +98,15 @@
             </select></div>
         </section>
 
+        <section class="panel" aria-labelledby="bars-title">
+          <h2 id="bars-title"><span class="num">5</span><span data-i18n="setup.bars">Progress bars</span></h2>
+          <p class="muted" style="margin:0 0 6px;font-size:.9rem" data-i18n="setup.barsIntro">Each bar fills up towards its own goal. Leave a goal empty to use the usual one.</p>
+          <div id="bars"></div>
+          <p class="muted" style="margin:10px 0 0;font-size:.9rem" id="ring-note" hidden data-i18n="setup.ringNote">Edge rings are for round watches, so this watch won't show them.</p>
+        </section>
+
         <section class="panel" aria-labelledby="code-title" id="code-panel">
-          <h2 id="code-title"><span class="num">5</span><span data-i18n="setup.code">Your setup code</span></h2>
+          <h2 id="code-title"><span class="num">6</span><span data-i18n="setup.code">Your setup code</span></h2>
           <div class="code-box" id="code" aria-live="polite"></div>
           <div class="code-actions">
             <button class="button primary small" id="copy" type="button" data-i18n="setup.copy">Copy code</button>
