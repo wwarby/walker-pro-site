@@ -16,10 +16,10 @@ const PLACES = {
   s1: "Top row, left", s2: "Top row, right",
   s10: "Second row, left", s11: "Second row, right",
   s3: "Middle, left", s4: "Middle, centre", s5: "Middle, right",
-  s6: "Lower row, left", t6: "Lower row, left, second line",
-  s7: "Lower row, right", t7: "Lower row, right, second line",
-  s8: "Second lower row, left", t8: "Second lower row, left, second line",
-  s9: "Second lower row, right", t9: "Second lower row, right, second line",
+  s6: "Lower row, left", t6: "Lower row, left, 2nd line",
+  s7: "Lower row, right", t7: "Lower row, right, 2nd line",
+  s8: "Second lower row, left", t8: "Second lower row, left, 2nd line",
+  s9: "Second lower row, right", t9: "Second lower row, right, 2nd line",
   s12: "Bottom row, left", s13: "Bottom row, right",
 };
 
@@ -303,6 +303,108 @@ function renderSlots(layout) {
     })
     .join("");
 }
+// ---------- Slot map (wide screens): the watch in the middle, each position's field beside it, joined by a line ----------
+
+const map = $("#slot-map");
+const mapLeft = $("#map-left");
+const mapRight = $("#map-right");
+const mapLines = $("#map-lines");
+
+function renderMap() {
+  if (getComputedStyle(mapLeft).display === "none") {
+    mapLines.innerHTML = "";
+    return;
+  }
+  const watchBox = watch.getBoundingClientRect();
+  const middle = watchBox.left + watchBox.width / 2;
+  const spots = [...watch.querySelectorAll(".hit[data-target]")].map((el) => {
+    const r = el.getBoundingClientRect();
+    return { target: el.dataset.target, el, r, x: r.left + r.width / 2, y: r.top + r.height / 2 };
+  });
+  const left = [];
+  const right = [];
+  const centre = [];
+  for (const spot of spots) {
+    if (spot.x < middle - watchBox.width * 0.08) left.push(spot);
+    else if (spot.x > middle + watchBox.width * 0.08) right.push(spot);
+    else centre.push(spot);
+  }
+  // Centre positions (top and bottom lines, the middle badge) go to whichever side has room, top ones left first
+  for (const spot of centre.sort((a, b) => a.y - b.y)) (left.length <= right.length ? left : right).push(spot);
+  const button = (spot) => {
+    const f = fieldsById.get(settings[spot.target]);
+    return `<button type="button" class="map-button${selected === spot.target ? " selected" : ""}" data-target="${spot.target}">
+      <span class="place">${PLACES[spot.target] || spot.target}</span>
+      <span class="name">${f ? `<img src="${iconBase}${iconFile(f)}" alt="" width="20" height="20">` : ""}${f ? f.name : "Nothing"}</span></button>`;
+  };
+  left.sort((a, b) => a.y - b.y);
+  right.sort((a, b) => a.y - b.y);
+  mapLeft.innerHTML = left.map(button).join("");
+  mapRight.innerHTML = right.map(button).join("");
+
+  // The buttons change the map's height and so where the watch sits: measure the positions again
+  const watchNow = watch.getBoundingClientRect();
+  for (const spot of [...left, ...right]) {
+    spot.r = spot.el.getBoundingClientRect();
+    spot.x = spot.r.left + spot.r.width / 2;
+    spot.y = spot.r.top + spot.r.height / 2;
+  }
+  const centreX = watchNow.left + watchNow.width / 2;
+
+  // Lines from each button to a dot on its position
+  const box = map.getBoundingClientRect();
+  const lines = [];
+  const draw = (spot, side) => {
+    const b = (side === "left" ? mapLeft : mapRight).querySelector(`[data-target="${spot.target}"]`).getBoundingClientRect();
+    const startX = (side === "left" ? b.right : b.left) - box.left;
+    const startY = b.top + b.height / 2 - box.top;
+    const bendX = (side === "left" ? watchNow.left - 14 : watchNow.right + 14) - box.left;
+    const inset = Math.min(spot.r.width * 0.3, 40);
+    const isCentre = Math.abs(spot.x - centreX) < watchNow.width * 0.08;
+    const endX = (isCentre ? spot.x : side === "left" ? spot.r.left + inset : spot.r.right - inset) - box.left;
+    const endY = spot.y - box.top;
+    const on = selected === spot.target ? " on" : "";
+    lines.push(`<path class="map-line${on}" data-target="${spot.target}" d="M${startX.toFixed(1)} ${startY.toFixed(1)} H${bendX.toFixed(1)} L${endX.toFixed(1)} ${endY.toFixed(1)}"/>`);
+    lines.push(`<circle class="map-dot${on}" data-target="${spot.target}" cx="${endX.toFixed(1)}" cy="${endY.toFixed(1)}" r="3.5"/>`);
+  };
+  left.forEach((spot) => draw(spot, "left"));
+  right.forEach((spot) => draw(spot, "right"));
+  mapLines.setAttribute("viewBox", `0 0 ${box.width.toFixed(0)} ${box.height.toFixed(0)}`);
+  mapLines.innerHTML = lines.join("");
+}
+
+// Hovering a button or a position lights up the line between them
+function hover(target, on) {
+  map.querySelectorAll(`[data-target="${target}"]`).forEach((el) => el.classList.toggle("hover", on));
+}
+for (const side of [mapLeft, mapRight]) {
+  side.addEventListener("click", (event) => {
+    const b = event.target.closest(".map-button");
+    if (b) openPicker(b.dataset.target);
+  });
+  side.addEventListener("mouseover", (event) => {
+    const b = event.target.closest(".map-button");
+    if (b) hover(b.dataset.target, true);
+  });
+  side.addEventListener("mouseout", (event) => {
+    const b = event.target.closest(".map-button");
+    if (b) hover(b.dataset.target, false);
+  });
+}
+watch.addEventListener("mouseover", (event) => {
+  const t = event.target.closest("[data-target]");
+  if (t) hover(t.dataset.target, true);
+});
+watch.addEventListener("mouseout", (event) => {
+  const t = event.target.closest("[data-target]");
+  if (t) hover(t.dataset.target, false);
+});
+let resizeTimer;
+addEventListener("resize", () => {
+  clearTimeout(resizeTimer);
+  resizeTimer = setTimeout(renderMap, 80);
+});
+
 $("#slots").addEventListener("click", (event) => {
   const button = event.target.closest(".slot-button");
   if (button) openPicker(button.dataset.target);
@@ -373,6 +475,7 @@ function render() {
     : `${device.width} × ${device.height} pixels${device.amoled ? ", AMOLED" : ""}.`;
   renderLayouts();
   renderSlots(layout);
+  requestAnimationFrame(renderMap);
   $("#code").textContent = code();
   $("#quick-code").textContent = code();
   localStorage.setItem(STATE_KEY, JSON.stringify(settings));

@@ -84,8 +84,8 @@ export function renderWatch(o) {
   // Edge ring (round screens only): text keeps clear of it, as on the watch (WalkerLayout.ringWidth)
   const progressKey = (id) => (o.catalogue.progress.find((p) => p.id === (id | 0)) || {}).key;
   const ringMeasures = round ? [st.ring, st.ring2].map(progressKey).filter((k) => k && k !== "PROGRESS_NONE") : [];
-  const ringWidth = ringMeasures.length ? Math.max(3, Math.round(W * 0.022)) : 0;
-  const edgeInset = ringWidth ? ringWidth + Math.max(2, Math.round(W * 0.01)) : 0;
+  const ringWidth = ringMeasures.length ? Math.max(3, Math.round(W * 0.018)) : 0;
+  const edgeInset = ringWidth ? ringWidth + Math.max(2, Math.round(W * 0.006)) : 0;
   const halfChord = (y) => {
     if (!round) return W / 2;
     const rr = r - edgeInset;
@@ -225,7 +225,13 @@ export function renderWatch(o) {
       const labelCap = h * 0.13;
       const centre = field(st[`s${b.slots[1]}`]);
       const badgeText = centre ? value(centre) : "";
-      const badgeSize = h * 0.16 * EM_PER_CAP;
+      // The centre value can be as tall as 0.22 of the band; it sits level with its neighbours, or lower to
+      // clear the icon, and shrinks only when the band is too short for both (as on the watch)
+      let badgeCap = h * 0.22;
+      const badgeValueY = () => Math.max(valueY, badgeY + iconSize * 0.4 + badgeCap * 0.5 + 1);
+      while (badgeValueY() + badgeCap * 0.5 > b.bottom - 1 && badgeCap > h * 0.1) badgeCap *= 0.9;
+      const badgeTextY = badgeValueY();
+      const badgeSize = badgeCap * EM_PER_CAP;
       const badgeHalf = centre ? Math.max(textWidth(badgeText, badgeSize), iconSize) / 2 : 0;
       const inner = cx - badgeHalf - Math.max(margin, gap / 2);
       const outer = cx - halfChord(farEdge(valueY, valueCap)) + margin / 2;
@@ -269,13 +275,15 @@ export function renderWatch(o) {
       if (centre) {
         if (centre.key === "HEART_RATE") {
           // The watch draws a red heart here, with the zone inside when that option is on
-          const s = iconSize / 24;
-          parts.push(`<path transform="translate(${(cx - iconSize / 2).toFixed(1)} ${(badgeY - iconSize / 2).toFixed(1)}) scale(${s.toFixed(3)})" d="M12 21.4 10.6 20.1C5.4 15.4 2 12.3 2 8.5 2 5.4 4.4 3 7.5 3c1.7 0 3.4.8 4.5 2.1C13.1 3.8 14.8 3 16.5 3 19.6 3 22 5.4 22 8.5c0 3.8-3.4 6.9-8.6 11.6z" fill="#e8202a"/>`);
-          if (st.showHrZone) text(cx, badgeY - iconSize * 0.06, iconSize * 0.5, "3", "middle", "#ffffff", 700);
+          // Smaller than the field icons, as on the watch (7.5% of the screen, 10.5% with the zone inside)
+          const heart = iconSize * (st.showHrZone ? 0.88 : 0.63);
+          const s = heart / 24;
+          parts.push(`<path transform="translate(${(cx - heart / 2).toFixed(1)} ${(badgeY - heart / 2).toFixed(1)}) scale(${s.toFixed(3)})" d="M12 21.4 10.6 20.1C5.4 15.4 2 12.3 2 8.5 2 5.4 4.4 3 7.5 3c1.7 0 3.4.8 4.5 2.1C13.1 3.8 14.8 3 16.5 3 19.6 3 22 5.4 22 8.5c0 3.8-3.4 6.9-8.6 11.6z" fill="#e8202a"/>`);
+          if (st.showHrZone) text(cx, badgeY - heart * 0.06, heart * 0.5, "3", "middle", "#ffffff", 700);
         } else {
           image(iconFile(centre), cx - iconSize / 2, badgeY - iconSize / 2, iconSize);
         }
-        text(cx, valueY, fit(badgeText, badgeSize, badgeHalf * 2 + margin), badgeText, "middle");
+        text(cx, badgeTextY, fit(badgeText, badgeSize, badgeHalf * 2 + margin), badgeText, "middle");
       }
       hit(`s${b.slots[0]}`, outer, b.top, inner - outer, h);
       hit(`s${b.slots[1]}`, inner, b.top, W - inner * 2, h);
