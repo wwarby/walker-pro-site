@@ -1,0 +1,34 @@
+// Shared loading for every page
+import { initLanguage } from "./i18n.js";
+
+const base = new URL("../", import.meta.url);
+
+export const iconBase = new URL("icons/", base).href;
+
+let cataloguePromise = null;
+let devicesPromise = null;
+
+export function loadCatalogue() {
+  cataloguePromise ??= fetch(new URL("data/catalogue.json", base)).then((r) => r.json());
+  return cataloguePromise;
+}
+
+export function loadDevices() {
+  devicesPromise ??= fetch(new URL("data/devices.json", base)).then((r) => r.json());
+  return devicesPromise;
+}
+
+// The default settings: Walker's screen, as stored in the catalogue
+export function defaultSettings(catalogue) {
+  return {
+    progress: 1,
+    paceAveraging: 5,
+    hrAveraging: 0,
+    showHrZone: false,
+    units: 0,
+    icons: 0,
+    ...catalogue.defaults,
+  };
+}
+
+export const ready = initLanguage();

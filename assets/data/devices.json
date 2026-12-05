@@ -1,0 +1,884 @@
+[
+ {
+  "id": "approachs50",
+  "name": "Approach S50",
+  "width": 390,
+  "height": 390,
+  "shape": "round",
+  "amoled": true,
+  "premium": true
+ },
+ {
+  "id": "approachs7042mm",
+  "name": "Approach S70 42mm",
+  "width": 390,
+  "height": 390,
+  "shape": "round",
+  "amoled": true,
+  "premium": true
+ },
+ {
+  "id": "approachs7047mm",
+  "name": "Approach S70 47mm",
+  "width": 454,
+  "height": 454,
+  "shape": "round",
+  "amoled": true,
+  "premium": true
+ },
+ {
+  "id": "approachs7243mm",
+  "name": "Approach S72 43mm",
+  "width": 416,
+  "height": 416,
+  "shape": "round",
+  "amoled": true,
+  "premium": true
+ },
+ {
+  "id": "approachs7247mm",
+  "name": "Approach S72 47mm",
+  "width": 454,
+  "height": 454,
+  "shape": "round",
+  "amoled": true,
+  "premium": true
+ },
+ {
+  "id": "d2airx10",
+  "name": "D2 Air X10",
+  "width": 416,
+  "height": 416,
+  "shape": "round",
+  "amoled": true,
+  "premium": true
+ },
+ {
+  "id": "d2delta",
+  "name": "D2 Delta",
+  "width": 240,
+  "height": 240,
+  "shape": "round",
+  "amoled": false,
+  "premium": false
+ },
+ {
+  "id": "d2deltapx",
+  "name": "D2 Delta PX",
+  "width": 240,
+  "height": 240,
+  "shape": "round",
+  "amoled": false,
+  "premium": false
+ },
+ {
+  "id": "d2deltas",
+  "name": "D2 Delta S",
+  "width": 240,
+  "height": 240,
+  "shape": "round",
+  "amoled": false,
+  "premium": false
+ },
+ {
+  "id": "d2mach1",
+  "name": "D2 Mach 1",
+  "width": 416,
+  "height": 416,
+  "shape": "round",
+  "amoled": true,
+  "premium": true
+ },
+ {
+  "id": "d2mach2",
+  "name": "D2 Mach 2",
+  "width": 454,
+  "height": 454,
+  "shape": "round",
+  "amoled": true,
+  "premium": false
+ },
+ {
+  "id": "d2mach2pro",
+  "name": "D2 Mach 2 Pro",
+  "width": 454,
+  "height": 454,
+  "shape": "round",
+  "amoled": true,
+  "premium": false
+ },
+ {
+  "id": "descentg2",
+  "name": "Descent G2",
+  "width": 390,
+  "height": 390,
+  "shape": "round",
+  "amoled": true,
+  "premium": true
+ },
+ {
+  "id": "descentmk1",
+  "name": "Descent Mk1",
+  "width": 240,
+  "height": 240,
+  "shape": "round",
+  "amoled": false,
+  "premium": false
+ },
+ {
+  "id": "descentmk2",
+  "name": "Descent Mk2 / Mk2i",
+  "width": 280,
+  "height": 280,
+  "shape": "round",
+  "amoled": false,
+  "premium": false
+ },
+ {
+  "id": "descentmk2s",
+  "name": "Descent Mk2 S",
+  "width": 240,
+  "height": 240,
+  "shape": "round",
+  "amoled": false,
+  "premium": false
+ },
+ {
+  "id": "descentmk343mm",
+  "name": "Descent Mk3 43mm / Mk3i 43mm",
+  "width": 390,
+  "height": 390,
+  "shape": "round",
+  "amoled": true,
+  "premium": true
+ },
+ {
+  "id": "descentmk351mm",
+  "name": "Descent Mk3i 51mm",
+  "width": 454,
+  "height": 454,
+  "shape": "round",
+  "amoled": true,
+  "premium": true
+ },
+ {
+  "id": "enduro3",
+  "name": "Enduro 3",
+  "width": 280,
+  "height": 280,
+  "shape": "round",
+  "amoled": false,
+  "premium": false
+ },
+ {
+  "id": "enduro4",
+  "name": "Enduro 4",
+  "width": 280,
+  "height": 280,
+  "shape": "round",
+  "amoled": false,
+  "premium": false
+ },
+ {
+  "id": "epix2",
+  "name": "epix (Gen 2) / quatix 7 Sapphire",
+  "width": 416,
+  "height": 416,
+  "shape": "round",
+  "amoled": true,
+  "premium": true
+ },
+ {
+  "id": "epix2pro42mm",
+  "name": "epix Pro (Gen 2) 42mm",
+  "width": 390,
+  "height": 390,
+  "shape": "round",
+  "amoled": true,
+  "premium": true
+ },
+ {
+  "id": "epix2pro47mm",
+  "name": "epix Pro (Gen 2) 47mm / quatix 7 Pro",
+  "width": 416,
+  "height": 416,
+  "shape": "round",
+  "amoled": true,
+  "premium": true
+ },
+ {
+  "id": "epix2pro51mm",
+  "name": "epix Pro (Gen 2) 51mm / D2 Mach 1 Pro / tactix 7 – AMOLED Edition",
+  "width": 454,
+  "height": 454,
+  "shape": "round",
+  "amoled": true,
+  "premium": true
+ },
+ {
+  "id": "fr165",
+  "name": "Forerunner 165",
+  "width": 390,
+  "height": 390,
+  "shape": "round",
+  "amoled": true,
+  "premium": true
+ },
+ {
+  "id": "fr165m",
+  "name": "Forerunner 165 Music",
+  "width": 390,
+  "height": 390,
+  "shape": "round",
+  "amoled": true,
+  "premium": true
+ },
+ {
+  "id": "fr170",
+  "name": "Forerunner 170",
+  "width": 390,
+  "height": 390,
+  "shape": "round",
+  "amoled": true,
+  "premium": true
+ },
+ {
+  "id": "fr170m",
+  "name": "Forerunner 170 Music",
+  "width": 390,
+  "height": 390,
+  "shape": "round",
+  "amoled": true,
+  "premium": true
+ },
+ {
+  "id": "fr245m",
+  "name": "Forerunner 245 Music",
+  "width": 240,
+  "height": 240,
+  "shape": "round",
+  "amoled": false,
+  "premium": false
+ },
+ {
+  "id": "fr255",
+  "name": "Forerunner 255",
+  "width": 260,
+  "height": 260,
+  "shape": "round",
+  "amoled": false,
+  "premium": true
+ },
+ {
+  "id": "fr255m",
+  "name": "Forerunner 255 Music",
+  "width": 260,
+  "height": 260,
+  "shape": "round",
+  "amoled": false,
+  "premium": true
+ },
+ {
+  "id": "fr255s",
+  "name": "Forerunner 255s",
+  "width": 218,
+  "height": 218,
+  "shape": "round",
+  "amoled": false,
+  "premium": true
+ },
+ {
+  "id": "fr255sm",
+  "name": "Forerunner 255s Music",
+  "width": 218,
+  "height": 218,
+  "shape": "round",
+  "amoled": false,
+  "premium": true
+ },
+ {
+  "id": "fr265",
+  "name": "Forerunner 265",
+  "width": 416,
+  "height": 416,
+  "shape": "round",
+  "amoled": true,
+  "premium": true
+ },
+ {
+  "id": "fr265s",
+  "name": "Forerunner 265s",
+  "width": 360,
+  "height": 360,
+  "shape": "round",
+  "amoled": true,
+  "premium": true
+ },
+ {
+  "id": "fr57042mm",
+  "name": "Forerunner 570 42mm",
+  "width": 390,
+  "height": 390,
+  "shape": "round",
+  "amoled": true,
+  "premium": true
+ },
+ {
+  "id": "fr57047mm",
+  "name": "Forerunner 570 47mm",
+  "width": 454,
+  "height": 454,
+  "shape": "round",
+  "amoled": true,
+  "premium": true
+ },
+ {
+  "id": "fr70",
+  "name": "Forerunner 70",
+  "width": 390,
+  "height": 390,
+  "shape": "round",
+  "amoled": true,
+  "premium": true
+ },
+ {
+  "id": "fr745",
+  "name": "Forerunner 745",
+  "width": 240,
+  "height": 240,
+  "shape": "round",
+  "amoled": false,
+  "premium": false
+ },
+ {
+  "id": "fr945",
+  "name": "Forerunner 945",
+  "width": 240,
+  "height": 240,
+  "shape": "round",
+  "amoled": false,
+  "premium": false
+ },
+ {
+  "id": "fr945lte",
+  "name": "Forerunner 945 LTE",
+  "width": 240,
+  "height": 240,
+  "shape": "round",
+  "amoled": false,
+  "premium": false
+ },
+ {
+  "id": "fr955",
+  "name": "Forerunner 955 / Solar",
+  "width": 260,
+  "height": 260,
+  "shape": "round",
+  "amoled": false,
+  "premium": true
+ },
+ {
+  "id": "fr965",
+  "name": "Forerunner 965",
+  "width": 454,
+  "height": 454,
+  "shape": "round",
+  "amoled": true,
+  "premium": true
+ },
+ {
+  "id": "fr970",
+  "name": "Forerunner 970",
+  "width": 454,
+  "height": 454,
+  "shape": "round",
+  "amoled": true,
+  "premium": false
+ },
+ {
+  "id": "fenix5plus",
+  "name": "fēnix 5 Plus",
+  "width": 240,
+  "height": 240,
+  "shape": "round",
+  "amoled": false,
+  "premium": false
+ },
+ {
+  "id": "fenix5splus",
+  "name": "fēnix 5S Plus",
+  "width": 240,
+  "height": 240,
+  "shape": "round",
+  "amoled": false,
+  "premium": false
+ },
+ {
+  "id": "fenix5x",
+  "name": "fēnix 5X / tactix Charlie",
+  "width": 240,
+  "height": 240,
+  "shape": "round",
+  "amoled": false,
+  "premium": false
+ },
+ {
+  "id": "fenix5xplus",
+  "name": "fēnix 5X Plus",
+  "width": 240,
+  "height": 240,
+  "shape": "round",
+  "amoled": false,
+  "premium": false
+ },
+ {
+  "id": "fenix6pro",
+  "name": "fēnix 6 Pro / 6 Sapphire / 6 Pro Solar / 6 Pro Dual Power / quatix 6",
+  "width": 260,
+  "height": 260,
+  "shape": "round",
+  "amoled": false,
+  "premium": false
+ },
+ {
+  "id": "fenix6spro",
+  "name": "fēnix 6S Pro / 6S Sapphire / 6S Pro Solar / 6S Pro Dual Power",
+  "width": 240,
+  "height": 240,
+  "shape": "round",
+  "amoled": false,
+  "premium": false
+ },
+ {
+  "id": "fenix6xpro",
+  "name": "fēnix 6X Pro / 6X Sapphire / 6X Pro Solar / tactix Delta Sapphire / Delta Solar / Delta Solar - Ballistics Edition / quatix 6X / 6X Solar / 6X Dual Power",
+  "width": 280,
+  "height": 280,
+  "shape": "round",
+  "amoled": false,
+  "premium": false
+ },
+ {
+  "id": "fenix7",
+  "name": "fēnix 7 / quatix 7",
+  "width": 260,
+  "height": 260,
+  "shape": "round",
+  "amoled": false,
+  "premium": true
+ },
+ {
+  "id": "fenix7pro",
+  "name": "fēnix 7 Pro",
+  "width": 260,
+  "height": 260,
+  "shape": "round",
+  "amoled": false,
+  "premium": true
+ },
+ {
+  "id": "fenix7pronowifi",
+  "name": "fēnix 7 Pro - Solar Edition (no Wi-Fi)",
+  "width": 260,
+  "height": 260,
+  "shape": "round",
+  "amoled": false,
+  "premium": true
+ },
+ {
+  "id": "fenix7s",
+  "name": "fēnix 7S",
+  "width": 240,
+  "height": 240,
+  "shape": "round",
+  "amoled": false,
+  "premium": true
+ },
+ {
+  "id": "fenix7spro",
+  "name": "fēnix 7S Pro",
+  "width": 240,
+  "height": 240,
+  "shape": "round",
+  "amoled": false,
+  "premium": true
+ },
+ {
+  "id": "fenix7x",
+  "name": "fēnix 7X / tactix 7 / quatix 7X Solar / Enduro 2",
+  "width": 280,
+  "height": 280,
+  "shape": "round",
+  "amoled": false,
+  "premium": true
+ },
+ {
+  "id": "fenix7xpro",
+  "name": "fēnix 7X Pro",
+  "width": 280,
+  "height": 280,
+  "shape": "round",
+  "amoled": false,
+  "premium": true
+ },
+ {
+  "id": "fenix7xpronowifi",
+  "name": "fēnix 7X Pro - Solar Edition (no Wi-Fi)",
+  "width": 280,
+  "height": 280,
+  "shape": "round",
+  "amoled": false,
+  "premium": true
+ },
+ {
+  "id": "fenix843mm",
+  "name": "fēnix 8 43mm",
+  "width": 416,
+  "height": 416,
+  "shape": "round",
+  "amoled": true,
+  "premium": false
+ },
+ {
+  "id": "fenix847mm",
+  "name": "fēnix 8 47mm / 51mm / tactix 8 47mm / 51mm / quatix 8 47mm / 51mm",
+  "width": 454,
+  "height": 454,
+  "shape": "round",
+  "amoled": true,
+  "premium": false
+ },
+ {
+  "id": "fenix8pro47mm",
+  "name": "fēnix 8 Pro 47mm / 51mm / MicroLED / quatix 8 Pro 47mm / 51mm",
+  "width": 454,
+  "height": 454,
+  "shape": "round",
+  "amoled": true,
+  "premium": false
+ },
+ {
+  "id": "fenix8solar47mm",
+  "name": "fēnix 8 Solar 47mm",
+  "width": 260,
+  "height": 260,
+  "shape": "round",
+  "amoled": false,
+  "premium": false
+ },
+ {
+  "id": "fenix8solar51mm",
+  "name": "fēnix 8 Solar 51mm / tactix 8 Solar 51mm",
+  "width": 280,
+  "height": 280,
+  "shape": "round",
+  "amoled": false,
+  "premium": false
+ },
+ {
+  "id": "fenix943mm",
+  "name": "fēnix 9 43mm",
+  "width": 416,
+  "height": 416,
+  "shape": "round",
+  "amoled": true,
+  "premium": false
+ },
+ {
+  "id": "fenix947mm",
+  "name": "fēnix 9 47mm / 51mm",
+  "width": 454,
+  "height": 454,
+  "shape": "round",
+  "amoled": true,
+  "premium": false
+ },
+ {
+  "id": "fenix9pro43mm",
+  "name": "fēnix 9 Pro 43mm",
+  "width": 416,
+  "height": 416,
+  "shape": "round",
+  "amoled": true,
+  "premium": false
+ },
+ {
+  "id": "fenix9pro47mm",
+  "name": "fēnix 9 Pro 47mm",
+  "width": 454,
+  "height": 454,
+  "shape": "round",
+  "amoled": true,
+  "premium": false
+ },
+ {
+  "id": "fenix9pro51mm",
+  "name": "fēnix 9 Pro 51mm",
+  "width": 466,
+  "height": 466,
+  "shape": "round",
+  "amoled": true,
+  "premium": false
+ },
+ {
+  "id": "fenix9prosolar47mm",
+  "name": "fēnix 9 Pro Solar 47mm",
+  "width": 260,
+  "height": 260,
+  "shape": "round",
+  "amoled": false,
+  "premium": false
+ },
+ {
+  "id": "fenix9prosolar51mm",
+  "name": "fēnix 9 Pro Solar 51mm",
+  "width": 280,
+  "height": 280,
+  "shape": "round",
+  "amoled": false,
+  "premium": false
+ },
+ {
+  "id": "fenixe",
+  "name": "fēnix E",
+  "width": 416,
+  "height": 416,
+  "shape": "round",
+  "amoled": true,
+  "premium": false
+ },
+ {
+  "id": "instinct3amoled45mm",
+  "name": "Instinct 3 AMOLED 45mm",
+  "width": 390,
+  "height": 390,
+  "shape": "round",
+  "amoled": true,
+  "premium": false
+ },
+ {
+  "id": "instinct3amoled50mm",
+  "name": "Instinct 3 AMOLED 50mm",
+  "width": 416,
+  "height": 416,
+  "shape": "round",
+  "amoled": true,
+  "premium": false
+ },
+ {
+  "id": "instinctcrossoveramoled",
+  "name": "Instinct Crossover AMOLED",
+  "width": 390,
+  "height": 390,
+  "shape": "round",
+  "amoled": true,
+  "premium": false
+ },
+ {
+  "id": "marq2",
+  "name": "MARQ (Gen 2) Athlete / Adventurer / Captain / Golfer / Carbon Edition / Commander - Carbon Edition",
+  "width": 390,
+  "height": 390,
+  "shape": "round",
+  "amoled": true,
+  "premium": true
+ },
+ {
+  "id": "marq2aviator",
+  "name": "MARQ (Gen 2) Aviator",
+  "width": 390,
+  "height": 390,
+  "shape": "round",
+  "amoled": true,
+  "premium": true
+ },
+ {
+  "id": "marq3",
+  "name": "MARQ (Gen 3) Athlete / Adventurer / Aviator / Commander / Golfer / Diver",
+  "width": 454,
+  "height": 454,
+  "shape": "round",
+  "amoled": true,
+  "premium": false
+ },
+ {
+  "id": "marqadventurer",
+  "name": "MARQ Adventurer",
+  "width": 240,
+  "height": 240,
+  "shape": "round",
+  "amoled": false,
+  "premium": false
+ },
+ {
+  "id": "marqathlete",
+  "name": "MARQ Athlete",
+  "width": 240,
+  "height": 240,
+  "shape": "round",
+  "amoled": false,
+  "premium": false
+ },
+ {
+  "id": "marqaviator",
+  "name": "MARQ Aviator",
+  "width": 240,
+  "height": 240,
+  "shape": "round",
+  "amoled": false,
+  "premium": false
+ },
+ {
+  "id": "marqcaptain",
+  "name": "MARQ Captain / MARQ Captain: American Magic Edition",
+  "width": 240,
+  "height": 240,
+  "shape": "round",
+  "amoled": false,
+  "premium": false
+ },
+ {
+  "id": "marqcommander",
+  "name": "MARQ Commander",
+  "width": 240,
+  "height": 240,
+  "shape": "round",
+  "amoled": false,
+  "premium": false
+ },
+ {
+  "id": "marqdriver",
+  "name": "MARQ Driver",
+  "width": 240,
+  "height": 240,
+  "shape": "round",
+  "amoled": false,
+  "premium": false
+ },
+ {
+  "id": "marqexpedition",
+  "name": "MARQ Expedition",
+  "width": 240,
+  "height": 240,
+  "shape": "round",
+  "amoled": false,
+  "premium": false
+ },
+ {
+  "id": "marqgolfer",
+  "name": "MARQ Golfer",
+  "width": 240,
+  "height": 240,
+  "shape": "round",
+  "amoled": false,
+  "premium": false
+ },
+ {
+  "id": "venu2",
+  "name": "Venu 2",
+  "width": 416,
+  "height": 416,
+  "shape": "round",
+  "amoled": true,
+  "premium": true
+ },
+ {
+  "id": "venu2plus",
+  "name": "Venu 2 Plus",
+  "width": 416,
+  "height": 416,
+  "shape": "round",
+  "amoled": true,
+  "premium": true
+ },
+ {
+  "id": "venu2s",
+  "name": "Venu 2S",
+  "width": 360,
+  "height": 360,
+  "shape": "round",
+  "amoled": true,
+  "premium": true
+ },
+ {
+  "id": "venu3",
+  "name": "Venu 3",
+  "width": 454,
+  "height": 454,
+  "shape": "round",
+  "amoled": true,
+  "premium": true
+ },
+ {
+  "id": "venu3s",
+  "name": "Venu 3S",
+  "width": 390,
+  "height": 390,
+  "shape": "round",
+  "amoled": true,
+  "premium": true
+ },
+ {
+  "id": "venu441mm",
+  "name": "Venu 4 41mm",
+  "width": 390,
+  "height": 390,
+  "shape": "round",
+  "amoled": true,
+  "premium": true
+ },
+ {
+  "id": "venu445mm",
+  "name": "Venu 4 45mm / D2 Air X15",
+  "width": 454,
+  "height": 454,
+  "shape": "round",
+  "amoled": true,
+  "premium": true
+ },
+ {
+  "id": "venusq2",
+  "name": "Venu Sq 2",
+  "width": 320,
+  "height": 360,
+  "shape": "rectangle",
+  "amoled": true,
+  "premium": true
+ },
+ {
+  "id": "venusq2m",
+  "name": "Venu Sq 2 Music",
+  "width": 320,
+  "height": 360,
+  "shape": "rectangle",
+  "amoled": true,
+  "premium": true
+ },
+ {
+  "id": "venux1",
+  "name": "Venu X1",
+  "width": 448,
+  "height": 486,
+  "shape": "rectangle",
+  "amoled": true,
+  "premium": true
+ },
+ {
+  "id": "vivoactive5",
+  "name": "vívoactive 5",
+  "width": 390,
+  "height": 390,
+  "shape": "round",
+  "amoled": true,
+  "premium": true
+ },
+ {
+  "id": "vivoactive6",
+  "name": "vívoactive 6",
+  "width": 390,
+  "height": 390,
+  "shape": "round",
+  "amoled": true,
+  "premium": true
+ }
+]

@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Set up your screen · Walker Pro</title>
+  <meta name="description" content="Choose the layout and every field on your Walker Pro screen, then copy one short code into the app's settings.">
+  <link rel="canonical" href="https://walker-pro.wwarby.com/setup/">
+  <meta name="theme-color" content="#0a0c0f">
+  <link rel="icon" href="../assets/img/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
+  <link rel="stylesheet" href="../assets/css/site.css">
+  <script type="module" src="../assets/js/composer.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main" data-i18n="skip">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="../"><img src="../assets/img/icon.svg" alt="" width="34" height="34"><span>Walker <span class="pro">Pro</span></span></a>
+      <nav class="nav" aria-label="Main">
+        <a href="../#fields" data-i18n="nav.fields">Fields</a>
+        <a href="../#layouts" data-i18n="nav.layouts">Layouts</a>
+        <a href="../help/" data-i18n="nav.help">Help</a>
+        <a class="button primary small" href="./" aria-current="page" data-i18n="nav.setup">Set up your screen</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="wrap">
+    <div class="page-head">
+      <h1 data-i18n="setup.title">Set up your screen</h1>
+      <p data-i18n="setup.lede">Tap any number on the watch to change it. When it looks right, copy your code into Walker Pro's settings in the Garmin Connect app.</p>
+    </div>
+
+    <div class="composer">
+      <div class="preview">
+        <div class="watch" id="watch"></div>
+        <p class="hint" id="hint" data-i18n="setup.hint">Tap a number to change it</p>
+        <div class="quick-code">
+          <code id="quick-code"></code>
+          <button class="button primary small" id="quick-copy" type="button" data-i18n="setup.copy">Copy code</button>
+        </div>
+        <p class="hint" style="margin-top:8px"><a href="#code-panel" data-i18n="setup.how">How to use your code</a></p>
+      </div>
+
+      <div>
+        <section class="panel" aria-labelledby="watch-title">
+          <h2 id="watch-title"><span class="num">1</span><span data-i18n="setup.watch">Your watch</span></h2>
+          <select id="device" aria-label="Your watch"></select>
+          <p class="muted" style="margin:10px 0 0;font-size:.9rem" id="device-note"></p>
+        </section>
+
+        <section class="panel" aria-labelledby="layout-title">
+          <h2 id="layout-title"><span class="num">2</span><span data-i18n="setup.layout">Layout</span></h2>
+          <div class="layout-options" id="layouts"></div>
+        </section>
+
+        <section class="panel" aria-labelledby="fields-title">
+          <h2 id="fields-title"><span class="num">3</span><span data-i18n="setup.fields">Fields</span></h2>
+          <div id="slots"></div>
+        </section>
+
+        <section class="panel" aria-labelledby="options-title">
+          <h2 id="options-title"><span class="num">4</span><span data-i18n="setup.options">Options</span></h2>
+          <div class="field-row"><label for="icons" data-i18n="setup.icons">Icons</label>
+            <select id="icons">
+              <option value="0" data-i18n="setup.icons0">Lower rows only, like Walker</option>
+              <option value="1" data-i18n="setup.icons1">Everywhere there's room</option>
+              <option value="2" data-i18n="setup.icons2">Everywhere</option>
+              <option value="3" data-i18n="setup.icons3">Never</option>
+            </select></div>
+          <div class="field-row"><label for="units" data-i18n="setup.units">Units</label>
+            <select id="units">
+              <option value="0" data-i18n="setup.units0">Same as my watch</option>
+              <option value="1" data-i18n="setup.units1">Kilometres and metres</option>
+              <option value="2" data-i18n="setup.units2">Miles and feet</option>
+            </select></div>
+          <div class="field-row"><label for="paceAveraging" data-i18n="setup.pace">Pace and speed</label>
+            <select id="paceAveraging">
+              <option value="0" data-i18n="setup.instant">Instant</option>
+              <option value="5" data-i18n="setup.avg5">Average over 5 seconds</option>
+              <option value="10" data-i18n="setup.avg10">Average over 10 seconds</option>
+              <option value="30" data-i18n="setup.avg30">Average over 30 seconds</option>
+              <option value="60" data-i18n="setup.avg60">Average over 60 seconds</option>
+            </select></div>
+          <div class="field-row"><label for="hrAveraging" data-i18n="setup.hr">Heart rate</label>
+            <select id="hrAveraging">
+              <option value="0" data-i18n="setup.instant">Instant</option>
+              <option value="5" data-i18n="setup.avg5">Average over 5 seconds</option>
+              <option value="10" data-i18n="setup.avg10">Average over 10 seconds</option>
+              <option value="30" data-i18n="setup.avg30">Average over 30 seconds</option>
+              <option value="60" data-i18n="setup.avg60">Average over 60 seconds</option>
+            </select></div>
+          <div class="field-row"><label for="progress" data-i18n="setup.progress">Progress bar</label>
+            <select id="progress"></select></div>
+          <div class="field-row"><label for="showHrZone" data-i18n="setup.zone">Zone number in the heart</label>
+            <select id="showHrZone">
+              <option value="0" data-i18n="setup.off">Off</option>
+              <option value="1" data-i18n="setup.on">On</option>
+            </select></div>
+        </section>
+
+        <section class="panel" aria-labelledby="code-title" id="code-panel">
+          <h2 id="code-title"><span class="num">5</span><span data-i18n="setup.code">Your setup code</span></h2>
+          <div class="code-box" id="code" aria-live="polite"></div>
+          <div class="code-actions">
+            <button class="button primary small" id="copy" type="button" data-i18n="setup.copy">Copy code</button>
+            <button class="button ghost small" id="share" type="button" data-i18n="setup.share">Copy link to this screen</button>
+            <button class="button ghost small" id="reset" type="button" data-i18n="setup.reset">Start again</button>
+          </div>
+          <ol class="steps" style="margin-top:24px">
+            <li><div><strong data-i18n="setup.apply1">Open Walker Pro's settings</strong><span data-i18n="setup.apply1b">In the Garmin Connect app: your watch › Activities, Apps &amp; More › Data Fields › Walker Pro › Settings. The Connect IQ Store app and Garmin Express work too.</span></div></li>
+            <li><div><strong data-i18n="setup.apply2">Paste the code into "Setup code" and save</strong><span data-i18n="setup.apply2b">Your watch shows "Setup applied" the next time the Walker Pro screen appears. The code box empties itself once it's been used.</span></div></li>
+          </ol>
+          <p class="muted" style="font-size:.9rem;margin:0" data-i18n="setup.more">Trouble? See the <a href="../help/">help page</a>.</p>
+        </section>
+
+        <section class="panel" aria-labelledby="import-title">
+          <h2 id="import-title" data-i18n="setup.import">Edit an existing code</h2>
+          <div style="display:flex;gap:10px">
+            <input type="text" id="import" placeholder="Paste a setup code" data-i18n-attr="placeholder:setup.importPlaceholder" autocomplete="off" spellcheck="false">
+            <button class="button ghost small" id="load" type="button" data-i18n="setup.load">Load</button>
+          </div>
+          <p class="muted" id="import-result" style="margin:10px 0 0;font-size:.9rem" aria-live="polite"></p>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <dialog class="picker" id="picker" aria-labelledby="picker-title">
+    <header>
+      <div class="title"><span id="picker-title">Choose a field</span><button class="close" type="button" id="picker-close" aria-label="Close">×</button></div>
+      <input type="search" id="picker-search" placeholder="Search fields" data-i18n-attr="placeholder:setup.search" autocomplete="off">
+    </header>
+    <div class="groups" id="picker-groups"></div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status"></div>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div><strong>Walker Pro</strong> <span data-i18n="footer.by">by William Warby</span></div>
+      <nav aria-label="Footer">
+        <a href="../" data-i18n="footer.home">Home</a>
+        <a href="../help/" data-i18n="nav.help">Help</a>
+        <label class="language" hidden><span class="skip" data-i18n="footer.language">Language</span><select id="language" aria-label="Language"></select></label>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>
