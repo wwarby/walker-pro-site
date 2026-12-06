@@ -29,6 +29,18 @@ const PROGRESS_SAMPLE = {
   PROGRESS_BODY_BATTERY: [0.72, "#00ff00"],
   PROGRESS_BATTERY: [0.81, "#00ff00"],
 };
+// Stepped measures: [end, colour] steps along the bar and where the marker sits (null for none). The sample
+// zones are 95-190 bpm in equal steps with the heart rate at 140; the sample times favour zones 2-3.
+const ZONE_COLOURS = ["#555555", "#aaaaaa", "#00aaff", "#00aa00", "#ffaa00", "#ff0000"];
+const steps = (sizes) => {
+  const total = sizes.reduce((a, b) => a + b, 0);
+  let sum = 0;
+  return sizes.map((size, z) => [(sum += size) / total, ZONE_COLOURS[z], size]).filter((s) => s[2] > 0);
+};
+const STEPPED_SAMPLE = {
+  PROGRESS_HR_ZONES: [steps([0, 19, 19, 19, 19, 19]), (140 - 95) / 95],
+  PROGRESS_TIME_IN_ZONES: [steps([300, 900, 1500, 1200, 400, 100]), null],
+};
 const RING_TRACK = "#555555";
 
 let measureContext = null;
@@ -84,8 +96,8 @@ export function renderWatch(o) {
   // Edge ring (round screens only): text keeps clear of it, as on the watch (WalkerLayout.ringWidth)
   const progressKey = (id) => (o.catalogue.progress.find((p) => p.id === (id | 0)) || {}).key;
   const ringMeasures = round ? [st.ring, st.ring2].map(progressKey).filter((k) => k && k !== "PROGRESS_NONE") : [];
-  const ringWidth = ringMeasures.length ? Math.max(3, Math.round(W * 0.022)) : 0;
-  const edgeInset = ringWidth ? ringWidth + Math.max(2, Math.round(W * 0.01)) : 0;
+  const ringWidth = ringMeasures.length ? Math.max(3, Math.round(W * 0.018)) : 0;
+  const edgeInset = ringWidth ? ringWidth + Math.max(2, Math.round(W * 0.006)) : 0;
   const halfChord = (y) => {
     if (!round) return W / 2;
     const rr = r - edgeInset;
@@ -139,7 +151,8 @@ export function renderWatch(o) {
   const ph = Math.max(2, Math.round(H * 0.013));
   const bar = (id, band) => {
     const sample = PROGRESS_SAMPLE[progressKey(id)];
-    if (!band || !sample) return;
+    const stepped = STEPPED_SAMPLE[progressKey(id)];
+    if (!band || !(sample || stepped)) return;
     const yTop = band.top - Math.floor(ph / 2);
     let left = Math.round(W * 0.013);
     let right = W - left;
@@ -147,6 +160,23 @@ export function renderWatch(o) {
       const half = halfChord(yTop);
       left = cx - half;
       right = cx + half;
+    }
+    if (stepped) {
+      // Coloured steps with a pixel of black between them, and a white marker outlined in black
+      const [list, marker] = stepped;
+      let start = left;
+      for (const [end, colour] of list) {
+        const x = left + (right - left) * end;
+        parts.push(`<rect x="${start}" y="${yTop}" width="${Math.max(0, x - start - (end < 1 ? 1 : 0))}" height="${ph}" fill="${colour}"/>`);
+        start = x;
+      }
+      if (marker !== null) {
+        const w = ph > 4 ? 3 : 2;
+        const x = left + (right - left) * marker - w / 2;
+        parts.push(`<rect x="${x - 1}" y="${yTop - 2}" width="${w + 2}" height="${ph + 4}" fill="#000"/>`);
+        parts.push(`<rect x="${x}" y="${yTop - 1}" width="${w}" height="${ph + 2}" fill="#fff"/>`);
+      }
+      return;
     }
     parts.push(`<rect x="${left}" y="${yTop}" width="${(right - left) * sample[0]}" height="${ph}" fill="${sample[1]}"/>`);
   };
@@ -165,12 +195,37 @@ export function renderWatch(o) {
       parts.push(`<path d="M${x0.toFixed(1)} ${y0.toFixed(1)} A${rr} ${rr} 0 ${large} ${clockwise ? 1 : 0} ${x1.toFixed(1)} ${y1.toFixed(1)}" fill="none" stroke="${color}" stroke-width="${ringWidth}"/>`);
     };
     parts.push(`<circle cx="${cx}" cy="${H / 2}" r="${rr}" fill="none" stroke="${RING_TRACK}" stroke-width="${ringWidth}"/>`);
-    if (ringMeasures.length === 1) {
+    // A stepped measure: part 0 is the whole ring clockwise from the top, 1 and 2 the left and right halves
+    const steppedArc = (key, part) => {
+      const [list, marker] = STEPPED_SAMPLE[key];
+      const gapDeg = part === 0 ? 0 : 3;
+      const span = part === 0 ? 360 : 180 - gapDeg * 2;
+      const origin = part === 0 ? 90 : part === 1 ? 270 - gapDeg : 270 + gapDeg;
+      const dir = part === 2 ? 1 : -1;
+      let from = 0;
+      for (const [end, colour] of list) {
+        const a = origin + dir * span * from;
+        const b = origin + dir * (span * end - (end < 0.999 ? 1 : 0));
+        if ((b - a) * dir >= 1) arc(a, b, dir < 0, colour);
+        from = end;
+      }
+      if (marker !== null) {
+        const deg = ((origin + dir * span * marker) * Math.PI) / 180;
+        const [r0, r1] = [rr - ringWidth / 2, rr + ringWidth / 2];
+        const line = (width, colour) => parts.push(`<line x1="${cx + r0 * Math.cos(deg)}" y1="${H / 2 - r0 * Math.sin(deg)}" x2="${cx + r1 * Math.cos(deg)}" y2="${H / 2 - r1 * Math.sin(deg)}" stroke="${colour}" stroke-width="${width}"/>`);
+        line(5, "#000");
+        line(3, "#fff");
+      }
+    };
+    if (ringMeasures.length === 1 && STEPPED_SAMPLE[ringMeasures[0]]) {
+      steppedArc(ringMeasures[0], 0);
+    } else if (ringMeasures.length === 1) {
       const [value, color] = PROGRESS_SAMPLE[ringMeasures[0]];
       arc(90, 90 - 360 * value, true, color);
     } else {
       const gapDeg = 3;
       ringMeasures.forEach((key, i) => {
+        if (STEPPED_SAMPLE[key]) return steppedArc(key, i + 1);
         const [value, color] = PROGRESS_SAMPLE[key];
         const sweep = (180 - gapDeg * 2) * value;
         if (i === 0) arc(270 - gapDeg, 270 - gapDeg - sweep, true, color);
@@ -225,7 +280,13 @@ export function renderWatch(o) {
       const labelCap = h * 0.13;
       const centre = field(st[`s${b.slots[1]}`]);
       const badgeText = centre ? value(centre) : "";
-      const badgeSize = h * 0.16 * EM_PER_CAP;
+      // The centre value can be as tall as 0.22 of the band; it sits level with its neighbours, or lower to
+      // clear the icon, and shrinks only when the band is too short for both (as on the watch)
+      let badgeCap = h * 0.22;
+      const badgeValueY = () => Math.max(valueY, badgeY + iconSize * 0.4 + badgeCap * 0.5 + 1);
+      while (badgeValueY() + badgeCap * 0.5 > b.bottom - 1 && badgeCap > h * 0.1) badgeCap *= 0.9;
+      const badgeTextY = badgeValueY();
+      const badgeSize = badgeCap * EM_PER_CAP;
       const badgeHalf = centre ? Math.max(textWidth(badgeText, badgeSize), iconSize) / 2 : 0;
       const inner = cx - badgeHalf - Math.max(margin, gap / 2);
       const outer = cx - halfChord(farEdge(valueY, valueCap)) + margin / 2;
@@ -269,13 +330,15 @@ export function renderWatch(o) {
       if (centre) {
         if (centre.key === "HEART_RATE") {
           // The watch draws a red heart here, with the zone inside when that option is on
-          const s = iconSize / 24;
-          parts.push(`<path transform="translate(${(cx - iconSize / 2).toFixed(1)} ${(badgeY - iconSize / 2).toFixed(1)}) scale(${s.toFixed(3)})" d="M12 21.4 10.6 20.1C5.4 15.4 2 12.3 2 8.5 2 5.4 4.4 3 7.5 3c1.7 0 3.4.8 4.5 2.1C13.1 3.8 14.8 3 16.5 3 19.6 3 22 5.4 22 8.5c0 3.8-3.4 6.9-8.6 11.6z" fill="#e8202a"/>`);
-          if (st.showHrZone) text(cx, badgeY - iconSize * 0.06, iconSize * 0.5, "3", "middle", "#ffffff", 700);
+          // Smaller than the field icons, as on the watch (7.5% of the screen, 10.5% with the zone inside)
+          const heart = iconSize * (st.showHrZone ? 0.88 : 0.63);
+          const s = heart / 24;
+          parts.push(`<path transform="translate(${(cx - heart / 2).toFixed(1)} ${(badgeY - heart / 2).toFixed(1)}) scale(${s.toFixed(3)})" d="M12 21.4 10.6 20.1C5.4 15.4 2 12.3 2 8.5 2 5.4 4.4 3 7.5 3c1.7 0 3.4.8 4.5 2.1C13.1 3.8 14.8 3 16.5 3 19.6 3 22 5.4 22 8.5c0 3.8-3.4 6.9-8.6 11.6z" fill="#e8202a"/>`);
+          if (st.showHrZone) text(cx, badgeY - heart * 0.06, heart * 0.5, "3", "middle", "#ffffff", 700);
         } else {
           image(iconFile(centre), cx - iconSize / 2, badgeY - iconSize / 2, iconSize);
         }
-        text(cx, valueY, fit(badgeText, badgeSize, badgeHalf * 2 + margin), badgeText, "middle");
+        text(cx, badgeTextY, fit(badgeText, badgeSize, badgeHalf * 2 + margin), badgeText, "middle");
       }
       hit(`s${b.slots[0]}`, outer, b.top, inner - outer, h);
       hit(`s${b.slots[1]}`, inner, b.top, W - inner * 2, h);
