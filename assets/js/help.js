@@ -30,6 +30,20 @@ const FAMILIES = {
   s50: ["approachs50"],
   s70: ["approachs7042mm", "approachs7047mm"],
 };
+// Watches whose data screens can be edited in the Garmin Connect app, so the help page leads with the phone steps.
+// Garmin brought this to fēnix 7, epix (Gen 2) and Instinct 2 in 2022 and to the watches built since; older watches
+// (fēnix 5 and 6, Forerunner 245, 745 and 945, Venu 2, first MARQ) and the golf watches keep the watch steps first.
+// Checked against Garmin's forums and owner's manuals, December 2026.
+const PHONE = new Set([
+  "fenix7", "fenix7pro", "fenix7pronowifi", "fenix7s", "fenix7spro", "fenix7x", "fenix7xpro", "fenix7xpronowifi",
+  "epix2", "epix2pro42mm", "epix2pro47mm", "epix2pro51mm", "fenix843mm", "fenix847mm", "fenix8pro47mm",
+  "fenix8solar47mm", "fenix8solar51mm", "fenix943mm", "fenix947mm", "fenix9pro43mm", "fenix9pro47mm", "fenix9pro51mm",
+  "fenix9prosolar47mm", "fenix9prosolar51mm", "fenixe", "enduro3", "enduro4", "fr70", "fr165", "fr165m", "fr170",
+  "fr170m", "fr255", "fr255m", "fr255s", "fr255sm", "fr265", "fr265s", "fr57042mm", "fr57047mm", "fr955", "fr965",
+  "fr970", "marq2", "marq2aviator", "marq3", "d2mach1", "d2mach2", "d2mach2pro", "descentg2", "descentmk343mm",
+  "descentmk351mm", "instinct3amoled45mm", "instinct3amoled50mm", "instinctcrossoveramoled", "venu3", "venu3s",
+  "venu441mm", "venu445mm", "venux1", "vivoactive5", "vivoactive6",
+]);
 const familyOf = new Map(Object.entries(FAMILIES).flatMap(([family, ids]) => ids.map((id) => [id, family])));
 
 const [devices] = await Promise.all([loadDevices(), ready]);
@@ -37,6 +51,10 @@ const pick = document.querySelector("#watch-pick");
 const select = document.querySelector("#help-device");
 const result = document.querySelector("#pick-result");
 const menus = [...document.querySelectorAll("#menus details[data-family]")];
+const phoneRoute = document.querySelector("#phone-route");
+const phoneWho = document.querySelector("#phone-who");
+const watchRoute = document.querySelector("#watch-route");
+const sentence = (id, device) => document.querySelector(id).textContent.replace("{watch}", device.name);
 
 // Watches sorted by name, grouped by series ("fēnix 7 Pro" goes under fēnix)
 const series = (name) => name.split(" ")[0].replace(/[^\p{L}\p{N}]/gu, "") || name;
@@ -56,14 +74,21 @@ pick.hidden = false;
 function show(id) {
   const family = familyOf.get(id);
   const device = devices.find((d) => d.id === id);
+  // The phone steps lead unless the chosen watch can't use them; the watch steps are folded away beneath them
+  const phone = !family || PHONE.has(id);
+  phoneRoute.hidden = !phone;
+  phoneWho.hidden = !!family;
+  watchRoute.classList.toggle("only", !phone);
+  watchRoute.open = !phone;
   for (const details of menus) {
     const mine = details.dataset.family === family;
     details.hidden = !!family && !mine;
     details.open = mine;
   }
-  result.textContent = device ? `These are the steps for your ${device.name}.` : "";
+  result.textContent = device ? sentence(phone ? "#pick-phone" : "#pick-watch", device) : "";
   pick.classList.toggle("chosen", !!family);
 }
+show("");
 
 select.addEventListener("change", () => {
   if (select.value) localStorage.setItem(DEVICE_KEY, select.value);

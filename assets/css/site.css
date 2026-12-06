@@ -166,7 +166,7 @@ p { margin: 0 0 1em; text-wrap: pretty; }
 /* The hero watch wears a case drawn in vectors (assets/js/watch-case.js): strap, lugs, five pushers, a brushed
    titanium bezel and domed glass over Walker Pro's screen. The bezel and chamfer are CSS conic gradients, the way
    circular-brushed metal catches a single light. */
-.hero-visual .watch-case { position: absolute; z-index: 2; width: 60%; left: 4%; bottom: 6%; aspect-ratio: 1;
+.hero-visual .watch-case { position: absolute; z-index: 2; width: 50%; left: 2%; bottom: 3%; aspect-ratio: 1;
   filter: drop-shadow(0 0.4cqw 0.3cqw rgba(0, 0, 0, 0.55)) drop-shadow(1cqw 3cqw 3.6cqw rgba(0, 0, 0, 0.6)); }
 .watch-case > * { position: absolute; inset: 0; width: 100%; height: 100%; }
 .watch-case svg { overflow: visible; }
@@ -712,17 +712,23 @@ button.link:hover { color: #fff; }
   .prose { font-size: 16px; }
 }
 
-/* Slot map: on wide screens the watch sits between two columns of fields, each joined to its position by a line */
+/* Slot map: on wide screens the watch sits between two columns of fields, each joined to its position by a line.
+   composer.js turns it on (.map-on) only when every label fits beside the watch at full width and the columns fit
+   in the height; .map-tight packs the labels closer first. Otherwise the fields stay in the list on the right. */
 .slot-map { position: relative; }
 .map-side, .map-lines { display: none; }
 @media (min-width: 1240px) {
-  .composer .fields-panel { display: none; }
-  .slot-map { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: clamp(28px, 3.4vw, 72px); align-items: center; }
-  .composer .preview .slot-map .watch { width: clamp(280px, calc(100dvh - var(--header) - 280px), 480px); }
-  .map-side { display: flex; flex-direction: column; justify-content: center; gap: 6px; }
+  .composer .preview { container-type: inline-size; --map-gap: clamp(24px, 2.6vw, 64px); --map-col: 220px; }
+  .composer.map-on .fields-panel { display: none; }
+  .map-on .slot-map { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: var(--map-gap); align-items: center; }
+  .map-on .preview .slot-map .watch {
+    width: clamp(240px, min(100dvh - var(--header) - 280px, 100cqi - 2 * (var(--map-col) + var(--map-gap))), 480px); }
+  .map-on .map-side { display: flex; flex-direction: column; justify-content: center; gap: 6px; }
+  .map-on.map-tight .map-side { gap: 3px; }
+  .map-on.map-tight .map-button { padding-block: 3px 4px; }
   .map-side.left { align-items: flex-end; }
   .map-side.right { align-items: flex-start; }
-  .map-lines { display: block; position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; z-index: 3; }
+  .map-on .map-lines { display: block; position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; z-index: 3; }
   .map-line { fill: none; stroke: #8794a3; stroke-opacity: 0.4; stroke-width: 1.2; transition: stroke 0.12s ease; }
   .map-dot { fill: #6b7785; transition: fill 0.12s ease; }
   .map-line.hover, .map-line.on { stroke: var(--accent); stroke-opacity: 1; stroke-width: 1.8; }
@@ -804,3 +810,27 @@ button.link:hover { color: #fff; }
   .code-watch-wrap { width: min(200px, 60vw); margin: 0 auto; }
   .code-edit .button { width: 100%; justify-content: center; }
 }
+
+/* Help page: the Garmin Connect app route first, the steps on the watch folded away beneath it */
+.route { margin: 18px 0; max-width: 860px; }
+.phone-route { padding: 6px 22px 8px; border-radius: 18px; border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 9%, transparent), rgba(255, 255, 255, 0.02)); }
+.phone-route h3 { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 16px 0 6px; font-size: 1.15rem; }
+.phone-route h3 .tag { margin: 0; padding: 3px 10px; font-size: 0.74rem; }
+.phone-route .route-who { color: var(--soft); font-size: 0.95rem; margin: 0 0 10px; }
+.phone-route ol { margin: 0 0 12px; }
+.phone-route .muted { font-size: 0.92rem; }
+.route[hidden], .route .route-who[hidden] { display: none; }
+.watch-route > summary { display: inline-flex; align-items: center; gap: 10px; cursor: pointer; list-style: none; font-weight: 700;
+  padding: 10px 16px; border-radius: 999px; border: 1px solid var(--line-2); background: rgba(255, 255, 255, 0.03); }
+.watch-route > summary::-webkit-details-marker { display: none; }
+.watch-route > summary::after { content: ""; width: 9px; height: 9px; border-right: 2px solid var(--accent-2); border-bottom: 2px solid var(--accent-2);
+  transform: rotate(45deg) translate(-2px, -2px); transition: transform 0.2s ease; }
+.watch-route[open] > summary::after { transform: rotate(225deg) translate(-2px, -2px); }
+.watch-route > summary:hover { border-color: var(--accent); }
+.watch-route .when-watch, .watch-route.only .when-phone { display: none; }
+.watch-route.only .when-watch { display: inline; }
+.watch-route.only > summary { pointer-events: none; padding: 0; border: 0; background: none; font-size: 1.15rem; }
+.watch-route.only > summary::after { content: none; }
+.watch-route .faq.menus { margin-top: 14px; }
+@media (max-width: 620px) { .phone-route { padding: 4px 18px 6px; } }
