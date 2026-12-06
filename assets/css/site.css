@@ -114,36 +114,41 @@ p { margin: 0 0 1em; text-wrap: pretty; }
   .site-header:not(.open) .nav .button:not([aria-current]) { display: inline-flex; }
 }
 
-/* Language picker: a globe and the short code, with the native select laid over it so phones show their own list */
-.lang-pick {
-  position: relative; display: inline-flex; align-items: center; gap: 6px; flex: none; height: 38px; padding: 0 11px 0 10px;
-  border: 1px solid var(--line); border-radius: 999px; background: rgba(255, 255, 255, 0.04); color: var(--soft);
-  font-size: 0.85rem; font-weight: 700; letter-spacing: 0.04em; transition: color 0.15s ease, border-color 0.15s ease;
+/* Language menus (header and footer): a globe and the language's own name on a native select, so phones show
+   their own list */
+.lang {
+  position: relative; display: inline-flex; align-items: center; gap: 7px; flex: none; padding: 0 12px; min-height: 38px;
+  border-radius: 999px; color: var(--soft); box-shadow: inset 0 0 0 1px var(--line); background: rgba(255, 255, 255, 0.03);
+  transition: color 0.15s ease, box-shadow 0.15s ease;
 }
-.lang-pick[hidden] { display: none; }
-.lang-pick:hover { color: var(--text); border-color: var(--line-2); }
-.lang-pick:focus-within { outline: 2px solid var(--accent-2); outline-offset: 3px; }
-.lang-pick .globe { width: 17px; height: 17px; }
-.lang-pick select {
-  position: absolute; inset: 0; width: 100%; height: 100%; min-height: 0; opacity: 0; cursor: pointer; border: 0; padding: 0;
-  font-size: 16px; /* no zoom on iPhone */
+.lang:hover { color: var(--text); box-shadow: inset 0 0 0 1px var(--line-2); }
+.lang:focus-within { outline: 2px solid var(--accent-2); outline-offset: 3px; }
+.lang svg { flex: none; }
+.lang select {
+  appearance: none; -webkit-appearance: none; width: auto; min-height: 0; border: 0; padding: 8px 2px 8px 0; margin: 0;
+  background: transparent; color: inherit; font: 600 0.9rem/1.2 var(--font); cursor: pointer; text-overflow: ellipsis;
 }
-.lang-pick select:focus-visible { outline: none; }
-.lang-pick option { background: var(--surface-2); color: var(--text); }
+.lang select:focus-visible { outline: none; }
+.lang option { background: var(--surface-2); color: var(--text); }
+.lang--nav select { max-width: 9.5em; field-sizing: content; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 @media (max-width: 760px) {
-  .lang-pick { height: 42px; padding: 0 10px; border-radius: 12px; }
+  .lang--nav { margin-inline-start: auto; min-height: 42px; border-radius: 12px; padding: 0 10px; }
+  .lang--nav select { font-size: 16px; max-width: 6.5em; } /* 16px: no zoom on iPhone */
 }
-@media (max-width: 380px) {
-  .lang-pick { width: 42px; justify-content: center; padding: 0; }
-  .lang-pick .lang-code { display: none; }
+@media (max-width: 440px) {
+  .lang--nav select { max-width: 4.6em; }
 }
 
-/* Waiting for a translation: the page stays hidden for a moment rather than showing English first */
-.i18n-wait body { visibility: hidden; }
+/* Waiting on the visitor's country on a first visit: the page stays hidden for a moment rather than showing English
+   first (never more than 1.5 seconds, see _includes/lang-detect.html) */
+.lang-wait body { visibility: hidden; }
 
 /* Other languages: long compound words (German, Finnish, Dutch...) break with hyphens rather than overflow.
    Scripts the site's font doesn't have use the system's own font, and none get the tight Latin letter spacing. */
 html:not([lang="en"]) :is(h1, h2, h3, .lede, .button, .eyebrow, p, li, summary, label, figcaption) { hyphens: auto; overflow-wrap: break-word; }
+html:not([lang="en"]) .button { white-space: normal; text-align: center; line-height: 1.2; max-width: 100%; }
+html:not([lang="en"]) .nav .button { white-space: nowrap; }
 :lang(vi), :lang(el), :lang(ru), :lang(uk), :lang(bg), :lang(ar), :lang(he), :lang(th), :lang(ja), :lang(ko), :lang(zh) {
   --font: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Helvetica Neue", Arial, sans-serif;
 }

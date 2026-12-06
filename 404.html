@@ -1,18 +1,13 @@
-<!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <script>try{var h=document.documentElement,l=localStorage.getItem("walkerpro.lang")||localStorage.getItem("walkerpro.autolang");if(l&&l!="en"){h.classList.add("i18n-wait");setTimeout(function(){h.classList.remove("i18n-wait")},3000)}if(/^(ar|he)/.test(l||""))h.dir="rtl"}catch(e){}</script>
-  <title data-i18n="title.404">Not found · Walker Pro</title>
-  <link rel="icon" href="/assets/img/icon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="/assets/css/site.css">
-  <script type="module" src="/assets/js/common.js"></script>
-</head>
-<body>
-  <main class="wrap page-head">
-    <h1 data-i18n="404.title">Off the path.</h1>
-    <p data-i18n="404.text">That page doesn't exist. Try the <a href="/">home page</a> or <a href="/setup/">set up your screen</a>.</p>
+---
+layout: base
+lang: en
+key: "404"
+path_suffix: 404.html
+noindex: true
+permalink: /404.html
+---
+{%- include i18n.html -%}
+  <main id="main" class="wrap page-head">
+    <h1>{% include t.html k="404.title" %}</h1>
+    <p>{% include t.html k="404.text" %}</p>
   </main>
-</body>
-</html>

@@ -1,0 +1,41 @@
+# Every language the site is published in: the Walker Pro watch app's languages (Garmin codes from the app's
+# locales/ folder in brackets), in the order of the language menu. Set enabled: true once
+# _data/i18n/<code>.yml is translated and scripts/i18n.py --pages has made <slug>/ (see README).
+# code = file name in _data/i18n, hreflang = what search engines see, slug = URL folder (English lives at the
+# root), locale = og:locale, dir = text direction.
+- { code: en,      hreflang: en,      slug: "",      name: English,          locale: en_GB, dir: ltr, enabled: true }
+- { code: id,      hreflang: id,      slug: id,      name: Bahasa Indonesia, locale: id_ID, dir: ltr, enabled: true }  # ind
+- { code: ms,      hreflang: ms,      slug: ms,      name: Bahasa Melayu,    locale: ms_MY, dir: ltr, enabled: true }  # zsm
+- { code: cs,      hreflang: cs,      slug: cs,      name: Čeština,          locale: cs_CZ, dir: ltr, enabled: true }  # ces
+- { code: da,      hreflang: da,      slug: da,      name: Dansk,            locale: da_DK, dir: ltr, enabled: true }  # dan
+- { code: de,      hreflang: de,      slug: de,      name: Deutsch,          locale: de_DE, dir: ltr, enabled: true }  # deu
+- { code: et,      hreflang: et,      slug: et,      name: Eesti,            locale: et_EE, dir: ltr, enabled: true }  # est
+- { code: es,      hreflang: es,      slug: es,      name: Español,          locale: es_ES, dir: ltr, enabled: true }  # spa
+- { code: fr,      hreflang: fr,      slug: fr,      name: Français,         locale: fr_FR, dir: ltr, enabled: true }  # fre
+- { code: hr,      hreflang: hr,      slug: hr,      name: Hrvatski,         locale: hr_HR, dir: ltr, enabled: true }  # hrv
+- { code: it,      hreflang: it,      slug: it,      name: Italiano,         locale: it_IT, dir: ltr, enabled: true }  # ita
+- { code: lv,      hreflang: lv,      slug: lv,      name: Latviešu,         locale: lv_LV, dir: ltr, enabled: true }  # lav
+- { code: lt,      hreflang: lt,      slug: lt,      name: Lietuvių,         locale: lt_LT, dir: ltr, enabled: true }  # lit
+- { code: hu,      hreflang: hu,      slug: hu,      name: Magyar,           locale: hu_HU, dir: ltr, enabled: true }  # hun
+- { code: nl,      hreflang: nl,      slug: nl,      name: Nederlands,       locale: nl_NL, dir: ltr, enabled: true }  # dut
+- { code: "no",    hreflang: nb,      slug: "no",    name: Norsk,            locale: nb_NO, dir: ltr, enabled: true }  # nob
+- { code: pl,      hreflang: pl,      slug: pl,      name: Polski,           locale: pl_PL, dir: ltr, enabled: true }  # pol
+- { code: pt,      hreflang: pt,      slug: pt,      name: Português,        locale: pt_BR, dir: ltr, enabled: true }  # por
+- { code: ro,      hreflang: ro,      slug: ro,      name: Română,           locale: ro_RO, dir: ltr, enabled: true }  # ron
+- { code: sk,      hreflang: sk,      slug: sk,      name: Slovenčina,       locale: sk_SK, dir: ltr, enabled: true }  # slo
+- { code: sl,      hreflang: sl,      slug: sl,      name: Slovenščina,      locale: sl_SI, dir: ltr, enabled: true }  # slv
+- { code: fi,      hreflang: fi,      slug: fi,      name: Suomi,            locale: fi_FI, dir: ltr, enabled: true }  # fin
+- { code: sv,      hreflang: sv,      slug: sv,      name: Svenska,          locale: sv_SE, dir: ltr, enabled: true }  # swe
+- { code: vi,      hreflang: vi,      slug: vi,      name: Tiếng Việt,       locale: vi_VN, dir: ltr, enabled: true }  # vie
+- { code: tr,      hreflang: tr,      slug: tr,      name: Türkçe,           locale: tr_TR, dir: ltr, enabled: true }  # tur
+- { code: el,      hreflang: el,      slug: el,      name: Ελληνικά,         locale: el_GR, dir: ltr, enabled: true }  # gre
+- { code: bg,      hreflang: bg,      slug: bg,      name: Български,        locale: bg_BG, dir: ltr, enabled: true }  # bul
+- { code: ru,      hreflang: ru,      slug: ru,      name: Русский,          locale: ru_RU, dir: ltr, enabled: true }  # rus
+- { code: uk,      hreflang: uk,      slug: uk,      name: Українська,       locale: uk_UA, dir: ltr, enabled: true }  # ukr
+- { code: he,      hreflang: he,      slug: he,      name: עברית,            locale: he_IL, dir: rtl, enabled: true }  # heb
+- { code: ar,      hreflang: ar,      slug: ar,      name: العربية,          locale: ar_AR, dir: rtl, enabled: true }  # ara
+- { code: th,      hreflang: th,      slug: th,      name: ไทย,              locale: th_TH, dir: ltr, enabled: true }  # tha
+- { code: ja,      hreflang: ja,      slug: ja,      name: 日本語,            locale: ja_JP, dir: ltr, enabled: true }  # jpn
+- { code: ko,      hreflang: ko,      slug: ko,      name: 한국어,            locale: ko_KR, dir: ltr, enabled: true }  # kor
+- { code: zh-Hans, hreflang: zh-Hans, slug: zh-hans, name: 简体中文,          locale: zh_CN, dir: ltr, enabled: true }  # zhs
+- { code: zh-Hant, hreflang: zh-Hant, slug: zh-hant, name: 繁體中文,          locale: zh_TW, dir: ltr, enabled: true }  # zht

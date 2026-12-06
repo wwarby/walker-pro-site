@@ -1,0 +1,164 @@
+---
+layout: base
+---
+{%- include i18n.html -%}
+  <main id="main" class="wrap">
+    <div class="page-head">
+      <h1>{% include t.html k="help.title" %}</h1>
+      <p>{% include t.html k="help.lede" %}</p>
+    </div>
+
+    <div class="help-layout">
+    <nav class="toc" aria-label="{% include ta.html k="help.onPage" %}">
+      <a href="#install">{% include t.html k="help.toc.install" %}</a>
+      <a href="#add">{% include t.html k="help.toc.add" %}</a>
+      <a href="#code">{% include t.html k="help.toc.code" %}</a>
+      <a href="#settings">{% include t.html k="help.toc.settings" %}</a>
+      <a href="#layouts">{% include t.html k="help.toc.layouts" %}</a>
+      <a href="#fit">{% include t.html k="help.toc.fit" %}</a>
+      <a href="#contact">{% include t.html k="help.toc.contact" %}</a>
+    </nav>
+    <div class="prose">
+      <h2 id="install">{% include t.html k="help.install" %}</h2>
+      <ol>
+        <li>{% include t.html k="help.install1" %}</li>
+        <li>{% include t.html k="help.install2" %}</li>
+        <li>{% include t.html k="help.install3" %}</li>
+      </ol>
+
+      <h2 id="add">{% include t.html k="help.add" %}</h2>
+      <p>{% include t.html k="help.add0" %}</p>
+      <div class="watch-pick" id="watch-pick" hidden>
+        <label for="help-device">{% include t.html k="help.pick" %}</label>
+        <select id="help-device"><option value="">{% include t.html k="help.pick.prompt" %}</option></select>
+        <p class="pick-result" id="pick-result" aria-live="polite"></p>
+      </div>
+      <div class="faq menus" id="menus">
+        <details data-family="menu">
+          <summary>{% include t.html k="help.f.menu" %}</summary>
+          <ol>
+            <li>{% include t.html k="help.f.menu.1" %}</li>
+            <li>{% include t.html k="help.f.menu.2" %}</li>
+            <li>{% include t.html k="help.f.menu.3" %}</li>
+            <li>{% include t.html k="help.f.menu.4" %}</li>
+            <li>{% include t.html k="help.f.menu.5" %}</li>
+            <li>{% include t.html k="help.f.menu.6" %}</li>
+            <li>{% include t.html k="help.f.reorder" %}</li>
+          </ol>
+        </details>
+        <details data-family="menuSettings">
+          <summary>{% include t.html k="help.f.menuSettings" %}</summary>
+          <ol>
+            <li>{% include t.html k="help.f.menu.1" %}</li>
+            <li>{% include t.html k="help.f.menuSettings.2" %}</li>
+            <li>{% include t.html k="help.f.menu.3" %}</li>
+            <li>{% include t.html k="help.f.menu.4" %}</li>
+            <li>{% include t.html k="help.f.menu.5" %}</li>
+            <li>{% include t.html k="help.f.menuSettings.6" %}</li>
+            <li>{% include t.html k="help.f.reorder" %}</li>
+          </ol>
+        </details>
+        <details data-family="up">
+          <summary>{% include t.html k="help.f.up" %}</summary>
+          <ol>
+            <li>{% include t.html k="help.f.up.1" %}</li>
+            <li>{% include t.html k="help.f.up.2" %}</li>
+            <li>{% include t.html k="help.f.menu.3" %}</li>
+            <li>{% include t.html k="help.f.menu.4" %}</li>
+            <li>{% include t.html k="help.f.menu.5" %}</li>
+            <li>{% include t.html k="help.f.menu.6" %}</li>
+            <li>{% include t.html k="help.f.reorder" %}</li>
+          </ol>
+        </details>
+        <details data-family="start">
+          <summary>{% include t.html k="help.f.start" %}</summary>
+          <ol>
+            <li>{% include t.html k="help.f.start.1" %}</li>
+            <li>{% include t.html k="help.f.start.2" %}</li>
+            <li>{% include t.html k="help.f.start.3" %}</li>
+            <li>{% include t.html k="help.f.start.4" %}</li>
+            <li>{% include t.html k="help.f.menu.5" %}</li>
+            <li>{% include t.html k="help.f.menu.6" %}</li>
+            <li>{% include t.html k="help.f.start.7" %}</li>
+          </ol>
+        </details>
+        <details data-family="swipe">
+          <summary>{% include t.html k="help.f.swipe" %}</summary>
+          <ol>
+            <li>{% include t.html k="help.f.swipe.1" %}</li>
+            <li>{% include t.html k="help.f.start.3" %}</li>
+            <li>{% include t.html k="help.f.swipe.3" %}</li>
+            <li>{% include t.html k="help.f.swipe.4" %}</li>
+            <li>{% include t.html k="help.f.swipe.5" %}</li>
+          </ol>
+        </details>
+        <details data-family="pressA">
+          <summary>{% include t.html k="help.f.pressA" %}</summary>
+          <ol>
+            <li>{% include t.html k="help.f.pressA.1" %}</li>
+            <li>{% include t.html k="help.f.pressA.2" %}</li>
+            <li>{% include t.html k="help.f.touch.3" %}</li>
+            <li>{% include t.html k="help.f.touch.4" %}</li>
+            <li>{% include t.html k="help.f.touch.5" %}</li>
+          </ol>
+        </details>
+        <details data-family="holdB">
+          <summary>{% include t.html k="help.f.holdB" %}</summary>
+          <ol>
+            <li>{% include t.html k="help.f.holdB.1" %}</li>
+            <li>{% include t.html k="help.f.holdB.2" %}</li>
+            <li>{% include t.html k="help.f.touch.3" %}</li>
+            <li>{% include t.html k="help.f.touch.4" %}</li>
+            <li>{% include t.html k="help.f.touch.5" %}</li>
+          </ol>
+        </details>
+        <details data-family="s50">
+          <summary>{% include t.html k="help.f.s50" %}</summary>
+          <ol>
+            <li>{% include t.html k="help.f.s50.1" %}</li>
+            <li>{% include t.html k="help.f.s50.2" %}</li>
+            <li>{% include t.html k="help.f.touch.3" %}</li>
+            <li>{% include t.html k="help.f.touch.4" %}</li>
+            <li>{% include t.html k="help.f.touch.5" %}</li>
+          </ol>
+        </details>
+        <details data-family="s70">
+          <summary>{% include t.html k="help.f.s70" %}</summary>
+          <ol>
+            <li>{% include t.html k="help.f.s70.1" %}</li>
+            <li>{% include t.html k="help.f.s50.2" %}</li>
+            <li>{% include t.html k="help.f.s70.3" %}</li>
+            <li>{% include t.html k="help.f.s70.4" %}</li>
+            <li>{% include t.html k="help.f.start.7" %}</li>
+          </ol>
+        </details>
+      </div>
+      <p class="muted">{% include t.html k="help.add.phone" %}</p>
+      <p class="muted">{% include t.html k="help.add.tip" %}</p>
+
+      <h2 id="code">{% include t.html k="help.code" %}</h2>
+      <p>{% include t.html k="help.code0" %}</p>
+      <p>{% include t.html k="help.code0b" %}</p>
+      <ol>
+        <li>{% include t.html k="help.code1" %}</li>
+        <li>{% include t.html k="help.code2" %}</li>
+        <li>{% include t.html k="help.code3" %}</li>
+        <li>{% include t.html k="help.code4" %}</li>
+      </ol>
+      <p>{% include t.html k="help.code6" %}</p>
+      <div class="callout">{% include t.html k="help.code5" %}</div>
+
+      <h2 id="settings">{% include t.html k="help.settings" %}</h2>
+      <p>{% include t.html k="help.settings0" %}</p>
+
+      <h2 id="layouts">{% include t.html k="help.layouts" %}</h2>
+      <p>{% include t.html k="help.layouts0" %}</p>
+
+      <h2 id="fit">{% include t.html k="help.fit" %}</h2>
+      <p>{% include t.html k="help.fit0" %}</p>
+
+      <h2 id="contact">{% include t.html k="help.contact" %}</h2>
+      <p>{% include t.html k="help.contact0" %}</p>
+    </div>
+    </div>
+  </main>

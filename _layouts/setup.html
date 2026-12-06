@@ -1,0 +1,169 @@
+---
+layout: base
+---
+{%- include i18n.html -%}
+  <main id="main" class="wrap setup-main">
+    <div class="page-head setup-head">
+      <h1>{% include t.html k="setup.title" %}</h1>
+      <p>{% include t.html k="setup.lede" %}</p>
+    </div>
+
+    <div class="composer">
+      <div class="preview">
+        <div class="slot-map" id="slot-map">
+          <div class="map-side left" id="map-left"></div>
+          <div class="preview-glow"><div class="watch" id="watch"></div></div>
+          <div class="map-side right" id="map-right"></div>
+          <svg class="map-lines" id="map-lines" aria-hidden="true"></svg>
+        </div>
+        <p class="hint" id="hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V10m0-1.5a1.5 1.5 0 0 1 3 0V11m0-1a1.5 1.5 0 0 1 3 0v4.5A6.5 6.5 0 0 1 11.5 21h-.6a6 6 0 0 1-4.6-2.2L3.6 15.5a1.6 1.6 0 0 1 2.3-2.2L9 15.5"/></svg><span>{% include t.html k="setup.hint" %}</span></p>
+        <div class="quick-code">
+          <div class="text"><span class="label">{% include t.html k="setup.code" %}</span><code id="quick-code"></code></div>
+          <button class="button primary small" id="quick-copy" type="button">{% include t.html k="setup.copy" %}</button>
+          <button class="button ghost small" id="quick-send" type="button">{% include t.html k="setup.send" %}</button>
+          <a class="button primary small" id="quick-next" href="../code/">{% include t.html k="setup.useCode" %}</a>
+        </div>
+        <p class="hint" style="margin-top:10px"><a href="#code-panel" id="how-link">{% include t.html k="setup.how" %}</a></p>
+      </div>
+
+      <div class="panels">
+        <section class="panel" id="watch-panel" aria-labelledby="watch-title">
+          <h2 id="watch-title"><span class="num"></span><span>{% include t.html k="setup.watch" %}</span></h2>
+          <select id="device" aria-label="{% include ta.html k="setup.watch" %}"></select>
+          <p class="note" id="device-note"></p>
+        </section>
+
+        <section class="panel" id="layout-panel" aria-labelledby="layout-title">
+          <h2 id="layout-title"><span class="num"></span><span>{% include t.html k="setup.layout" %}</span></h2>
+          <div class="layout-options" id="layouts"></div>
+        </section>
+
+        <section class="panel fields-panel" aria-labelledby="fields-title">
+          <h2 id="fields-title"><span class="num"></span><span>{% include t.html k="setup.fields" %}</span></h2>
+          <div class="slot-list" id="slots"></div>
+        </section>
+
+        <section class="panel extras-panel" id="extras-panel" aria-labelledby="extras-title">
+          <h2 id="extras-title"><span class="num"></span><span><span>{% include t.html k="setup.extras" %}</span><span class="sub">{% include t.html k="setup.extrasSub" %}</span></span></h2>
+          <h3 class="group-title" id="graph-title"><span>{% include t.html k="setup.graph" %}</span><span class="tag" id="graph-tag">{% include t.html k="setup.graphTag" %}</span></h3>
+          <div class="layout-options choice-row" id="graphs" role="group" aria-labelledby="graph-title"></div>
+          <p class="note" id="graph-note"></p>
+          <h3 class="group-title" id="looks-title"><span>{% include t.html k="setup.bars" %}</span></h3>
+          <div class="layout-options choice-row" id="looks" role="group" aria-labelledby="looks-title"></div>
+          <p class="note">{% include t.html k="setup.barsIntro" %}</p>
+          <div id="bars"></div>
+          <p class="note" id="ring-note" hidden>{% include t.html k="setup.ringNote" %}</p>
+        </section>
+
+        <details class="panel fold">
+          <summary><h2 id="options-title"><span class="num"></span><span><span>{% include t.html k="setup.options" %}</span><span class="sub">{% include t.html k="setup.optionsSub" %}</span></span></h2></summary>
+          <div class="body">
+          <div class="field-row"><label for="icons">{% include t.html k="setup.icons" %}</label>
+            <select id="icons">
+              <option value="0">{% include t.html k="setup.icons0" %}</option>
+              <option value="1">{% include t.html k="setup.icons1" %}</option>
+              <option value="2">{% include t.html k="setup.icons2" %}</option>
+              <option value="3">{% include t.html k="setup.icons3" %}</option>
+            </select></div>
+          <div class="field-row"><label for="units">{% include t.html k="setup.units" %}</label>
+            <select id="units">
+              <option value="0">{% include t.html k="setup.units0" %}</option>
+              <option value="1">{% include t.html k="setup.units1" %}</option>
+              <option value="2">{% include t.html k="setup.units2" %}</option>
+            </select></div>
+          <div class="field-row"><label for="paceAveraging">{% include t.html k="setup.pace" %}</label>
+            <select id="paceAveraging">
+              <option value="0">{% include t.html k="setup.instant" %}</option>
+              <option value="5">{% include t.html k="setup.avg5" %}</option>
+              <option value="10">{% include t.html k="setup.avg10" %}</option>
+              <option value="30">{% include t.html k="setup.avg30" %}</option>
+              <option value="60">{% include t.html k="setup.avg60" %}</option>
+            </select></div>
+          <div class="field-row"><label for="hrAveraging">{% include t.html k="setup.hr" %}</label>
+            <select id="hrAveraging">
+              <option value="0">{% include t.html k="setup.instant" %}</option>
+              <option value="5">{% include t.html k="setup.avg5" %}</option>
+              <option value="10">{% include t.html k="setup.avg10" %}</option>
+              <option value="30">{% include t.html k="setup.avg30" %}</option>
+              <option value="60">{% include t.html k="setup.avg60" %}</option>
+            </select></div>
+          <div class="field-row"><label for="showHrZone">{% include t.html k="setup.zone" %}</label>
+            <select id="showHrZone">
+              <option value="0">{% include t.html k="setup.off" %}</option>
+              <option value="1">{% include t.html k="setup.on" %}</option>
+            </select></div>
+          </div>
+        </details>
+
+        <details class="panel fold">
+          <summary><h2 id="targets-title"><span class="num"></span><span><span>{% include t.html k="setup.targets" %}</span><span class="sub">{% include t.html k="setup.targetsSub" %}</span></span></h2></summary>
+          <div class="body">
+          <p class="intro">{% include t.html k="setup.targetsIntro" %}</p>
+          <div id="targets"></div>
+          </div>
+        </details>
+
+        <details class="panel fold">
+          <summary><h2 id="intervals-title"><span class="num"></span><span><span>{% include t.html k="setup.intervals" %}</span><span class="sub">{% include t.html k="setup.intervalsSub" %}</span></span></h2></summary>
+          <div class="body">
+          <p class="intro">{% include t.html k="setup.intervalsIntro" %}</p>
+          <div id="intervals"></div>
+          <p class="note" id="intervals-note" hidden>{% include t.html k="setup.intervalsNote" %}</p>
+          </div>
+        </details>
+
+        <section class="panel" aria-labelledby="code-title" id="code-panel">
+          <h2 id="code-title"><span class="num"></span><span>{% include t.html k="setup.code" %}</span></h2>
+          <p class="intro">{% include t.html k="setup.codeIntro" %}</p>
+          <div class="code-box" id="code" aria-live="polite"></div>
+          <div class="code-actions">
+            <button class="button primary small" id="copy" type="button">{% include t.html k="setup.copy" %}</button>
+            <button class="button ghost small" id="share" type="button" hidden>{% include t.html k="setup.shareSheet" %}</button>
+            <button class="button ghost small" id="copy-link" type="button">{% include t.html k="setup.copyLink" %}</button>
+            <button class="button ghost small" id="reset" type="button">{% include t.html k="setup.reset" %}</button>
+          </div>
+          <div class="send-phone" id="send-phone">
+            <div class="qr" id="qr"></div>
+            <div>
+              <h3>{% include t.html k="setup.phoneTitle" %}</h3>
+              <p>{% include t.html k="setup.phoneText" %}</p>
+              <p class="muted">{% include t.html k="setup.phoneLink" %}</p>
+            </div>
+          </div>
+          <ol class="steps apply-steps">
+            <li><div><strong>{% include t.html k="setup.apply1" %}</strong><span>{% include t.html k="setup.apply1b" %}</span></div></li>
+            <li><div><strong>{% include t.html k="setup.apply2" %}</strong><span>{% include t.html k="setup.apply2b" %}</span></div></li>
+            <li><div><strong>{% include t.html k="setup.apply3" %}</strong><span>{% include t.html k="setup.apply3b" %}</span></div></li>
+            <li><div><strong>{% include t.html k="setup.apply4" %}</strong><span>{% include t.html k="setup.apply4b" %}</span></div></li>
+          </ol>
+          <p class="muted" style="font-size:.9rem;margin:0">{% include t.html k="setup.more" %}</p>
+        </section>
+
+        <section class="panel" aria-labelledby="import-title">
+          <h2 id="import-title">{% include t.html k="setup.import" %}</h2>
+          <div class="import-row">
+            <input type="text" id="import" placeholder="{% include ta.html k="setup.importPlaceholder" %}" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="{% include ta.html k="setup.codeLabel" %}">
+            <button class="button ghost small" id="load" type="button">{% include t.html k="setup.load" %}</button>
+          </div>
+          <p class="note" id="import-result" aria-live="polite"></p>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <dialog class="picker" id="picker" aria-labelledby="picker-title">
+    <header>
+      <div class="picker-top">
+        <div class="picker-where"><span class="count" id="picker-count"></span><span class="title" id="picker-title">{% include t.html k="setup.chooseField" %}</span></div>
+        <div class="picker-nav">
+          <button class="icon-button" type="button" id="picker-prev" aria-label="{% include ta.html k="setup.prev" %}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m15 6-6 6 6 6"/></svg></button>
+          <button class="icon-button" type="button" id="picker-next" aria-label="{% include ta.html k="setup.next" %}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></button>
+          <button class="icon-button" type="button" id="picker-close" aria-label="{% include ta.html k="setup.close" %}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+        </div>
+      </div>
+      <input type="search" id="picker-search" placeholder="{% include ta.html k="setup.search" %}" autocomplete="off" enterkeyhint="search">
+    </header>
+    <div class="groups" id="picker-groups"></div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status"></div>
