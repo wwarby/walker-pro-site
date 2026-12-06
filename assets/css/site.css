@@ -639,7 +639,10 @@ dialog.picker::backdrop { background: rgba(2, 3, 5, 0.7); backdrop-filter: blur(
 @media (min-width: 1240px) {
   .composer { grid-template-columns: 1fr; gap: 40px; }
   .composer .preview { position: static; }
-  .composer .panels { grid-template-columns: 1fr 1fr; gap: 20px; align-items: start; }
+  /* Two columns that each stack their cards straight under one another (no gaps under short cards),
+     read down the left column, then down the right */
+  .composer .panels { display: block; columns: 2; column-gap: 20px; }
+  .composer .panels > .panel { break-inside: avoid; margin: 0 0 20px; width: 100%; }
   .composer .fields-panel { display: none; }
   .composer .layout-options { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
   .composer .layout-option { padding: 10px 6px; }
