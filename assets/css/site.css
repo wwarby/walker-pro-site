@@ -406,39 +406,38 @@ input::placeholder { color: #828d9a; }
 select:hover, input:hover { border-color: #46515e; }
 select:focus, input:focus, textarea:focus { border-color: var(--accent); outline: none; box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 22%, transparent); }
 
-/* Composer */
-.composer { display: grid; grid-template-columns: minmax(300px, 460px) 1fr; gap: 48px; align-items: start; padding: 28px 0 80px; }
+/* Setup page: the watch always in view, the settings beside it (wide screens) or under it (phones) */
 .composer > * { min-width: 0; }
-.composer .preview { position: sticky; top: calc(var(--header) + 22px); }
-.composer .preview .watch { max-width: 440px; margin-inline: auto; }
-.composer .preview .hint { text-align: center; color: var(--muted); font-size: 0.92rem; margin: 18px 0 0; }
+.composer .preview .hint { text-align: center; color: var(--muted); font-size: 0.9rem; margin: 16px 0 0; }
 .composer .preview .hint svg { display: inline-block; vertical-align: -3px; width: 16px; height: 16px; margin-right: 4px; color: var(--accent-2); }
 .composer .watch .hit { fill: transparent; cursor: pointer; transition: fill 0.12s ease; -webkit-tap-highlight-color: transparent; }
 .composer .watch .hit:focus { outline: none; }
 .composer .watch .hit:focus-visible { fill: rgba(255, 170, 70, 0.18); }
 @media (hover: hover) { .composer .watch .hit:hover { fill: rgba(255, 170, 70, 0.18); } }
-.composer .watch .hit.selected { fill: rgba(255, 170, 70, 0.28); stroke: var(--accent); stroke-width: 1.5; }
+.composer .watch .hit.selected { fill: rgba(255, 170, 70, 0.3); stroke: var(--accent); stroke-width: 1.5; }
 .preview-glow { position: relative; }
 .preview-glow::before { content: ""; position: absolute; inset: -8%; border-radius: 50%; z-index: -1; pointer-events: none;
   background: radial-gradient(closest-side, color-mix(in srgb, var(--accent) 18%, transparent), transparent); }
-.panels { display: grid; gap: 16px; }
-.panel { border-radius: var(--radius); padding: 24px; margin: 0; }
-.panel h2 { font-size: 1.14rem; margin: 0 0 16px; display: flex; align-items: center; gap: 11px; letter-spacing: -0.015em; line-height: 1.25; }
+.composer .preview .watch { margin-inline: auto; }
+.panels { display: grid; gap: 14px; align-content: start; }
+.panels > * { min-width: 0; }
+.panel { border-radius: var(--radius); padding: 22px; margin: 0; }
+.panel h2 { font-size: 1.1rem; margin: 0 0 14px; display: flex; align-items: center; gap: 11px; letter-spacing: -0.015em; line-height: 1.25; }
 .panel h2 .num { flex: none; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; font-size: 0.85rem; color: var(--accent-ink); background: linear-gradient(135deg, var(--accent-2), var(--accent)); }
 .panel .intro, .panel .note { color: var(--muted); font-size: 0.9rem; margin: 0 0 8px; }
 .panel .note { margin: 12px 0 0; }
 .panel select#device { font-weight: 700; }
 
-/* Folding panels: open on wide screens, folded on phones so the page stays short */
+/* Folding panels: closed to begin with, each showing what's inside */
 details.panel { padding: 0; }
-details.panel > summary { list-style: none; cursor: pointer; padding: 20px 24px; display: flex; align-items: center; gap: 12px; -webkit-tap-highlight-color: transparent; }
+details.panel > summary { list-style: none; cursor: pointer; padding: 18px 22px; display: flex; align-items: center; gap: 12px; -webkit-tap-highlight-color: transparent; }
 details.panel > summary::-webkit-details-marker { display: none; }
 details.panel > summary h2 { margin: 0; flex: 1; min-width: 0; }
 details.panel > summary .sub { display: block; color: var(--muted); font-size: 0.84rem; font-weight: 500; letter-spacing: 0; margin-top: 2px; }
 details.panel > summary::after { content: ""; flex: none; width: 30px; height: 30px; border-radius: 50%; transition: transform 0.2s ease;
   background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffc061' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") center / 16px no-repeat, rgba(255, 255, 255, 0.06); }
 details.panel[open] > summary::after { transform: rotate(180deg); }
-details.panel > .body { padding: 0 24px 22px; }
+details.panel > .body { padding: 0 22px 20px; }
 details.panel:not([open]) > summary:hover { background: rgba(255, 255, 255, 0.02); border-radius: var(--radius); }
 
 .field-row { display: grid; grid-template-columns: 1fr 1.4fr; gap: 6px 14px; align-items: center; padding: 10px 0; border-top: 1px solid rgba(255, 255, 255, 0.06); }
@@ -496,18 +495,56 @@ details.panel:not([open]) > summary:hover { background: rgba(255, 255, 255, 0.02
 .bar-block .unit { color: var(--muted); font-size: 0.88rem; }
 .bar-block[hidden] { display: none; }
 
-@media (max-width: 900px) {
-  /* One column. The watch choice comes first, then the watch itself, the layouts, its positions, and the rest */
-  .composer { display: flex; flex-direction: column; align-items: stretch; gap: 16px; padding: 8px 0 120px; }
-  .composer .panel { min-width: 0; }
+/* Labels above their controls in the setup panels, so long names and values both fit */
+.composer .field-row { grid-template-columns: 1fr; gap: 8px; padding: 12px 0; }
+.composer .field-row label { font-size: 0.9rem; font-weight: 600; }
+/* Layouts in one row that scrolls sideways */
+.layout-options { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 108px; overflow-x: auto; scroll-snap-type: x proximity;
+  margin-inline: -22px; padding: 4px 22px 8px; scroll-padding-inline: 22px; scrollbar-width: none; }
+.layout-options::-webkit-scrollbar { display: none; }
+.layout-option { scroll-snap-align: start; }
+
+/* Wide screens: one screen-high workspace. The watch and its labels on the left; the settings in their own
+   scrolling panel on the right, where the field picker opens too */
+@media (min-width: 900px) {
+  .setup-main {
+    --side: clamp(360px, 28vw, 440px);
+    width: min(1720px, 100% - 48px); display: grid; grid-template-columns: minmax(0, 1fr) var(--side); grid-template-rows: auto minmax(0, 1fr);
+    column-gap: clamp(24px, 3vw, 48px); height: calc(100dvh - var(--header)); min-height: 620px;
+  }
+  .setup-page .site-header .wrap, .setup-page .site-footer .wrap { width: min(1720px, 100% - 48px); }
+  .setup-main .page-head { grid-column: 1; grid-row: 1; padding: 26px 0 0; }
+  .setup-main .page-head h1 { font-size: clamp(1.8rem, 2.4vw, 2.3rem); margin: 0 0 4px; }
+  .setup-main .page-head p { font-size: 0.98rem; margin: 0; }
+  .composer { display: contents; }
+  .composer .preview { grid-column: 1; grid-row: 2; display: flex; flex-direction: column; justify-content: center; min-height: 0; padding: 8px 0 28px; }
+  .composer .preview .watch { width: clamp(260px, calc(100dvh - var(--header) - 300px), 460px); max-width: 100%; }
+  .composer .panels {
+    grid-column: 2; grid-row: 1 / span 2; overflow-y: auto; overscroll-behavior: contain; padding: 22px 8px 32px 2px;
+    scrollbar-width: thin; scrollbar-color: var(--line-2) transparent;
+  }
+  .composer .panels::-webkit-scrollbar { width: 8px; }
+  .composer .panels::-webkit-scrollbar-thumb { background: var(--line-2); border-radius: 4px; }
+  .quick-code { margin-top: 18px; }
+  .composer .preview .hint { margin-top: 14px; }
+}
+
+/* Phones and small tablets: the watch pinned at the top while the settings scroll beneath it */
+@media (max-width: 899px) {
+  .setup-page .site-header { position: relative; }
+  .composer { display: flex; flex-direction: column; gap: 14px; padding: 0 0 120px; }
   .composer .panels { display: contents; }
-  .composer .preview { position: static; order: 2; padding: 10px 0 6px; }
-  .composer .preview .watch { max-width: min(380px, 88vw); }
-  #watch-panel { order: 1; }
-  #layout-panel { order: 3; }
-  .fields-panel { order: 4; }
-  .composer .panels > :nth-child(n + 4) { order: 5; }
+  .composer .panel { min-width: 0; }
+  .composer .preview {
+    position: sticky; top: 0; z-index: 30; margin-inline: -20px; padding: 10px 20px 12px;
+    /* No backdrop filter here: it would trap the fixed code bar inside this box */
+    background: var(--bg);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.07); box-shadow: 0 18px 30px -24px #000;
+  }
+  .composer .preview .watch { width: min(60vw, 34svh, 300px); }
+  .composer .preview .hint { margin-top: 8px; font-size: 0.84rem; }
   .composer .preview > .hint:last-child { display: none; }
+  .preview-glow::before { inset: -4%; }
   /* The code stays at hand: a bar fixed to the bottom of the screen */
   .quick-code {
     position: fixed; z-index: 40; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); margin: 0; max-width: 560px; margin-inline: auto;
@@ -517,14 +554,7 @@ details.panel:not([open]) > summary:hover { background: rgba(255, 255, 255, 0.02
   .quick-code .label { display: block; color: var(--muted); font-size: 0.68rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; line-height: 1.2; }
   .quick-code .button { min-height: 44px; padding: 10px 18px; }
   .toast { bottom: calc(92px + env(safe-area-inset-bottom)); }
-  .site-footer { padding-bottom: calc(110px + env(safe-area-inset-bottom)); }
-}
-@media (max-width: 900px) {
-  /* Layouts in one row that scrolls sideways */
-  .layout-options { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 112px; overflow-x: auto; scroll-snap-type: x proximity;
-    margin-inline: -24px; padding: 4px 24px 8px; scroll-padding-inline: 24px; scrollbar-width: none; }
-  .layout-options::-webkit-scrollbar { display: none; }
-  .layout-option { scroll-snap-align: start; }
+  .setup-page .site-footer { padding-bottom: calc(110px + env(safe-area-inset-bottom)); }
 }
 @media (max-width: 560px) {
   .panel { padding: 20px 18px; border-radius: 18px; }
@@ -532,42 +562,37 @@ details.panel:not([open]) > summary:hover { background: rgba(255, 255, 255, 0.02
   details.panel > summary { padding: 18px; }
   details.panel > .body { padding: 0 18px 18px; }
   .layout-options { margin-inline: -18px; padding-inline: 18px; scroll-padding-inline: 18px; grid-auto-columns: 104px; }
-  /* Labels above their controls, so long names and values both fit */
-  .field-row { grid-template-columns: 1fr; padding: 12px 0; }
-  .field-row label { font-size: 0.9rem; font-weight: 600; }
   .code-actions .button { flex: 1 1 100%; }
   .code-box { font-size: 0.94rem; padding: 14px; }
 }
-
-/* Field picker: a dialog on wide screens, a sheet from the bottom on phones */
-dialog.picker {
-  width: min(780px, 100% - 24px); max-height: min(84vh, 780px); padding: 0; overflow: hidden;
-  background: var(--surface); color: var(--text); border: 1px solid var(--line-2); border-radius: 22px;
-  box-shadow: 0 40px 120px -20px #000;
+@media (max-width: 560px) {
+  .field-row { grid-template-columns: 1fr; padding: 12px 0; }
 }
-dialog.picker[open] { display: flex; flex-direction: column; animation: pop 0.2s ease-out; }
-@keyframes pop { from { opacity: 0; transform: translateY(12px) scale(0.98); } }
-dialog.picker::backdrop { background: rgba(2, 3, 5, 0.7); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
-.picker header { background: var(--surface); padding: 16px 18px 14px; border-bottom: 1px solid var(--line); display: grid; gap: 14px; }
-.picker-top { display: flex; align-items: center; gap: 14px; }
-.picker-mini { flex: none; width: 76px; }
-.picker-mini .watch { padding: 6%; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12), 0 8px 20px -8px #000; }
-.picker-mini .watch::before { inset: 3%; }
-.picker-mini .hit { fill: transparent; cursor: pointer; }
-.picker-mini .hit.selected { fill: rgba(255, 170, 70, 0.55); stroke: var(--accent); stroke-width: 6; }
+
+/* Field picker: placed by the page script over the settings panel (wide screens) or from the bottom of the
+   screen up to the pinned watch (phones), never over the watch */
+dialog.picker {
+  position: fixed; z-index: 60; inset: auto; margin: 0; padding: 0; overflow: hidden; max-width: none; max-height: none;
+  background: var(--surface); color: var(--text); border: 1px solid var(--line-2); border-radius: 20px;
+  box-shadow: 0 30px 80px -20px #000, 0 0 0 1px rgba(0, 0, 0, 0.5);
+}
+dialog.picker[open] { display: flex; flex-direction: column; animation: pop 0.18s ease-out; }
+@keyframes pop { from { opacity: 0; transform: translateY(10px); } }
+.picker header { background: var(--surface); padding: 16px 16px 14px; border-bottom: 1px solid var(--line); display: grid; gap: 12px; }
+.picker-top { display: flex; align-items: center; gap: 12px; }
 .picker-where { flex: 1; min-width: 0; display: grid; gap: 2px; }
-.picker-where .count { color: var(--muted); font-size: 0.74rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
-.picker-where .title { font-weight: 800; font-size: 1.14rem; letter-spacing: -0.015em; line-height: 1.25; }
+.picker-where .count { color: var(--muted); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
+.picker-where .title { font-weight: 800; font-size: 1.08rem; letter-spacing: -0.015em; line-height: 1.25; }
 .picker-nav { display: flex; gap: 6px; flex: none; }
 .icon-button { display: grid; place-items: center; width: 40px; height: 40px; padding: 0; border-radius: 12px; cursor: pointer;
   background: rgba(255, 255, 255, 0.05); border: 1px solid var(--line); color: var(--text); -webkit-tap-highlight-color: transparent; }
 .icon-button:hover { border-color: var(--line-2); background: rgba(255, 255, 255, 0.09); }
 .icon-button svg { width: 18px; height: 18px; }
-.picker .groups { padding: 6px 18px 22px; overflow: auto; flex: 1; min-height: 0; overscroll-behavior: contain; }
-.picker h3 { color: var(--muted); font-size: 0.74rem; letter-spacing: 0.12em; text-transform: uppercase; margin: 20px 0 8px; }
-.picker .options { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 6px; }
+.picker .groups { padding: 4px 16px 20px; overflow: auto; flex: 1; min-height: 0; overscroll-behavior: contain; }
+.picker h3 { color: var(--muted); font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; margin: 18px 0 8px; }
+.picker .options { display: grid; grid-template-columns: 1fr; gap: 6px; }
 .picker .option { display: flex; align-items: center; gap: 11px; text-align: left; cursor: pointer; min-height: 50px; background: rgba(255, 255, 255, 0.03); color: var(--text);
-  border: 1px solid var(--line); border-radius: 12px; padding: 8px 12px; font: inherit; font-size: 0.93rem; line-height: 1.3; -webkit-tap-highlight-color: transparent; }
+  border: 1px solid var(--line); border-radius: 12px; padding: 8px 12px; font: inherit; font-size: 0.94rem; line-height: 1.3; -webkit-tap-highlight-color: transparent; }
 .picker .option.unavailable { color: var(--soft); }
 .picker .option.unavailable img { opacity: 0.45; }
 .picker .option small { display: block; color: var(--muted); font-size: 0.78rem; margin-top: 2px; }
@@ -576,21 +601,15 @@ dialog.picker::backdrop { background: rgba(2, 3, 5, 0.7); backdrop-filter: blur(
 .picker .option.current { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 13%, var(--surface-2)); }
 .picker .option img { width: 26px; height: 26px; flex: none; }
 .picker .option .sample { margin-left: auto; padding-left: 6px; color: var(--muted); font-variant-numeric: tabular-nums; font-size: 0.85rem; white-space: nowrap; }
-@media (max-width: 640px) {
-  dialog.picker {
-    width: 100%; max-width: 100%; max-height: 90dvh; margin: auto 0 0; border-radius: 24px 24px 0 0; border-width: 1px 0 0;
-    padding-bottom: env(safe-area-inset-bottom);
-  }
+@media (max-width: 899px) {
+  dialog.picker { border-radius: 22px 22px 0 0; border-width: 1px 0 0; padding-bottom: env(safe-area-inset-bottom); box-shadow: 0 -20px 50px -10px #000; }
   dialog.picker[open] { animation: sheet 0.26s cubic-bezier(0.2, 0.9, 0.3, 1); }
-  @keyframes sheet { from { transform: translateY(40%); opacity: 0.4; } }
-  .picker header { padding: 10px 16px 12px; gap: 12px; }
-  .picker header::before { content: ""; justify-self: center; width: 40px; height: 4px; border-radius: 2px; background: var(--line-2); }
-  .picker-mini { width: 72px; }
-  .picker-where .title { font-size: 1.02rem; }
-  .picker .groups { padding: 2px 16px 18px; }
-  .picker .options { grid-template-columns: 1fr; }
+  @keyframes sheet { from { transform: translateY(30%); opacity: 0.5; } }
+  .picker header { padding: 12px 16px; }
+  .picker-where .title { font-size: 1rem; }
   .picker .option { min-height: 54px; font-size: 0.97rem; }
 }
+@media (min-width: 640px) and (max-width: 899px) { .picker .options { grid-template-columns: 1fr 1fr; } }
 
 /* Help page */
 .prose { max-width: 780px; }
@@ -620,13 +639,8 @@ dialog.picker::backdrop { background: rgba(2, 3, 5, 0.7); backdrop-filter: blur(
 @media (max-width: 760px) {
   .page-head { padding: 36px 0 8px; }
   /* On phones the setup page goes straight to the watch: the hint under it says what to do */
-  .page-head.setup-head { padding: 14px 0 0; }
+  .page-head.setup-head { padding: 14px 0 6px; }
   .page-head.setup-head h1 { font-size: 1.75rem; margin: 0; }
-  #watch-panel { padding: 14px 16px; }
-  #watch-panel h2 { font-size: 1rem; margin-bottom: 10px; }
-  #watch-panel h2 .num { width: 24px; height: 24px; font-size: 0.78rem; }
-  #watch-panel .note { font-size: 0.82rem; margin-top: 8px; }
-  .composer .preview { padding-top: 4px; }
   .page-head.setup-head p { display: none; }
   .page-head p { font-size: 1.04rem; }
   .faq.menus summary { font-size: 0.97rem; }
@@ -637,18 +651,10 @@ dialog.picker::backdrop { background: rgba(2, 3, 5, 0.7); backdrop-filter: blur(
 .slot-map { position: relative; }
 .map-side, .map-lines { display: none; }
 @media (min-width: 1240px) {
-  .composer { grid-template-columns: 1fr; gap: 40px; }
-  .composer .preview { position: static; }
-  /* Two columns that each stack their cards straight under one another (no gaps under short cards),
-     read down the left column, then down the right */
-  .composer .panels { display: block; columns: 2; column-gap: 20px; }
-  .composer .panels > .panel { break-inside: avoid; margin: 0 0 20px; width: 100%; }
   .composer .fields-panel { display: none; }
-  .composer .layout-options { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
-  .composer .layout-option { padding: 10px 6px; }
-  .slot-map { display: grid; grid-template-columns: 1fr minmax(420px, 520px) 1fr; gap: 90px; align-items: center; }
-  .composer .preview .slot-map .watch { max-width: none; width: 100%; }
-  .map-side { display: flex; flex-direction: column; justify-content: center; gap: 7px; }
+  .slot-map { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: clamp(28px, 3.4vw, 72px); align-items: center; }
+  .composer .preview .slot-map .watch { width: clamp(280px, calc(100dvh - var(--header) - 280px), 480px); }
+  .map-side { display: flex; flex-direction: column; justify-content: center; gap: 6px; }
   .map-side.left { align-items: flex-end; }
   .map-side.right { align-items: flex-start; }
   .map-lines { display: block; position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; z-index: 3; }
@@ -656,12 +662,12 @@ dialog.picker::backdrop { background: rgba(2, 3, 5, 0.7); backdrop-filter: blur(
   .map-dot { fill: #6b7785; transition: fill 0.12s ease; }
   .map-line.hover, .map-line.on { stroke: var(--accent); stroke-opacity: 1; stroke-width: 1.8; }
   .map-dot.hover, .map-dot.on { fill: var(--accent); }
-  .map-button { display: grid; gap: 2px; width: min(100%, 300px); text-align: left; cursor: pointer; color: var(--text);
+  .map-button { display: grid; gap: 1px; width: min(100%, 260px); text-align: left; cursor: pointer; color: var(--text);
     border: 1px solid transparent; background: var(--card-fill) padding-box, var(--card-edge) border-box;
-    border-radius: 11px; padding: 5px 12px 6px; font: inherit; transition: border-color 0.12s ease, box-shadow 0.12s ease; }
+    border-radius: 11px; padding: 5px 11px 6px; font: inherit; transition: border-color 0.12s ease, box-shadow 0.12s ease; }
   .map-side.left .map-button { text-align: right; }
-  .map-button .place { color: var(--muted); font-size: 0.68rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; }
-  .map-button .name { display: flex; align-items: center; gap: 7px; font-size: 0.88rem; font-weight: 600; line-height: 1.25; }
+  .map-button .place { color: var(--muted); font-size: 0.66rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; }
+  .map-button .name { display: flex; align-items: center; gap: 7px; font-size: 0.86rem; font-weight: 600; line-height: 1.25; }
   .map-button .name img { flex: none; }
   .map-side.left .map-button .name { justify-content: flex-end; }
   .map-button img { width: 20px; height: 20px; }

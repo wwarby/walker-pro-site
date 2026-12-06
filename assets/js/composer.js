@@ -256,18 +256,32 @@ function currentTargets() {
   return slotTargets(effectiveLayout(catalogue, settings.layout, device.width));
 }
 
-// Shows which position the picker is choosing for: its name, its place in the list and a small copy of the screen
+// Shows which position the picker is choosing for: its name and its place in the list. The watch itself
+// stays in view beside or above the picker, with that position highlighted.
 function showPickerPlace() {
   const targets = currentTargets();
   $("#picker-title").textContent = PLACES[selected] || "Choose a field";
   $("#picker-count").textContent = `Position ${targets.indexOf(selected) + 1} of ${targets.length}`;
-  const mini = $("#picker-mini");
-  mini.innerHTML = `<div class="watch${device.shape === "rectangle" ? " rectangle" : ""}">${renderWatch({
-    catalogue, width: device.width, height: device.height, shape: device.shape, metric: metric(), iconBase,
-    settings, interactive: true, selected, graph: device.premium ? settings.graph : 0,
-  })}</div>`;
-  mini.querySelectorAll(".hit").forEach((hit) => hit.setAttribute("tabindex", "-1"));
 }
+
+// The picker never covers the watch. On wide screens it fills the settings panel on the right; on phones it
+// rises from the bottom of the screen up to the pinned watch.
+const wide = matchMedia("(min-width: 900px)");
+function placePicker() {
+  if (!picker.open) return;
+  const s = picker.style;
+  if (wide.matches) {
+    const r = $(".panels").getBoundingClientRect();
+    const top = Math.max(r.top, $(".site-header").getBoundingClientRect().bottom) + 12;
+    const bottom = Math.min(r.bottom, innerHeight) - 12;
+    Object.assign(s, { top: `${top}px`, left: `${r.left}px`, width: `${r.width - 6}px`, height: `${bottom - top}px` });
+  } else {
+    let top = $(".composer .preview").getBoundingClientRect().bottom - 6;
+    if (innerHeight - top < innerHeight * 0.45) top = innerHeight * 0.3;
+    Object.assign(s, { top: `${Math.round(top)}px`, left: "0px", width: "100%", height: `${Math.round(innerHeight - top)}px` });
+  }
+}
+wide.addEventListener("change", placePicker);
 
 function choose(target, keepSearch = false) {
   selected = target;
@@ -281,7 +295,10 @@ function choose(target, keepSearch = false) {
 }
 
 function openPicker(target) {
-  if (!picker.open) picker.showModal();
+  if (!picker.open) {
+    picker.show();
+    placePicker();
+  }
   choose(target);
   if (matchMedia("(pointer: fine)").matches) search.focus();
 }
@@ -304,9 +321,6 @@ picker.addEventListener("close", () => {
 });
 $("#picker-close").addEventListener("click", closePicker);
 picker.addEventListener("click", (event) => {
-  if (event.target === picker) closePicker();
-  const spot = event.target.closest("#picker-mini .hit");
-  if (spot) choose(spot.dataset.target);
   const option = event.target.closest(".option");
   if (option) {
     settings[selected] = Number(option.dataset.id);
@@ -314,6 +328,9 @@ picker.addEventListener("click", (event) => {
   }
 });
 search.addEventListener("input", () => fillPicker(search.value));
+addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && picker.open) closePicker();
+});
 
 // ---------- Preview ----------
 
@@ -479,7 +496,10 @@ watch.addEventListener("mouseout", (event) => {
 let resizeTimer;
 addEventListener("resize", () => {
   clearTimeout(resizeTimer);
-  resizeTimer = setTimeout(renderMap, 80);
+  resizeTimer = setTimeout(() => {
+    renderMap();
+    placePicker();
+  }, 80);
 });
 
 $("#slots").addEventListener("click", (event) => {
@@ -537,7 +557,7 @@ $("#load").addEventListener("click", () => {
   syncExtras();
   $("#import-result").textContent = "Loaded. The watch now shows that screen.";
   render();
-  if (matchMedia("(max-width: 900px)").matches) watch.scrollIntoView({ behavior: "smooth", block: "center" });
+
 });
 
 // ---------- Everything ----------
@@ -565,9 +585,6 @@ function render() {
   $("#quick-code").textContent = code();
   localStorage.setItem(STATE_KEY, JSON.stringify(settings));
 }
-
-// The longer panels start folded on phones, so the watch, its layouts and its fields come first
-if (matchMedia("(max-width: 900px)").matches) document.querySelectorAll("details.fold").forEach((d) => d.removeAttribute("open"));
 
 syncBars();
 syncTargets();
