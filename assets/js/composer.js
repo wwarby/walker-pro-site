@@ -3,6 +3,7 @@ import { renderWatch, effectiveLayout } from "./watch.js";
 import { formatValue, iconFile } from "./fields.js";
 import { encode, decode } from "./setupcode.js";
 import { codeLink, qrSvg } from "./handoff.js";
+import { t, fieldName, groupName, catalogueName, number } from "./i18n.js";
 
 const [catalogue, devices] = await Promise.all([loadCatalogue(), loadDevices(), ready]);
 const fieldsById = new Map(catalogue.fields.map((f) => [f.id, f]));
@@ -13,16 +14,17 @@ const $ = (selector) => document.querySelector(selector);
 
 // Places on the screen, for the slot list and the picker's title
 const PLACES = {
-  top: "Top line", bottom: "Bottom line",
-  s1: "Top row, left", s2: "Top row, right",
-  s10: "Second row, left", s11: "Second row, right",
-  s3: "Middle, left", s4: "Middle, centre", s5: "Middle, right",
-  s6: "Lower row, left", t6: "Lower row, left, 2nd line",
-  s7: "Lower row, right", t7: "Lower row, right, 2nd line",
-  s8: "Second lower row, left", t8: "Second lower row, left, 2nd line",
-  s9: "Second lower row, right", t9: "Second lower row, right, 2nd line",
-  s12: "Bottom row, left", s13: "Bottom row, right",
+  top: t("place.top", "Top line"), bottom: t("place.bottom", "Bottom line"),
+  s1: t("place.s1", "Top row, left"), s2: t("place.s2", "Top row, right"),
+  s10: t("place.s10", "Second row, left"), s11: t("place.s11", "Second row, right"),
+  s3: t("place.s3", "Middle, left"), s4: t("place.s4", "Middle, centre"), s5: t("place.s5", "Middle, right"),
+  s6: t("place.s6", "Lower row, left"), t6: t("place.t6", "Lower row, left, 2nd line"),
+  s7: t("place.s7", "Lower row, right"), t7: t("place.t7", "Lower row, right, 2nd line"),
+  s8: t("place.s8", "Second lower row, left"), t8: t("place.t8", "Second lower row, left, 2nd line"),
+  s9: t("place.s9", "Second lower row, right"), t9: t("place.t9", "Second lower row, right, 2nd line"),
+  s12: t("place.s12", "Bottom row, left"), s13: t("place.s13", "Bottom row, right"),
 };
+const NOTHING = t("setup.nothing", "Nothing");
 
 let settings = defaultSettings(catalogue);
 let device = null;
@@ -48,7 +50,7 @@ if (linked) {
 const deviceSelect = $("#device");
 const sizeGroups = new Map();
 for (const d of devices) {
-  const key = d.shape === "rectangle" ? "Rectangular screens" : `Round, ${d.width} pixels`;
+  const key = d.shape === "rectangle" ? t("setup.rectangular", "Rectangular screens") : t("setup.round", "Round, {pixels} pixels", { pixels: d.width });
   if (!sizeGroups.has(key)) sizeGroups.set(key, []);
   sizeGroups.get(key).push(d);
 }
@@ -81,7 +83,18 @@ for (const id of ["icons", "units", "paceAveraging", "hrAveraging", "showHrZone"
 
 // Graph choices are drawn as small watches, like the layouts. A watch with too little memory for graphs still
 // shows what each one looks like, marked as not on this watch.
-const GRAPH_NOTES = { 0: "Just the numbers", 1: "Climbs and descents", 2: "Coloured by zone", 3: "Weather on its way" };
+const GRAPH_NOTES = {
+  0: t("setup.justNumbers", "Just the numbers"),
+  1: t("setup.graphNote1", "Climbs and descents"),
+  2: t("setup.graphNote2", "Coloured by zone"),
+  3: t("setup.graphNote3", "Weather on its way"),
+};
+const GRAPH_NAMES = {
+  0: t("setup.noGraph", "No graph"),
+  1: t("setup.graphName1", "Elevation profile"),
+  2: t("setup.graphName2", "Heart rate"),
+  3: t("setup.graphName3", "Sea level pressure"),
+};
 const graphCount = devices.filter((d) => d.premium).length;
 
 function renderGraphs() {
@@ -91,10 +104,10 @@ function renderGraphs() {
         catalogue, width: device.width, height: device.height, shape: device.shape, metric: metric(), iconBase,
         settings, graph: g.id,
       });
-      const name = g.id === 0 ? "No graph" : g.name.replace(/, coloured by zone$/, "");
+      const name = GRAPH_NAMES[g.id] ?? catalogueName("graph", g);
       const off = g.id && !device.premium;
       return `<button type="button" class="layout-option${off ? " unavailable" : ""}" data-graph="${g.id}" aria-pressed="${(settings.graph | 0) === g.id}"${off ? " disabled" : ""}>
-        ${svg}<span class="name">${esc(name)}</span><span class="note">${off ? "Not on this watch" : GRAPH_NOTES[g.id] || ""}</span></button>`;
+        ${svg}<span class="name">${esc(name)}</span><span class="note">${off ? t("setup.notOnWatch", "Not on this watch") : GRAPH_NOTES[g.id] || ""}</span></button>`;
     })
     .join("");
 }
@@ -105,18 +118,23 @@ $("#graphs").addEventListener("click", (event) => {
   render();
 });
 
+const INTERVAL_NAMES = {
+  intervalRounds: t("interval.intervalRounds", "Rounds (0 is off)"),
+  intervalBrisk: t("interval.intervalBrisk", "Brisk minutes"),
+  intervalEasy: t("interval.intervalEasy", "Easy minutes"),
+};
 $("#intervals").innerHTML = catalogue.intervals
   .map(
-    (t) => `<div class="field-row"><label for="interval-${t.property}">${esc(sentence(t.name.replace(/^Interval walking: /, "")))}</label>
-      <input type="number" id="interval-${t.property}" min="${t.property === "intervalRounds" ? 0 : 1}" max="${t.max}" step="1" inputmode="numeric"></div>`,
+    (i) => `<div class="field-row"><label for="interval-${i.property}">${esc(INTERVAL_NAMES[i.property] ?? sentence(i.name.replace(/^Interval walking: /, "")))}</label>
+      <input type="number" id="interval-${i.property}" min="${i.property === "intervalRounds" ? 0 : 1}" max="${i.max}" step="1" inputmode="numeric"></div>`,
   )
   .join("");
 
-for (const t of catalogue.intervals) {
-  $(`#interval-${t.property}`).addEventListener("input", (e) => {
+for (const item of catalogue.intervals) {
+  $(`#interval-${item.property}`).addEventListener("input", (e) => {
     const value = Math.round(Number(e.target.value));
-    const low = t.property === "intervalRounds" ? 0 : 1;
-    settings[t.property] = e.target.value !== "" && value >= low && value <= t.max ? value : t.default;
+    const low = item.property === "intervalRounds" ? 0 : 1;
+    settings[item.property] = e.target.value !== "" && value >= low && value <= item.max ? value : item.default;
     render();
   });
 }
@@ -124,29 +142,41 @@ for (const t of catalogue.intervals) {
 // Shows the graph and interval settings, and says when the chosen watch can't use them
 function syncExtras() {
   $("#graph-note").textContent = device.premium
-    ? "The graph shows your whole walk so far, just above the bottom line. Tap it on the watch to change it."
-    : `${device.name} doesn't give data fields enough memory for graphs. ${graphCount} of the ${devices.length} watches can show one, including fēnix 7, epix 2, Forerunner 165, 170, 255, 265, 570, 955 and 965, Venu 2 and later, and vívoactive 5 and 6.`;
-  for (const t of catalogue.intervals) $(`#interval-${t.property}`).value = String(settings[t.property] ?? t.default);
+    ? t("setup.graphNote", "The graph shows your whole walk so far, just above the bottom line. Tap it on the watch to change it.")
+    : t(
+      "setup.graphNoMemory",
+      "{watch} doesn't give data fields enough memory for graphs. {count} of the {total} watches can show one, including fēnix 7, epix 2, Forerunner 165, 170, 255, 265, 570, 955 and 965, Venu 2 and later, and vívoactive 5 and 6.",
+      { watch: device.name, count: graphCount, total: devices.length },
+    );
+  for (const item of catalogue.intervals) $(`#interval-${item.property}`).value = String(settings[item.property] ?? item.default);
   $("#intervals-note").hidden = !!device.workout;
 }
 
 // ---------- Progress bars ----------
 
 // Goal units for each measure; measures without a goal box use the watch's goal or a share of a maximum
+const UNIT = {
+  steps: t("unit.steps", "steps"),
+  distance: t("unit.distance", "km or mi"),
+  minutes: t("unit.minutes", "minutes"),
+  height: t("unit.height", "m or ft"),
+  kcal: "kcal",
+  floors: t("unit.floors", "floors"),
+};
 const GOAL_UNITS = {
-  PROGRESS_STEPS: "steps",
-  PROGRESS_DISTANCE: "km or mi",
-  PROGRESS_TIME: "minutes",
-  PROGRESS_ASCENT: "m or ft",
-  PROGRESS_CALORIES: "kcal",
-  PROGRESS_CALORIES_TODAY: "kcal",
-  PROGRESS_INTENSITY_WEEK: "minutes",
-  PROGRESS_FLOORS: "floors",
-  PROGRESS_LAP_DISTANCE: "km or mi",
-  PROGRESS_LAP_TIME: "minutes",
+  PROGRESS_STEPS: UNIT.steps,
+  PROGRESS_DISTANCE: UNIT.distance,
+  PROGRESS_TIME: UNIT.minutes,
+  PROGRESS_ASCENT: UNIT.height,
+  PROGRESS_CALORIES: UNIT.kcal,
+  PROGRESS_CALORIES_TODAY: UNIT.kcal,
+  PROGRESS_INTENSITY_WEEK: UNIT.minutes,
+  PROGRESS_FLOORS: UNIT.floors,
+  PROGRESS_LAP_DISTANCE: UNIT.distance,
+  PROGRESS_LAP_TIME: UNIT.minutes,
 };
 const measureById = new Map(catalogue.progress.map((p) => [p.id, p]));
-const measureOptions = catalogue.progress.map((p) => `<option value="${p.id}">${esc(p.name)}</option>`).join("");
+const measureOptions = catalogue.progress.map((p) => `<option value="${p.id}">${esc(catalogueName("progress", p))}</option>`).join("");
 
 // "brisk minutes" -> "Brisk minutes"
 function sentence(text) {
@@ -160,9 +190,9 @@ function esc(text) {
 $("#bars").innerHTML = catalogue.progressBars
   .map(
     (b) => `<div class="bar-block" data-bar="${b.property}">
-      <div class="field-row"><label for="bar-${b.property}">${esc(b.name)}</label>
+      <div class="field-row"><label for="bar-${b.property}">${esc(catalogueName("bar", b))}</label>
         <select id="bar-${b.property}">${measureOptions}</select></div>
-      <div class="field-row goal-row"><label for="goal-${b.property}">Goal <span class="unit"></span></label>
+      <div class="field-row goal-row"><label for="goal-${b.property}">${esc(t("setup.goal", "Goal"))} <span class="unit"></span></label>
         <input type="number" id="goal-${b.property}" min="0" max="100000" step="any" inputmode="decimal"></div>
     </div>`,
   )
@@ -170,12 +200,12 @@ $("#bars").innerHTML = catalogue.progressBars
 
 // Ready-made looks for the bars, drawn on the chosen watch. Rings only show on round screens.
 const LOOKS = [
-  { name: "One bar", note: "Steps towards your goal", set: { progress: 1, progress2: 0, ring: 0, ring2: 0 } },
-  { name: "Heart rate zones", note: "Your zone, and time in each", set: { progress: 15, progress2: 16, ring: 0, ring2: 0 } },
-  { name: "Two bars", note: "Steps and distance", set: { progress: 1, progress2: 3, ring: 0, ring2: 0 } },
-  { name: "Edge ring", note: "Steps around the edge", round: true, set: { progress: 0, progress2: 0, ring: 1, ring2: 0 } },
-  { name: "Two rings", note: "Steps and heart rate zones", round: true, set: { progress: 0, progress2: 0, ring: 1, ring2: 15 } },
-  { name: "No bars", note: "Just the numbers", set: { progress: 0, progress2: 0, ring: 0, ring2: 0 } },
+  { name: t("look.oneBar", "One bar"), note: t("look.oneBarNote", "Steps towards your goal"), set: { progress: 1, progress2: 0, ring: 0, ring2: 0 } },
+  { name: t("look.zones", "Heart rate zones"), note: t("look.zonesNote", "Your zone, and time in each"), set: { progress: 15, progress2: 16, ring: 0, ring2: 0 } },
+  { name: t("look.twoBars", "Two bars"), note: t("look.twoBarsNote", "Steps and distance"), set: { progress: 1, progress2: 3, ring: 0, ring2: 0 } },
+  { name: t("look.ring", "Edge ring"), note: t("look.ringNote", "Steps around the edge"), round: true, set: { progress: 0, progress2: 0, ring: 1, ring2: 0 } },
+  { name: t("look.twoRings", "Two rings"), note: t("look.twoRingsNote", "Steps and heart rate zones"), round: true, set: { progress: 0, progress2: 0, ring: 1, ring2: 15 } },
+  { name: t("look.none", "No bars"), note: t("setup.justNumbers", "Just the numbers"), set: { progress: 0, progress2: 0, ring: 0, ring2: 0 } },
 ];
 
 function renderLooks() {
@@ -188,7 +218,7 @@ function renderLooks() {
     });
     const on = Object.entries(look.set).every(([k, v]) => (settings[k] | 0) === v || (k.startsWith("ring") && !round && v === 0));
     return `<button type="button" class="layout-option" data-look="${i}" aria-pressed="${on}">
-      ${svg}<span class="name">${look.name}</span><span class="note">${look.note}</span></button>`;
+      ${svg}<span class="name">${esc(look.name)}</span><span class="note">${esc(look.note)}</span></button>`;
   }).join("");
 }
 $("#looks").addEventListener("click", (event) => {
@@ -215,7 +245,7 @@ function syncBars() {
     const input = $(`#goal-${b.property}`);
     const unit = GOAL_UNITS[measure.key];
     goalRow.hidden = !unit;
-    input.placeholder = measure.defaultGoal == null ? "Your watch's goal" : `Usual: ${measure.defaultGoal}`;
+    input.placeholder = measure.defaultGoal == null ? t("setup.watchGoal", "Your watch's goal") : t("setup.usual", "Usual: {value}", { value: number(measure.defaultGoal) });
     input.value = settings[b.goal] ? String(settings[b.goal]) : "";
     block.querySelector(".unit").textContent = unit ? `(${unit})` : "";
   }
@@ -240,25 +270,25 @@ for (const b of catalogue.progressBars) {
 
 $("#targets").innerHTML = catalogue.targets
   .map(
-    (t) => `<div class="field-row"><label for="target-${t.property}">${esc(t.name)}</label>
-      <input type="number" id="target-${t.property}" step="any" inputmode="decimal"
-        ${t.type === "coordinate" ? `min="-180" max="180" placeholder="e.g. ${t.property === "waypointLon" ? "-1.47362" : "53.38123"}"` : 'min="0" max="100000"'}></div>`,
+    (g) => `<div class="field-row"><label for="target-${g.property}">${esc(catalogueName("target", g))}</label>
+      <input type="number" id="target-${g.property}" step="any" inputmode="decimal"
+        ${g.type === "coordinate" ? `min="-180" max="180" placeholder="${esc(t("setup.example", "e.g. {value}", { value: g.property === "waypointLon" ? "-1.47362" : "53.38123" }))}"` : 'min="0" max="100000"'}></div>`,
   )
   .join("");
 
 function syncTargets() {
-  for (const t of catalogue.targets) {
-    const value = settings[t.property];
-    $(`#target-${t.property}`).value = value ? String(value) : "";
+  for (const item of catalogue.targets) {
+    const value = settings[item.property];
+    $(`#target-${item.property}`).value = value ? String(value) : "";
   }
 }
 
-for (const t of catalogue.targets) {
-  $(`#target-${t.property}`).addEventListener("input", (e) => {
+for (const item of catalogue.targets) {
+  $(`#target-${item.property}`).addEventListener("input", (e) => {
     const value = Number(e.target.value);
-    const limit = t.type === "coordinate" ? 180 : 100000;
-    const ok = e.target.value !== "" && Number.isFinite(value) && Math.abs(value) <= limit && (t.type === "coordinate" || value >= 0);
-    settings[t.property] = ok ? (t.type === "number" ? Math.round(value) : value) : t.default;
+    const limit = item.type === "coordinate" ? 180 : 100000;
+    const ok = e.target.value !== "" && Number.isFinite(value) && Math.abs(value) <= limit && (item.type === "coordinate" || value >= 0);
+    settings[item.property] = ok ? (item.type === "number" ? Math.round(value) : value) : item.default;
     render();
   });
 }
@@ -274,23 +304,23 @@ function metric() {
 
 // Why a field shows "--" on the chosen watch, or null when it works there
 function unavailable(f) {
-  if (f?.needs === "weather" && !device.weather) return "Not on this watch: it's too old for phone weather";
-  if (f?.group === "Workout" && !device.weather) return "Not on this watch: it's too old to read workout steps";
+  if (f?.needs === "weather" && !device.weather) return t("setup.noWeather", "Not on this watch: it's too old for phone weather");
+  if (f?.group === "Workout" && !device.weather) return t("setup.noWorkout", "Not on this watch: it's too old to read workout steps");
   return null;
 }
 
 function fieldOption(f, current) {
   const sample = f ? formatValue(f.key, metric()) : "";
   const why = unavailable(f);
-  return `<button type="button" class="option${current ? " current" : ""}${why ? " unavailable" : ""}" data-id="${f ? f.id : 0}"${why ? ` title="${why}"` : ""}>
+  return `<button type="button" class="option${current ? " current" : ""}${why ? " unavailable" : ""}" data-id="${f ? f.id : 0}"${why ? ` title="${esc(why)}"` : ""}>
     ${f ? `<img src="${iconBase}${iconFile(f)}" alt="" width="24" height="24">` : `<span style="width:24px"></span>`}
-    <span>${f ? f.name : "Nothing"}${why ? `<small>${why}</small>` : ""}</span><span class="sample">${why ? "--" : sample}</span></button>`;
+    <span>${f ? esc(fieldName(f)) : NOTHING}${why ? `<small>${esc(why)}</small>` : ""}</span><span class="sample">${why ? "--" : sample}</span></button>`;
 }
 
 function fillPicker(filter = "") {
   const current = settings[selected] ?? 0;
   const words = filter.toLowerCase().split(/\s+/).filter(Boolean);
-  const matches = (f) => words.every((w) => `${f.name} ${f.label} ${f.group}`.toLowerCase().includes(w));
+  const matches = (f) => words.every((w) => `${fieldName(f)} ${groupName(f.group)} ${f.name} ${f.label} ${f.group}`.toLowerCase().includes(w));
   const groups = new Map();
   for (const f of catalogue.fields) {
     if (!matches(f)) continue;
@@ -299,8 +329,8 @@ function fillPicker(filter = "") {
   }
   const none = !words.length && selected !== "top" ? `<div class="options" style="margin-top:12px">${fieldOption(null, current === 0)}</div>` : "";
   $("#picker-groups").innerHTML = none + [...groups]
-    .map(([group, list]) => `<h3>${group}</h3><div class="options">${list.map((f) => fieldOption(f, f.id === current)).join("")}</div>`)
-    .join("") || `<p class="muted">No fields match.</p>`;
+    .map(([group, list]) => `<h3>${esc(groupName(group))}</h3><div class="options">${list.map((f) => fieldOption(f, f.id === current)).join("")}</div>`)
+    .join("") || `<p class="muted">${esc(t("setup.noMatch", "No fields match."))}</p>`;
 }
 
 // The positions on the current screen, top to bottom, for the picker's previous and next buttons
@@ -312,8 +342,8 @@ function currentTargets() {
 // stays in view beside or above the picker, with that position highlighted.
 function showPickerPlace() {
   const targets = currentTargets();
-  $("#picker-title").textContent = PLACES[selected] || "Choose a field";
-  $("#picker-count").textContent = `Position ${targets.indexOf(selected) + 1} of ${targets.length}`;
+  $("#picker-title").textContent = PLACES[selected] || t("setup.chooseField", "Choose a field");
+  $("#picker-count").textContent = t("setup.position", "Position {n} of {total}", { n: targets.indexOf(selected) + 1, total: targets.length });
 }
 
 // The picker never covers the watch. On wide screens it fills the settings panel on the right; on phones it
@@ -425,7 +455,7 @@ function renderLayouts() {
       });
       const count = l.bands.reduce((n, b) => n + b.slots.length, 0);
       return `<button type="button" class="layout-option${fits ? "" : " unavailable"}" data-layout="${l.id}" aria-pressed="${settings.layout === l.id}">
-        ${svg}<span class="name">${l.name}</span><span class="note">${fits ? `${count} fields` : `Needs a bigger screen`}</span></button>`;
+        ${svg}<span class="name">${esc(catalogueName("layout", l))}</span><span class="note">${fits ? t("setup.fieldCount", "{count} fields", { count }) : t("setup.bigger", "Needs a bigger screen")}</span></button>`;
     })
     .join("");
 }
@@ -456,7 +486,7 @@ function renderSlots(layout) {
       const f = fieldsById.get(settings[target]);
       return `<button type="button" class="slot-button${selected === target ? " selected" : ""}" data-target="${target}">
           ${f ? `<img src="${iconBase}${iconFile(f)}" alt="" width="26" height="26">` : `<span class="blank"></span>`}
-          <span class="text"><span class="place">${PLACES[target] || target}</span><span class="name">${f ? f.name : "Nothing"}</span></span>
+          <span class="text"><span class="place">${PLACES[target] || target}</span><span class="name">${f ? esc(fieldName(f)) : NOTHING}</span></span>
           <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>`;
     })
     .join("");
@@ -491,12 +521,12 @@ function renderMap() {
   for (const spot of centre.sort((a, b) => a.y - b.y)) (left.length <= right.length ? left : right).push(spot);
   const button = (spot) => {
     if (spot.target === "graph") {
-      return `<button type="button" class="map-button" data-target="graph"><span class="place">Graph</span><span class="name">${esc(graphName())}</span></button>`;
+      return `<button type="button" class="map-button" data-target="graph"><span class="place">${esc(t("setup.graph", "Graph"))}</span><span class="name">${esc(graphName())}</span></button>`;
     }
     const f = fieldsById.get(settings[spot.target]);
     return `<button type="button" class="map-button${selected === spot.target ? " selected" : ""}" data-target="${spot.target}">
       <span class="place">${PLACES[spot.target] || spot.target}</span>
-      <span class="name">${f ? `<img src="${iconBase}${iconFile(f)}" alt="" width="20" height="20">` : ""}${f ? f.name : "Nothing"}</span></button>`;
+      <span class="name">${f ? `<img src="${iconBase}${iconFile(f)}" alt="" width="20" height="20">` : ""}${f ? esc(fieldName(f)) : NOTHING}</span></button>`;
   };
   left.sort((a, b) => a.y - b.y);
   right.sort((a, b) => a.y - b.y);
@@ -593,18 +623,22 @@ async function copy(text, message) {
     await navigator.clipboard.writeText(text);
     toast(message);
   } catch {
-    prompt("Copy this:", text);
+    prompt(t("setup.copyThis", "Copy this:"), text);
   }
 }
 
-$("#copy").addEventListener("click", () => copy(code(), "Code copied"));
-$("#quick-copy").addEventListener("click", () => copy(code(), "Code copied"));
-$("#copy-link").addEventListener("click", () => copy(codeLink(code(), device.id), "Link copied"));
+$("#copy").addEventListener("click", () => copy(code(), t("setup.codeCopied", "Code copied")));
+$("#quick-copy").addEventListener("click", () => copy(code(), t("setup.codeCopied", "Code copied")));
+$("#copy-link").addEventListener("click", () => copy(codeLink(code(), device.id), t("setup.linkCopied", "Link copied")));
 // The phone's own share sheet, where there is one (send the link by message or email, or AirDrop it)
 if (navigator.share) {
   $("#share").hidden = false;
   $("#share").addEventListener("click", () => {
-    navigator.share({ title: "My Walker Pro setup code", text: "Open this on your phone to put my Walker Pro screen on my watch.", url: codeLink(code(), device.id) }).catch(() => {});
+    navigator.share({
+      title: t("setup.shareTitle", "My Walker Pro setup code"),
+      text: t("setup.shareText", "Open this on your phone to put my Walker Pro screen on my watch."),
+      url: codeLink(code(), device.id),
+    }).catch(() => {});
   });
 }
 
@@ -624,7 +658,7 @@ function renderHandoff(current) {
   $("#quick-next").href = link;
   if (qrFor === link) return;
   qrFor = link;
-  $("#qr").innerHTML = qrSvg(link, "QR code: opens your setup code on your phone");
+  $("#qr").innerHTML = qrSvg(link, esc(t("setup.qrLabel", "QR code: opens your setup code on your phone")));
 }
 $("#reset").addEventListener("click", () => {
   settings = defaultSettings(catalogue);
@@ -634,12 +668,12 @@ $("#reset").addEventListener("click", () => {
   syncTargets();
   syncExtras();
   render();
-  toast("Back to Walker's screen");
+  toast(t("setup.resetDone", "Back to Walker's screen"));
 });
 $("#load").addEventListener("click", () => {
   const loaded = decode($("#import").value, catalogue.setupKeys);
   if (!loaded) {
-    $("#import-result").textContent = "That isn't a Walker Pro setup code. Check it was copied in full.";
+    $("#import-result").textContent = t("setup.badCode", "That isn't a Walker Pro setup code. Check it was copied in full.");
     return;
   }
   settings = { ...defaultSettings(catalogue), ...loaded };
@@ -648,13 +682,14 @@ $("#load").addEventListener("click", () => {
   syncBars();
   syncTargets();
   syncExtras();
-  $("#import-result").textContent = "Loaded. The watch now shows that screen.";
+  $("#import-result").textContent = t("setup.loaded", "Loaded. The watch now shows that screen.");
   render();
 
 });
 
 function graphName() {
-  return (catalogue.graphs.find((g) => g.id === (settings.graph | 0)) || { name: "None" }).name;
+  const graph = catalogue.graphs.find((g) => g.id === (settings.graph | 0)) || catalogue.graphs[0];
+  return catalogueName("graph", graph);
 }
 
 // ---------- Everything ----------
@@ -668,12 +703,17 @@ function render() {
   });
   const chosen = catalogue.layouts[settings.layout];
   $("#device-note").textContent = layout.id !== chosen.id
-    ? `${chosen.name} needs a screen at least ${chosen.minWidth} pixels wide, so this watch shows ${layout.name}.`
-    : `${device.width} × ${device.height} pixels${device.amoled ? ", AMOLED" : ""}.`;
+    ? t("setup.layoutTooBig", "{layout} needs a screen at least {pixels} pixels wide, so this watch shows {shown}.", {
+      layout: catalogueName("layout", chosen), pixels: chosen.minWidth, shown: catalogueName("layout", layout),
+    })
+    : device.amoled
+      ? t("setup.sizeAmoled", "{width} × {height} pixels, AMOLED.", { width: device.width, height: device.height })
+      : t("setup.size", "{width} × {height} pixels.", { width: device.width, height: device.height });
   // Name each position for screen readers: where it is and what it shows
   watch.querySelectorAll(".hit").forEach((hit) => {
     const f = fieldsById.get(settings[hit.dataset.target]);
-    hit.setAttribute("aria-label", `${PLACES[hit.dataset.target] || hit.dataset.target}: ${hit.dataset.target === "graph" ? graphName() : f ? f.name : "Nothing"}`);
+    const place = hit.dataset.target === "graph" ? t("setup.graph", "Graph") : PLACES[hit.dataset.target] || hit.dataset.target;
+    hit.setAttribute("aria-label", `${place}: ${hit.dataset.target === "graph" ? graphName() : f ? fieldName(f) : NOTHING}`);
   });
   renderLayouts();
   renderGraphs();
@@ -691,6 +731,6 @@ syncBars();
 syncTargets();
 syncExtras();
 render();
-if (linked) toast("Screen loaded from your link");
+if (linked) toast(t("setup.fromLink", "Screen loaded from your link"));
 // The home page links straight to the graph and bar choices
 if (location.hash === "#extras-panel") requestAnimationFrame(() => showGraphs(false));

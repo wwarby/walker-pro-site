@@ -114,6 +114,43 @@ p { margin: 0 0 1em; text-wrap: pretty; }
   .site-header:not(.open) .nav .button:not([aria-current]) { display: inline-flex; }
 }
 
+/* Language picker: a globe and the short code, with the native select laid over it so phones show their own list */
+.lang-pick {
+  position: relative; display: inline-flex; align-items: center; gap: 6px; flex: none; height: 38px; padding: 0 11px 0 10px;
+  border: 1px solid var(--line); border-radius: 999px; background: rgba(255, 255, 255, 0.04); color: var(--soft);
+  font-size: 0.85rem; font-weight: 700; letter-spacing: 0.04em; transition: color 0.15s ease, border-color 0.15s ease;
+}
+.lang-pick[hidden] { display: none; }
+.lang-pick:hover { color: var(--text); border-color: var(--line-2); }
+.lang-pick:focus-within { outline: 2px solid var(--accent-2); outline-offset: 3px; }
+.lang-pick .globe { width: 17px; height: 17px; }
+.lang-pick select {
+  position: absolute; inset: 0; width: 100%; height: 100%; min-height: 0; opacity: 0; cursor: pointer; border: 0; padding: 0;
+  font-size: 16px; /* no zoom on iPhone */
+}
+.lang-pick select:focus-visible { outline: none; }
+.lang-pick option { background: var(--surface-2); color: var(--text); }
+@media (max-width: 760px) {
+  .lang-pick { height: 42px; padding: 0 10px; border-radius: 12px; }
+}
+@media (max-width: 380px) {
+  .lang-pick { width: 42px; justify-content: center; padding: 0; }
+  .lang-pick .lang-code { display: none; }
+}
+
+/* Waiting for a translation: the page stays hidden for a moment rather than showing English first */
+.i18n-wait body { visibility: hidden; }
+
+/* Other languages: long compound words (German, Finnish, Dutch...) break with hyphens rather than overflow.
+   Scripts the site's font doesn't have use the system's own font, and none get the tight Latin letter spacing. */
+html:not([lang="en"]) :is(h1, h2, h3, .lede, .button, .eyebrow, p, li, summary, label, figcaption) { hyphens: auto; overflow-wrap: break-word; }
+:lang(vi), :lang(el), :lang(ru), :lang(uk), :lang(bg), :lang(ar), :lang(he), :lang(th), :lang(ja), :lang(ko), :lang(zh) {
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Helvetica Neue", Arial, sans-serif;
+}
+:lang(ar) :is(h1, h2, h3, .eyebrow, .brand), :lang(he) :is(h1, h2, h3), :lang(th) :is(h1, h2, h3),
+:lang(ja) :is(h1, h2, h3), :lang(ko) :is(h1, h2, h3), :lang(zh) :is(h1, h2, h3) { letter-spacing: 0; }
+:lang(ja) :is(h1, h2, h3, p), :lang(zh) :is(h1, h2, h3, p) { word-break: auto-phrase; }
+
 /* Buttons */
 .button {
   position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 9px;
@@ -388,7 +425,6 @@ section .eyebrow::before, .page-head .eyebrow::before { content: ""; width: 6px;
 .site-footer nav { display: flex; flex-wrap: wrap; gap: 10px 22px; align-items: center; }
 .site-footer a { color: var(--soft); }
 .site-footer a:hover { color: #fff; }
-.language select { background: var(--surface); color: var(--text); border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px; font: inherit; }
 
 /* Form controls */
 select, input[type="text"], input[type="search"], input[type="number"], textarea {

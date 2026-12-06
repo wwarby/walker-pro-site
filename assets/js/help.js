@@ -1,5 +1,6 @@
 // Help page: pick your watch and see only the menu steps for it
 import { loadDevices, ready } from "./common.js";
+import { t } from "./i18n.js";
 
 const DEVICE_KEY = "walkerpro.device";
 
@@ -61,7 +62,7 @@ function show(id) {
     details.hidden = !!family && !mine;
     details.open = mine;
   }
-  result.textContent = device ? `These are the steps for your ${device.name}.` : "";
+  result.textContent = device ? t("help.stepsFor", "These are the steps for your {watch}.", { watch: device.name }) : "";
   pick.classList.toggle("chosen", !!family);
 }
 

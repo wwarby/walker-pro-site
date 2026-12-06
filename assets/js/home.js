@@ -1,9 +1,10 @@
-import { loadCatalogue, loadDevices, defaultSettings, iconBase } from "./common.js";
+import { loadCatalogue, loadDevices, defaultSettings, iconBase, ready } from "./common.js";
+import { t, fieldName, groupName, catalogueName, slug } from "./i18n.js";
 import { renderWatch } from "./watch.js";
 import { iconFile } from "./fields.js";
 import { mountWatchCase } from "./watch-case.js";
 
-const catalogue = await loadCatalogue();
+const [catalogue] = await Promise.all([loadCatalogue(), ready]);
 const settings = defaultSettings(catalogue);
 const metric = !/^en-US$/i.test(navigator.language);
 
@@ -43,8 +44,8 @@ document.querySelectorAll("[data-show]").forEach((el) => {
 
 // Field gallery: a tab for each group, phone weather and solar starred (not every watch has them)
 const NEEDS = {
-  weather: "Not on the oldest watches (fēnix 5X, D2 Delta, Descent Mk1)",
-  solar: "Only on watches with a solar lens",
+  weather: t("home.needsWeather", "Not on the oldest watches (fēnix 5X, D2 Delta, Descent Mk1)"),
+  solar: t("home.needsSolar", "Only on watches with a solar lens"),
 };
 const groups = new Map();
 for (const field of catalogue.fields) {
@@ -52,17 +53,16 @@ for (const field of catalogue.fields) {
   groups.get(field.group).push(field);
 }
 const groupList = [...groups];
-const slug = (group) => group.toLowerCase().replace(/[^a-z]+/g, "-");
 const gallery = document.querySelector("#field-groups");
-gallery.innerHTML = `<div class="field-tabs" role="tablist" aria-label="Field groups">${groupList
+gallery.innerHTML = `<div class="field-tabs" role="tablist" aria-label="${t("home.fieldGroups", "Field groups")}">${groupList
   .map(([group, fields], i) => `<button type="button" class="field-tab" role="tab" id="tab-${slug(group)}" aria-controls="group-${slug(group)}"
-    aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}">${group}<span class="count">${fields.length}</span></button>`)
+    aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}">${groupName(group)}<span class="count">${fields.length}</span></button>`)
   .join("")}</div>` + groupList
   .map(([group, fields], i) => `<div class="field-tab-panel" role="tabpanel" id="group-${slug(group)}" aria-labelledby="tab-${slug(group)}"${i ? " hidden" : ""}>
     <div class="field-grid">${fields
-      .map((f) => `<div class="field-chip"><img src="${iconBase}${iconFile(f)}" alt="" width="26" height="26">${f.name}${NEEDS[f.needs] ? `<sup title="${NEEDS[f.needs]}">*</sup>` : ""}</div>`)
+      .map((f) => `<div class="field-chip"><img src="${iconBase}${iconFile(f)}" alt="" width="26" height="26">${fieldName(f)}${NEEDS[f.needs] ? `<sup title="${NEEDS[f.needs]}">*</sup>` : ""}</div>`)
       .join("")}</div></div>`)
-  .join("") + `<p class="muted field-note">* Phone weather isn't available on the fēnix 5X, D2 Delta and Descent Mk1. Solar intensity needs a watch with a solar lens.</p>`;
+  .join("") + `<p class="muted field-note">${t("home.fieldNote", "* Phone weather isn't available on the fēnix 5X, D2 Delta and Descent Mk1. Solar intensity needs a watch with a solar lens.")}</p>`;
 
 const tabs = [...gallery.querySelectorAll(".field-tab")];
 function showGroup(tab, focus = false) {
@@ -91,9 +91,15 @@ document.querySelector("#fact-fields").textContent = catalogue.fields.length;
 
 // Layout gallery, each on the smallest screen that shows it in full
 const sizes = [260, 260, 280, 390, 454];
-const blurbs = ["Walker's screen, 7 fields", "Bigger digits, 5 fields", "9 fields, most watches", "11 fields, 360px and up", "13 fields, 416px and up"];
+const blurbs = [
+  t("home.layout0", "Walker's screen, 7 fields"),
+  t("home.layout1", "Bigger digits, 5 fields"),
+  t("home.layout2", "9 fields, most watches"),
+  t("home.layout3", "11 fields, 360px and up"),
+  t("home.layout4", "13 fields, 416px and up"),
+];
 document.querySelector("#layout-gallery").innerHTML = catalogue.layouts
-  .map((l, i) => `<figure><div class="watch" data-layout="${l.id}"></div><figcaption>${l.name}<span>${blurbs[i] ?? ""}</span></figcaption></figure>`)
+  .map((l, i) => `<figure><div class="watch" data-layout="${l.id}"></div><figcaption>${catalogueName("layout", l)}<span>${blurbs[i] ?? ""}</span></figcaption></figure>`)
   .join("");
 document.querySelectorAll("#layout-gallery .watch").forEach((el) => {
   const id = Number(el.dataset.layout);

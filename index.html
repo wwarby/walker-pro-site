@@ -3,11 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Walker Pro · The Garmin data field for walkers, hikers and climbers</title>
-  <meta name="description" content="Walker Pro puts every number a walker, hiker or climber could want on one clean Garmin screen. Over 100 fields, 5 layouts, set up in your browser in a minute. $1.99, once.">
+  <script>try{var h=document.documentElement,l=localStorage.getItem("walkerpro.lang")||localStorage.getItem("walkerpro.autolang");if(/[?&]lang=/.test(location.search)||(l?l!="en":!/^en/i.test(navigator.language))){h.classList.add("i18n-wait");setTimeout(function(){h.classList.remove("i18n-wait")},3000)}if(/^(ar|he)/.test(l||""))h.dir="rtl"}catch(e){}</script>
+  <title data-i18n="title.home">Walker Pro · The Garmin data field for walkers, hikers and climbers</title>
+  <meta name="description" data-i18n-attr="content:meta.home" content="Walker Pro puts every number a walker, hiker or climber could want on one clean Garmin screen. Over 100 fields, 5 layouts, set up in your browser in a minute. $1.99, once.">
   <link rel="canonical" href="https://walker-pro.wwarby.com/">
-  <meta property="og:title" content="Walker Pro · Your walk, your numbers">
-  <meta property="og:description" content="Over 100 fields, 5 layouts, set up in your browser. The Garmin data field for walkers, hikers and climbers.">
+  <meta property="og:title" data-i18n-attr="content:og.title" content="Walker Pro · Your walk, your numbers">
+  <meta property="og:description" data-i18n-attr="content:og.description" content="Over 100 fields, 5 layouts, set up in your browser. The Garmin data field for walkers, hikers and climbers.">
   <meta property="og:image" content="https://walker-pro.wwarby.com/assets/img/hero-ridge-1200.jpg">
   <meta property="og:type" content="website">
   <meta name="theme-color" content="#0a0c0f">
@@ -21,13 +22,14 @@
   <header class="site-header">
     <div class="wrap">
       <a class="brand" href="./"><img src="assets/img/icon.svg" alt="" width="34" height="34"><span>Walker <span class="pro">Pro</span></span></a>
-      <nav class="nav" aria-label="Main">
+      <nav class="nav" aria-label="Main" data-i18n-attr="aria-label:nav.main">
         <a href="#more" data-i18n="nav.more">Features</a>
         <a href="#fields" data-i18n="nav.fields">Fields</a>
         <a href="#layouts" data-i18n="nav.layouts">Layouts</a>
         <a href="help/" data-i18n="nav.help">Help</a>
         <a class="button primary small" href="setup/" data-i18n="nav.setup">Set up your screen</a>
       </nav>
+      <div class="lang-pick" hidden><svg class="globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.4 2.6 3.7 5.6 3.7 9s-1.3 6.4-3.7 9c-2.4-2.6-3.7-5.6-3.7-9S9.6 5.6 12 3z"/></svg><span class="lang-code" aria-hidden="true">EN</span><select id="language" aria-label="Language" data-i18n-attr="aria-label:nav.language"></select></div>
       <button class="menu-toggle" type="button" aria-label="Menu" aria-expanded="false" data-i18n-attr="aria-label:nav.menu"><svg class="bars" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
     </div>
   </header>
@@ -56,7 +58,7 @@
         <div class="hero-visual">
           <picture>
             <source type="image/webp" srcset="assets/img/hero-ridge-700.webp 700w, assets/img/hero-ridge-1200.webp 1200w" sizes="(max-width: 900px) 92vw, 540px">
-            <img src="assets/img/hero-ridge-1200.jpg" alt="Two hikers on a mountain ridge at sunset" width="1200" height="1500" fetchpriority="high">
+            <img src="assets/img/hero-ridge-1200.jpg" alt="Two hikers on a mountain ridge at sunset" data-i18n-attr="alt:home.photoAlt" width="1200" height="1500" fetchpriority="high">
           </picture>
           <div class="watch-case" aria-hidden="true">
             <div class="watch" id="hero-watch"></div>
@@ -247,11 +249,10 @@
         <div><strong>Walker Pro</strong> <span data-i18n="footer.by">by William Warby</span></div>
         <div data-i18n="footer.credit">Photos by <a href="https://unsplash.com/@asr_optical">Adrià Sánchez Roqué</a> and <a href="https://unsplash.com/@grantritchie">Grant Ritchie</a> on Unsplash. Garmin, Connect IQ and fēnix are trademarks of Garmin Ltd.</div>
       </div>
-      <nav aria-label="Footer">
+      <nav aria-label="Footer" data-i18n-attr="aria-label:nav.footer">
         <a href="setup/" data-i18n="nav.setup">Set up your screen</a>
         <a href="help/" data-i18n="nav.help">Help</a>
-        <a href="https://walker.wwarby.com/">Walker (free)</a>
-        <label class="language" hidden><span class="skip" data-i18n="footer.language">Language</span><select id="language" aria-label="Language"></select></label>
+        <a href="https://walker.wwarby.com/" data-i18n="footer.walker">Walker (free)</a>
       </nav>
     </div>
   </footer>
