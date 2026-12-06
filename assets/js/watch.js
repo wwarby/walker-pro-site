@@ -10,8 +10,17 @@ const FONT = '"Roboto Condensed", "Roboto", "Arial Narrow", "Helvetica Neue", Ar
 // Font size per pixel of cap height, roughly, for the stack above
 const EM_PER_CAP = 1.4;
 
-// Battery colours by charge, as on the watch (resources/drawables/battery_*.svg)
-const BATTERY = { green: "#00aa00", grey: "#aaaaaa", yellow: "#ffaa00", red: "#ff0000" };
+// Battery colours by charge, as in the original Walker: red below 10%, orange below 20%, green from 20%. The
+// green and red are deep enough for white text (5.1:1 and 5.9:1); orange takes black text (11:1).
+const BATTERY = { green: "#008000", orange: "#ffaa00", red: "#cc0000" };
+
+// Black or white, whichever has the higher WCAG contrast on the colour
+function textOn(hex) {
+  const lin = (c) => (c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4);
+  const [r, g, b] = [1, 3, 5].map((i) => lin(parseInt(hex.slice(i, i + 2), 16) / 255));
+  const l = 0.2126 * r + 0.7152 * g + 0.0722 * b;
+  return (l + 0.05) / 0.05 >= 1.05 / (l + 0.05) ? "#000000" : "#ffffff";
+}
 const COLORS = { text: "#ffffff", grey: "#8a8a8a", divider: "#9a9a9a", progress: "#29d65f", label: "#ffffff" };
 
 // Progress measures: a sample fill for the preview, and the watch's colour for each (source/Progress.mc)
@@ -449,17 +458,17 @@ export function renderWatch(o) {
   const bottomY = (bottomTop + H - edgeInset) / 2;
   const bottomBand = H - edgeInset - bottomTop;
   if (st.bottom === 65) {
-    // As the watch draws it (Theme.mc): a battery 19% of the screen wide, coloured by charge, with the
-    // percentage in black inside it, so it reads on every colour
+    // As the watch draws it: a battery 19% of the screen wide, coloured by charge, with the percentage inside it
+    // in black or white, whichever reads better on that colour
     const level = o.battery ?? 75;
-    const fill = level >= 50 ? BATTERY.green : level > 20 ? BATTERY.grey : level > 10 ? BATTERY.yellow : BATTERY.red;
+    const fill = level < 10 ? BATTERY.red : level < 20 ? BATTERY.orange : BATTERY.green;
     const bh = Math.min(W * 0.19 * 0.44, bottomBand * 0.8);
     const bw = bh / 0.44;
     const bx = cx - bw / 2;
     parts.push(`<rect x="${bx}" y="${bottomY - bh / 2}" width="${bw * 0.92}" height="${bh}" rx="${bh * 0.16}" fill="${fill}"/>`);
     parts.push(`<rect x="${bx + bw * 0.88}" y="${bottomY - bh * 0.23}" width="${bw * 0.12}" height="${bh * 0.46}" rx="${bh * 0.08}" fill="${fill}"/>`);
     const label = `${Math.round(level)}%`;
-    text(bx + bw * 0.46, bottomY + 0.5, fit("100%", bh * 0.86, bw * 0.8, 600), label, "middle", "#000000", 600);
+    text(bx + bw * 0.46, bottomY + 0.5, fit("100%", bh * 0.86, bw * 0.8, 600), label, "middle", textOn(fill), 600);
   } else {
     inline(st.bottom, cx, bottomY, bottomBand * 0.36, halfChord(bottomY + bottomBand * 0.2) * 2 - margin * 2, "middle", false);
   }
