@@ -12,6 +12,7 @@
   <link rel="stylesheet" href="../assets/css/site.css">
   <script type="module" src="../assets/js/common.js"></script>
   <script type="module" src="../assets/js/help.js"></script>
+  <script type="module" src="../assets/js/contact.js"></script>
 </head>
 <body>
   <a class="skip" href="#main" data-i18n="skip">Skip to content</a>
@@ -43,7 +44,7 @@
       <a href="#settings" data-i18n="help.toc.settings">Changing one thing</a>
       <a href="#layouts" data-i18n="help.toc.layouts">Layouts and screen sizes</a>
       <a href="#fit" data-i18n="help.toc.fit">Why a number got smaller</a>
-      <a href="#contact" data-i18n="help.toc.contact">Still stuck?</a>
+      <a href="#contact" data-i18n="help.toc.contact">Get in touch</a>
     </nav>
     <div class="prose">
       <h2 id="install" data-i18n="help.install">1. Install it</h2>
@@ -184,8 +185,71 @@
       <h2 id="fit" data-i18n="help.fit">Why did a number get smaller?</h2>
       <p data-i18n="help.fit0">Walker Pro never lets text overlap or run off the edge of the screen. When a value gets long, for example a 10-hour hike timer, it first hides that value's icon (unless you chose to always show icons), then uses a slightly smaller font, and in the top rows drops the units.</p>
 
-      <h2 id="contact" data-i18n="help.contact">Still stuck?</h2>
-      <p data-i18n="help.contact0">Leave a note on the store page, or <a href="https://github.com/wwarby/walker-pro-site/issues">open an issue</a>. Say which watch you have and what you see.</p>
+      <h2 id="contact" data-i18n="help.contact">Get in touch</h2>
+      <p data-i18n="help.contact0">Stuck, found a bug, or have an idea? Send a message and you'll get a reply by email. A photo of your watch screen or a screenshot often explains a problem faster than words.</p>
+      <form class="contact-form" id="contact-form" novalidate>
+        <div class="form-row">
+          <div class="form-field">
+            <label for="contact-name" data-i18n="help.form.name">Your name</label>
+            <input type="text" id="contact-name" name="name" autocomplete="name" maxlength="100" required>
+          </div>
+          <div class="form-field">
+            <label for="contact-email" data-i18n="help.form.email">Your email</label>
+            <input type="email" id="contact-email" name="email" autocomplete="email" inputmode="email" maxlength="254" required>
+          </div>
+        </div>
+        <div class="form-field">
+          <label for="contact-watch" data-i18n="help.form.watch">Your watch</label>
+          <select id="contact-watch" name="watch">
+            <option value="" data-i18n="help.form.watch.none">Choose your watch (optional)</option>
+            <option value="Other watch" data-i18n="help.form.watch.other">Another watch, or not sure</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label for="contact-message" data-i18n="help.form.message">Message</label>
+          <textarea id="contact-message" name="message" rows="6" maxlength="10000" required data-i18n-attr="placeholder:help.form.message.hint" placeholder="What happened, and what did you expect?"></textarea>
+        </div>
+        <div class="form-field">
+          <span class="label" id="contact-files-label" data-i18n="help.form.files">Attachments</span>
+          <label class="drop" for="contact-files">
+            <input type="file" id="contact-files" multiple accept="image/*,video/mp4,video/quicktime,video/webm,.heic,.heif,.pdf,.txt,.log,.csv,.json,.fit,.gpx,.tcx,.zip" aria-describedby="contact-files-hint">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.4 11.1-8.5 8.5a5.5 5.5 0 0 1-7.8-7.8l8.5-8.5a3.7 3.7 0 0 1 5.2 5.2l-8.5 8.5a1.8 1.8 0 0 1-2.6-2.6l7.8-7.8"/></svg>
+            <span><strong data-i18n="help.form.files.add">Add photos or files</strong> <span class="drop-or" data-i18n="help.form.files.drop">or drop them here</span></span>
+          </label>
+          <p class="hint" id="contact-files-hint" data-i18n="help.form.files.hint">Up to 5 files, 10 MB in all: photos, screenshots, screen recordings, PDFs, logs or FIT and GPX files.</p>
+          <ul class="file-list" id="contact-file-list" aria-labelledby="contact-files-label"></ul>
+        </div>
+        <div class="honeypot" aria-hidden="true">
+          <label for="contact-website">Website</label>
+          <input type="text" id="contact-website" name="website" tabindex="-1" autocomplete="off">
+        </div>
+        <div class="turnstile" id="contact-turnstile"></div>
+        <p class="form-error" id="contact-error" role="alert" hidden></p>
+        <div class="form-actions">
+          <button class="button primary" type="submit" id="contact-send"><span data-i18n="help.form.send">Send message</span></button>
+          <p class="hint" data-i18n="help.form.privacy">Your message goes only to William, the developer, and is protected from spam by Cloudflare Turnstile.</p>
+        </div>
+      </form>
+      <div class="contact-sent" id="contact-sent" tabindex="-1" hidden>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+        <div>
+          <h3 data-i18n="help.form.sent">Thanks, your message is on its way.</h3>
+          <p data-i18n="help.form.sent0">You'll get a reply at the email address you gave.</p>
+          <button class="link" type="button" id="contact-again" data-i18n="help.form.again">Send another message</button>
+        </div>
+      </div>
+      <div hidden id="contact-messages">
+        <span data-error="required" data-i18n="help.form.err.required">Please fill in your name, your email and a message.</span>
+        <span data-error="email" data-i18n="help.form.err.email">That email address doesn't look right. Check it so a reply can reach you.</span>
+        <span data-error="too_big" data-i18n="help.form.err.big">That's too much to attach. Send up to 5 files, 10 MB in all.</span>
+        <span data-error="type" data-i18n="help.form.err.type">That kind of file can't be attached. Send photos, screenshots, videos, PDFs, logs, or FIT, GPX or ZIP files.</span>
+        <span data-error="captcha" data-i18n="help.form.err.captcha">The spam check didn't pass. Please try again.</span>
+        <span data-error="rate" data-i18n="help.form.err.rate">That's a lot of messages in a short time. Please wait a minute and try again.</span>
+        <span data-error="failed" data-i18n="help.form.err.failed">Your message couldn't be sent just now. Please try again in a few minutes.</span>
+        <span data-error="offline" data-i18n="help.form.err.offline">Your message couldn't be sent. Check your connection and try again.</span>
+        <span data-msg="sending" data-i18n="help.form.sending">Sending…</span>
+        <span data-msg="remove" data-i18n="help.form.files.remove">Remove</span>
+      </div>
     </div>
     </div>
   </main>
@@ -196,6 +260,7 @@
       <nav aria-label="Footer">
         <a href="../" data-i18n="footer.home">Home</a>
         <a href="../setup/" data-i18n="nav.setup">Set up your screen</a>
+        <a href="#contact" data-i18n="footer.contact">Contact</a>
         <label class="language" hidden><span class="skip" data-i18n="footer.language">Language</span><select id="language" aria-label="Language"></select></label>
       </nav>
     </div>
