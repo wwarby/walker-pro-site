@@ -31,7 +31,7 @@ export function defaultSettings(catalogue) {
     ring2Goal: 0,
     paceAveraging: 5,
     hrAveraging: 0,
-    showHrZone: false,
+    showHrZone: true,
     units: 0,
     icons: 0,
     ...Object.fromEntries((catalogue.targets || []).map((t) => [t.property, t.default])),
