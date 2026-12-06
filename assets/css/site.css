@@ -679,6 +679,7 @@ dialog.picker[open] { display: flex; flex-direction: column; animation: pop 0.18
 @media (max-width: 620px) { .form-actions .button { width: 100%; } }
 .contact-sent { display: flex; gap: 16px; align-items: flex-start; margin: 24px 0 8px; padding: clamp(18px, 3vw, 28px); border-radius: var(--radius); }
 .contact-sent:focus { outline: none; }
+.contact-sent[hidden], .contact-form[hidden], .file-list[hidden] { display: none; }
 .contact-sent svg { flex: none; width: 40px; height: 40px; padding: 8px; border-radius: 50%; color: #07150c; background: var(--green); }
 .contact-sent h3 { margin: 6px 0 6px; }
 .contact-sent p { color: var(--soft); margin: 0 0 6px; }

@@ -3,8 +3,8 @@
 // rendered with execution "execute" and only runs when the visitor presses Send.
 import { loadDevices, ready } from "./common.js";
 
-const ENDPOINT = "https://api.walker-pro.wwarby.com/contact";
-const SITE_KEY = "__TURNSTILE_SITE_KEY__";
+const ENDPOINT = "https://walker-pro-api.wwarby.com/contact";
+const SITE_KEY = "0x4AAAAAAGjI1ESOk5srxPzZ";
 // Cloudflare's test key, which always passes, for previews on this computer (the real key only works on the site)
 const TEST_SITE_KEY = "1x00000000000000000000AA";
 const LOCAL = ["localhost", "127.0.0.1"].includes(location.hostname);

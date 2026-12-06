@@ -27,7 +27,7 @@ function request(fields = {}, files = []) {
   const all = { name: "Ann Walker", email: "ann@example.com", watch: "fēnix 7", message: "Hello\r\nthere", "cf-turnstile-response": "tok", ...fields };
   for (const [k, v] of Object.entries(all)) if (v != null) form.append(k, v);
   for (const f of files) form.append("attachment", f);
-  return new Request("https://api.walker-pro.wwarby.com/contact", { method: "POST", body: form, headers: { Origin: "https://walker-pro.wwarby.com" } });
+  return new Request("https://walker-pro-api.wwarby.com/contact", { method: "POST", body: form, headers: { Origin: "https://walker-pro.wwarby.com" } });
 }
 
 test("sends the message with attachments to Resend", async () => {
@@ -95,11 +95,11 @@ test("reports a Resend failure", async () => {
 });
 
 test("only answers POST /contact from the site", async () => {
-  assert.equal((await worker.fetch(new Request("https://api.walker-pro.wwarby.com/"), env)).status, 404);
-  const pre = await worker.fetch(new Request("https://api.walker-pro.wwarby.com/contact", { method: "OPTIONS", headers: { Origin: "https://walker-pro.wwarby.com" } }), env);
+  assert.equal((await worker.fetch(new Request("https://walker-pro-api.wwarby.com/"), env)).status, 404);
+  const pre = await worker.fetch(new Request("https://walker-pro-api.wwarby.com/contact", { method: "OPTIONS", headers: { Origin: "https://walker-pro.wwarby.com" } }), env);
   assert.equal(pre.status, 204);
   assert.equal(pre.headers.get("Access-Control-Allow-Origin"), "https://walker-pro.wwarby.com");
-  const other = await worker.fetch(new Request("https://api.walker-pro.wwarby.com/contact", { method: "POST", headers: { Origin: "https://evil.example" }, body: "x" }), env);
+  const other = await worker.fetch(new Request("https://walker-pro-api.wwarby.com/contact", { method: "POST", headers: { Origin: "https://evil.example" }, body: "x" }), env);
   assert.equal(other.status, 403);
   assert.equal(other.headers.get("Access-Control-Allow-Origin"), null);
 });
