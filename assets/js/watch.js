@@ -10,8 +10,9 @@ const FONT = '"Roboto Condensed", "Roboto", "Arial Narrow", "Helvetica Neue", Ar
 // Font size per pixel of cap height, roughly, for the stack above
 const EM_PER_CAP = 1.4;
 
-// Battery colours by charge, as in the original Walker: red below 10%, orange below 20%, green from 20%
-const BATTERY = { green: "#00aa00", orange: "#ffaa00", red: "#ff0000" };
+// Battery colours by charge, as in the original Walker: red below 10%, orange below 20%, green from 20%. The
+// green and red are deep enough for white text (5.1:1 and 5.9:1); orange takes black text (11:1).
+const BATTERY = { green: "#008000", orange: "#ffaa00", red: "#cc0000" };
 
 // Black or white, whichever has the higher WCAG contrast on the colour
 function textOn(hex) {
