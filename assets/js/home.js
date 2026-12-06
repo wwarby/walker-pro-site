@@ -1,6 +1,7 @@
 import { loadCatalogue, loadDevices, defaultSettings, iconBase } from "./common.js";
 import { renderWatch } from "./watch.js";
 import { iconFile } from "./fields.js";
+import { mountWatchCase } from "./watch-case.js";
 
 const catalogue = await loadCatalogue();
 const settings = defaultSettings(catalogue);
@@ -13,6 +14,7 @@ function draw(element, width, layout, extra = {}) {
   });
 }
 
+mountWatchCase(document.querySelector(".hero-visual .watch-case"));
 draw(document.querySelector("#hero-watch"), 260, 0);
 
 // The setup pitch cycles through the layouts on a big screen
