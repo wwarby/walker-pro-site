@@ -1,0 +1,24 @@
+// The contact form's back end: a Cloudflare Worker at walker-pro-api.wwarby.com. It checks the Turnstile token,
+// then emails the message and its attachments to William through Resend. Deploy with `npx wrangler deploy` from
+// this folder; set the two secrets once with `npx wrangler secret put TURNSTILE_SECRET` and `... RESEND_API_KEY`.
+{
+  "$schema": "https://unpkg.com/wrangler/config-schema.json",
+  "name": "walker-pro-contact",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "workers_dev": false,
+  // Not api.walker-pro.wwarby.com: walker-pro.wwarby.com is a CNAME to GitHub Pages, so certificate authorities follow
+  // it to github.io's CAA records, which block Cloudflare's certificate. A first-level name uses wwarby.com's certificate.
+  "routes": [{ "pattern": "walker-pro-api.wwarby.com", "custom_domain": true }],
+  "vars": {
+    "TO_EMAIL": "walker-pro@wwarby.com",
+    "FROM_EMAIL": "Walker Pro website <walker-pro-site@wwarby.com>",
+    // Pages allowed to post to the form (browsers send the Origin header), and the hostnames Turnstile must report
+    "ALLOWED_ORIGINS": "https://walker-pro.wwarby.com",
+    "TURNSTILE_HOSTNAMES": "walker-pro.wwarby.com"
+  },
+  // At most 5 messages a minute from one IP address, on top of Turnstile
+  "ratelimits": [{ "name": "LIMITER", "namespace_id": "1001", "simple": { "limit": 5, "period": 60 } }],
+  "observability": { "enabled": true }
+}

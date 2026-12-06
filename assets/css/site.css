@@ -239,7 +239,7 @@ section .eyebrow::before, .page-head .eyebrow::before { content: ""; width: 6px;
 @media (max-width: 900px) { .split { grid-template-columns: 1fr; gap: 48px; } }
 
 /* Cards: a dark glass panel with a light-catching edge */
-.card, .panel, .show-card, .faq details, .field-tab-panel {
+.card, .panel, .show-card, .faq details, .field-tab-panel, .contact-form, .contact-sent {
   border: 1px solid transparent; background: var(--card-fill) padding-box, var(--card-edge) border-box;
 }
 .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
@@ -391,7 +391,7 @@ section .eyebrow::before, .page-head .eyebrow::before { content: ""; width: 6px;
 .language select { background: var(--surface); color: var(--text); border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px; font: inherit; }
 
 /* Form controls */
-select, input[type="text"], input[type="search"], input[type="number"], textarea {
+select, input[type="text"], input[type="email"], input[type="search"], input[type="number"], textarea {
   width: 100%; min-height: 46px; background: var(--surface-2); color: var(--text); border: 1px solid var(--line-2);
   border-radius: 12px; padding: 10px 13px; font: 500 1rem/1.3 var(--font); transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
@@ -644,6 +644,47 @@ dialog.picker[open] { display: flex; flex-direction: column; animation: pop 0.18
 .prose code, .prose kbd { background: var(--surface-2); border: 1px solid var(--line-2); border-radius: 6px; padding: 1px 6px; font-size: 0.88em; white-space: nowrap; }
 .prose kbd { box-shadow: inset 0 -2px 0 rgba(0, 0, 0, 0.4); font-family: inherit; font-weight: 700; }
 .callout { background: color-mix(in srgb, var(--accent) 9%, var(--surface)); border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--line)); border-radius: 16px; padding: 16px 20px; margin: 20px 0; }
+/* Help page contact form */
+.contact-form { display: grid; gap: 18px; margin: 24px 0 8px; padding: clamp(18px, 3vw, 28px); border-radius: var(--radius); }
+.contact-form .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+@media (max-width: 620px) { .contact-form .form-row { grid-template-columns: 1fr; } }
+.form-field { display: grid; gap: 7px; min-width: 0; }
+.form-field > label, .form-field > .label { color: var(--soft); font-size: 0.92rem; font-weight: 700; }
+.contact-form textarea { min-height: 150px; resize: vertical; line-height: 1.5; }
+.contact-form [aria-invalid="true"], .contact-form [aria-invalid=""] { border-color: #ff7a6b; }
+.contact-form .hint { color: var(--muted); font-size: 0.86rem; margin: 0; }
+.drop { position: relative; display: flex; align-items: center; justify-content: center; gap: 12px; min-height: 76px; padding: 14px 18px;
+  border: 1.5px dashed var(--line-2); border-radius: 14px; background: rgba(255, 255, 255, 0.025); color: var(--soft); text-align: center;
+  cursor: pointer; transition: border-color 0.15s ease, background 0.15s ease; }
+.drop:hover, .drop.over { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 8%, transparent); }
+.drop:has(input:focus-visible) { outline: 2px solid var(--accent-2); outline-offset: 3px; }
+.drop input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+.drop svg { width: 22px; height: 22px; flex: none; color: var(--accent-2); }
+.drop strong { color: var(--text); }
+.drop .drop-or { color: var(--muted); }
+@media (hover: none) { .drop .drop-or { display: none; } }
+.prose .file-list, .file-list { list-style: none; margin: 2px 0 0; padding: 0; display: grid; gap: 6px; }
+.prose .file-list li, .file-list li { display: flex; align-items: center; gap: 10px; min-width: 0; padding: 6px 6px 6px 12px; border-radius: 10px; background: var(--surface-2); border: 1px solid var(--line); font-size: 0.92rem; }
+.file-list .name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.file-list .size { flex: none; color: var(--muted); font-size: 0.84rem; }
+.file-list .remove { flex: none; display: grid; place-items: center; width: 34px; height: 34px; border: 0; border-radius: 8px; background: transparent; color: var(--soft); cursor: pointer; }
+.file-list .remove:hover { background: rgba(255, 255, 255, 0.08); color: #fff; }
+.file-list .remove svg { width: 16px; height: 16px; }
+.honeypot { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.turnstile:empty { display: none; }
+.form-error { margin: 0; padding: 11px 14px; border-radius: 12px; color: #ffd9d4; background: color-mix(in srgb, #ff5a47 14%, var(--surface)); border: 1px solid color-mix(in srgb, #ff5a47 45%, var(--line)); font-size: 0.95rem; }
+.form-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
+.form-actions .hint { flex: 1 1 16em; }
+.form-actions .button:disabled { cursor: progress; opacity: 0.75; transform: none; }
+@media (max-width: 620px) { .form-actions .button { width: 100%; } }
+.contact-sent { display: flex; gap: 16px; align-items: flex-start; margin: 24px 0 8px; padding: clamp(18px, 3vw, 28px); border-radius: var(--radius); }
+.contact-sent:focus { outline: none; }
+.contact-sent[hidden], .contact-form[hidden], .file-list[hidden] { display: none; }
+.contact-sent svg { flex: none; width: 40px; height: 40px; padding: 8px; border-radius: 50%; color: #07150c; background: var(--green); }
+.contact-sent h3 { margin: 6px 0 6px; }
+.contact-sent p { color: var(--soft); margin: 0 0 6px; }
+button.link { border: 0; padding: 0; background: none; color: var(--accent-2); font: inherit; font-weight: 600; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; cursor: pointer; }
+button.link:hover { color: #fff; }
 .page-head { padding: 64px 0 12px; }
 .page-head h1 { margin-top: 14px; }
 .page-head p { color: var(--muted); font-size: 1.15rem; max-width: 40em; }
