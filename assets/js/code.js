@@ -1,0 +1,52 @@
+// The code page: opened on a phone from the setup page's QR code or link. Shows the screen, the code with a big
+// Copy button, and what to do next.
+import { loadCatalogue, loadDevices, defaultSettings, iconBase, ready } from "./common.js";
+import { renderWatch } from "./watch.js";
+import { decode } from "./setupcode.js";
+import { readLink } from "./handoff.js";
+
+const [catalogue, devices] = await Promise.all([loadCatalogue(), loadDevices(), ready]);
+const $ = (selector) => document.querySelector(selector);
+
+function show() {
+  const { code, deviceId } = readLink();
+  const settings = code ? decode(code, catalogue.setupKeys) : null;
+  $("#code-missing").hidden = !!settings;
+  $("#code-card").hidden = !settings;
+  if (!settings) {
+    $("#code-watch").innerHTML = "";
+    return;
+  }
+  const device = devices.find((d) => d.id === deviceId) || devices.find((d) => d.id === localStorage.getItem("walkerpro.device")) || devices.find((d) => d.id === "fenix7");
+  const all = { ...defaultSettings(catalogue), ...settings };
+  const watch = $("#code-watch");
+  watch.className = `watch${device.shape === "rectangle" ? " rectangle" : ""}`;
+  watch.innerHTML = renderWatch({
+    catalogue, width: device.width, height: device.height, shape: device.shape, iconBase,
+    metric: all.units === 2 ? false : all.units === 1 ? true : !/^en-US$/i.test(navigator.language),
+    settings: all, graph: device.premium ? all.graph : 0,
+  });
+  $("#code").textContent = code;
+  $("#edit").href = `../setup/?code=${encodeURIComponent(code)}`;
+  if (deviceId && devices.some((d) => d.id === deviceId)) localStorage.setItem("walkerpro.device", deviceId);
+}
+
+$("#copy").addEventListener("click", async () => {
+  const code = $("#code").textContent;
+  try {
+    await navigator.clipboard.writeText(code);
+  } catch {
+    // No clipboard access: select the code so the phone's own Copy works
+    const range = document.createRange();
+    range.selectNodeContents($("#code"));
+    getSelection().removeAllRanges();
+    getSelection().addRange(range);
+    $("#copied").textContent = "Your phone didn't let the page copy. The code is selected: tap Copy.";
+    return;
+  }
+  $("#copy").classList.add("done");
+  $("#copied").textContent = "Copied. Now open the Connect IQ Store app.";
+});
+
+addEventListener("hashchange", show);
+show();

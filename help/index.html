@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Help · Walker Pro</title>
   <meta name="description" content="How to install Walker Pro, add it to your walk, and apply a setup code from the setup page.">
   <link rel="canonical" href="https://walker-pro.wwarby.com/help/">
@@ -11,6 +11,7 @@
   <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
   <link rel="stylesheet" href="../assets/css/site.css">
   <script type="module" src="../assets/js/common.js"></script>
+  <script type="module" src="../assets/js/help.js"></script>
 </head>
 <body>
   <a class="skip" href="#main" data-i18n="skip">Skip to content</a>
@@ -18,11 +19,13 @@
     <div class="wrap">
       <a class="brand" href="../"><img src="../assets/img/icon.svg" alt="" width="34" height="34"><span>Walker <span class="pro">Pro</span></span></a>
       <nav class="nav" aria-label="Main">
+        <a href="../#more" data-i18n="nav.more">Features</a>
         <a href="../#fields" data-i18n="nav.fields">Fields</a>
         <a href="../#layouts" data-i18n="nav.layouts">Layouts</a>
         <a href="./" aria-current="page" data-i18n="nav.help">Help</a>
         <a class="button primary small" href="../setup/" data-i18n="nav.setup">Set up your screen</a>
       </nav>
+      <button class="menu-toggle" type="button" aria-label="Menu" aria-expanded="false" data-i18n-attr="aria-label:nav.menu"><svg class="bars" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
     </div>
   </header>
 
@@ -32,6 +35,16 @@
       <p data-i18n="help.lede">Install Walker Pro, add it to your walk, then make the screen your own.</p>
     </div>
 
+    <div class="help-layout">
+    <nav class="toc" aria-label="On this page">
+      <a href="#install" data-i18n="help.toc.install">Install it</a>
+      <a href="#add" data-i18n="help.toc.add">Add it to your walk</a>
+      <a href="#code" data-i18n="help.toc.code">Apply your setup code</a>
+      <a href="#settings" data-i18n="help.toc.settings">Changing one thing</a>
+      <a href="#layouts" data-i18n="help.toc.layouts">Layouts and screen sizes</a>
+      <a href="#fit" data-i18n="help.toc.fit">Why a number got smaller</a>
+      <a href="#contact" data-i18n="help.toc.contact">Still stuck?</a>
+    </nav>
     <div class="prose">
       <h2 id="install" data-i18n="help.install">1. Install it</h2>
       <ol>
@@ -41,83 +54,129 @@
       </ol>
 
       <h2 id="add" data-i18n="help.add">2. Add it to your walk</h2>
-      <p data-i18n="help.add0">Walker Pro is a <strong>data field</strong>, not an app or a watch face. It fills a whole data screen in an activity such as Walk or Hike, so give your walk a <strong>1-field</strong> data screen and choose Walker Pro for it. Pick your watch below for the exact menus.</p>
-      <div class="faq steps">
-        <details open>
-          <summary data-i18n="help.add.phone">Option A: from your phone, with the Garmin Connect app (recommended)</summary>
-          <p class="muted" data-i18n="help.add.phone.note">Works on watches that support Real-Time Settings, including fēnix 7, 8 and 9, epix 2, Enduro 2, 3 and 4, Forerunner 165, 170, 255, 265, 570, 955, 965 and 970, Venu 3, 4 and X1, vívoactive 5 and 6, Instinct 3 AMOLED, Approach S50, S70 and S72, MARQ (Gen 2 and 3), D2 Mach 1 and 2, and Descent G2 and Mk3.</p>
+      <p data-i18n="help.add0">Walker Pro is a <strong>data field</strong>, not an app or a watch face. It fills a whole data screen in an activity such as Walk or Hike, so give your walk a <strong>1-field</strong> data screen and choose Walker Pro for it.</p>
+      <div class="watch-pick" id="watch-pick" hidden>
+        <label for="help-device" data-i18n="help.pick">Your watch</label>
+        <select id="help-device"><option value="" data-i18n="help.pick.prompt">Choose your watch</option></select>
+        <p class="pick-result" id="pick-result" aria-live="polite"></p>
+      </div>
+      <div class="faq menus" id="menus">
+        <details data-family="menu">
+          <summary data-i18n="help.f.menu">fēnix 6 and 7, epix (Gen 2), Enduro 2, Forerunner 745, 945 LTE, 955 and 965, MARQ (first generation and Gen 2), D2 Mach 1, Descent G2, Mk2 and Mk3, Instinct 3 AMOLED</summary>
           <ol>
-            <li data-i18n="help.add.phone.1">Open the <strong>Garmin Connect</strong> app on your phone.</li>
-            <li data-i18n="help.add.phone.2">Tap your watch icon at the top (or <strong>More</strong> › <strong>Garmin Devices</strong> › your watch).</li>
-            <li data-i18n="help.add.phone.3">Select <strong>Activities &amp; Apps</strong> › <strong>Walk</strong> › <strong>Data Screens</strong>.</li>
-            <li data-i18n="help.add.phone.4">Tap <strong>Add Data Screen</strong> (or select an existing screen) and choose a <strong>1-Field</strong> layout.</li>
-            <li data-i18n="help.add.phone.5">Tap the data field, choose <strong>Connect IQ Fields</strong>, and select <strong>Walker Pro</strong>.</li>
-            <li data-i18n="help.add.phone.6">Optionally move the screen to the top so Walker Pro appears first when you start a walk. Changes sync automatically.</li>
+            <li data-i18n="help.f.menu.1">From the watch face, hold <kbd>MENU</kbd>, the middle button on the left.</li>
+            <li data-i18n="help.f.menu.2">Select <strong>Activities &amp; Apps</strong>, then <strong>Walk</strong> (or <strong>Hike</strong>).</li>
+            <li data-i18n="help.f.menu.3">Select <strong>Walk Settings</strong> › <strong>Data Screens</strong>.</li>
+            <li data-i18n="help.f.menu.4">Select a screen to change, or <strong>Add New</strong> to add one.</li>
+            <li data-i18n="help.f.menu.5">Select <strong>Layout</strong> and choose the layout with one field.</li>
+            <li data-i18n="help.f.menu.6">Select <strong>Data Fields</strong>, select the field, then choose <strong>Connect IQ</strong> › <strong>Walker Pro</strong>.</li>
+            <li data-i18n="help.f.reorder">To see Walker Pro first when you start, select the screen again, choose <strong>Reorder</strong> and move it to the top.</li>
           </ol>
         </details>
-        <details>
-          <summary data-i18n="help.add.fenix8">fēnix 8 and 9, Enduro 3 and 4, Forerunner 570 and 970, MARQ (Gen 3), D2 Mach 2</summary>
+        <details data-family="menuSettings">
+          <summary data-i18n="help.f.menuSettings">fēnix 5 Plus, 5S Plus, 5X and 5X Plus, D2 Delta, Descent Mk1, Forerunner 945, Instinct Crossover AMOLED</summary>
           <ol>
-            <li data-i18n="help.add.fenix8.1">From the watch face, press <kbd>START/STOP</kbd> (top-right button).</li>
-            <li data-i18n="help.add.fenix8.2">Select <strong>Activities</strong> › <strong>Walk</strong>.</li>
-            <li data-i18n="help.add.fenix8.3">Scroll down and select <strong>Walk Settings</strong> › <strong>Data Screens</strong>.</li>
-            <li data-i18n="help.add.fenix8.4">Scroll to <strong>Add New</strong> › <strong>Custom Data</strong> (or select an existing screen › <strong>Edit</strong>).</li>
-            <li data-i18n="help.add.fenix8.5">Choose the <strong>1-Field</strong> layout, select <strong>Connect IQ Fields</strong>, and choose <strong>Walker Pro</strong>.</li>
-            <li data-i18n="help.add.fenix8.6">Optionally select <strong>Reorder</strong> and move Walker Pro to the top so it shows first.</li>
+            <li data-i18n="help.f.menu.1">From the watch face, hold <kbd>MENU</kbd>, the middle button on the left.</li>
+            <li data-i18n="help.f.menuSettings.2">Select <strong>Settings</strong> › <strong>Activities &amp; Apps</strong>, then <strong>Walk</strong> (or <strong>Hike</strong>).</li>
+            <li data-i18n="help.f.menu.3">Select <strong>Walk Settings</strong> › <strong>Data Screens</strong>.</li>
+            <li data-i18n="help.f.menu.4">Select a screen to change, or <strong>Add New</strong> to add one.</li>
+            <li data-i18n="help.f.menu.5">Select <strong>Layout</strong> and choose the layout with one field.</li>
+            <li data-i18n="help.f.menuSettings.6">Select the field (on some watches, <strong>Data Fields</strong> first), then choose <strong>Connect IQ</strong> › <strong>Walker Pro</strong>.</li>
+            <li data-i18n="help.f.reorder">To see Walker Pro first when you start, select the screen again, choose <strong>Reorder</strong> and move it to the top.</li>
           </ol>
         </details>
-        <details>
-          <summary data-i18n="help.add.fenix7">fēnix 5, 6 and 7, epix 2, Enduro 1 and 2, Forerunner 55, 70, 165, 170, 245, 255, 265, 645, 745, 935, 945, 955 and 965, Instinct 3 AMOLED, MARQ 1 and 2, Descent, D2</summary>
+        <details data-family="up">
+          <summary data-i18n="help.f.up">Forerunner 165, 245 Music, 255 and 265</summary>
           <ol>
-            <li data-i18n="help.add.fenix7.1">From the watch face, press and hold <kbd>UP/MENU</kbd> (middle-left button).</li>
-            <li data-i18n="help.add.fenix7.2">Select <strong>Activities &amp; Apps</strong> › <strong>Walk</strong> › <strong>Walk Settings</strong> › <strong>Data Screens</strong>.</li>
-            <li data-i18n="help.add.fenix7.3">Scroll to <strong>Add New</strong> › <strong>Custom Data</strong> (or edit an existing screen).</li>
-            <li data-i18n="help.add.fenix7.4">Choose the <strong>1-Field</strong> layout, then select <strong>Connect IQ Fields</strong> › <strong>Walker Pro</strong>.</li>
-            <li data-i18n="help.add.fenix7.5">Optionally select the Walker Pro screen › <strong>Reorder</strong>, move it to the top, and press <kbd>START/STOP</kbd> to confirm.</li>
-          </ol>
-          <p class="muted" data-i18n="help.add.fenix7.note">On some models you can also press <kbd>START/STOP</kbd>, highlight Walk, and hold <kbd>UP/MENU</kbd> › <strong>Walk Settings</strong>.</p>
-        </details>
-        <details>
-          <summary data-i18n="help.add.venu4">Venu 4, Venu X1, vívoactive 6</summary>
-          <ol>
-            <li data-i18n="help.add.venu4.1">From the watch face, swipe left (or press the top-right button) and select <strong>Activities</strong>.</li>
-            <li data-i18n="help.add.venu4.2">Select <strong>Walk</strong>, then scroll down to <strong>Walk Settings</strong> › <strong>Data Screens</strong>.</li>
-            <li data-i18n="help.add.venu4.3">Select an existing screen (or <strong>Add New</strong>), set <strong>Layout</strong> to <strong>1 Field</strong>, and tap the data field.</li>
-            <li data-i18n="help.add.venu4.4">Scroll to <strong>Connect IQ</strong> and select <strong>Walker Pro</strong>.</li>
+            <li data-i18n="help.f.up.1">From the watch face, hold <kbd>UP</kbd>, the middle button on the left.</li>
+            <li data-i18n="help.f.up.2">Select <strong>Activities &amp; Apps</strong> (on the Forerunner 245 Music, select <strong>Settings</strong> first), then <strong>Walk</strong>.</li>
+            <li data-i18n="help.f.menu.3">Select <strong>Walk Settings</strong> › <strong>Data Screens</strong>.</li>
+            <li data-i18n="help.f.menu.4">Select a screen to change, or <strong>Add New</strong> to add one.</li>
+            <li data-i18n="help.f.menu.5">Select <strong>Layout</strong> and choose the layout with one field.</li>
+            <li data-i18n="help.f.menu.6">Select <strong>Data Fields</strong>, select the field, then choose <strong>Connect IQ</strong> › <strong>Walker Pro</strong>.</li>
+            <li data-i18n="help.f.reorder">To see Walker Pro first when you start, select the screen again, choose <strong>Reorder</strong> and move it to the top.</li>
           </ol>
         </details>
-        <details>
-          <summary data-i18n="help.add.venu3">Venu 2 and 3, vívoactive 5, Approach S50, S70 and S72</summary>
+        <details data-family="start">
+          <summary data-i18n="help.f.start">fēnix 8 and 9, fēnix E, Enduro 3 and 4, Forerunner 70, 170, 570 and 970, D2 Mach 2, MARQ (Gen 3)</summary>
           <ol>
-            <li data-i18n="help.add.venu3.1">Press the top-right action button and select <strong>Walk</strong>.</li>
-            <li data-i18n="help.add.venu3.2">Swipe up (or tap the settings icon) to open <strong>Walk Settings</strong> › <strong>Data Screens</strong>.</li>
-            <li data-i18n="help.add.venu3.3">Select a screen (or <strong>Add New</strong>), set <strong>Layout</strong> to <strong>1 Field</strong>, and choose <strong>Edit Data Fields</strong>.</li>
-            <li data-i18n="help.add.venu3.4">Tap the data field, scroll to <strong>Connect IQ</strong>, and select <strong>Walker Pro</strong>.</li>
+            <li data-i18n="help.f.start.1">From the watch face, press the top button on the right.</li>
+            <li data-i18n="help.f.start.2">Select <strong>Activities</strong>, then <strong>Walk</strong> (or <strong>Hike</strong>).</li>
+            <li data-i18n="help.f.start.3">Scroll down and select <strong>Walk Settings</strong> › <strong>Data Screens</strong>.</li>
+            <li data-i18n="help.f.start.4">Scroll to a screen and select the edit (pencil) icon, or select <strong>Add New</strong> to add one.</li>
+            <li data-i18n="help.f.menu.5">Select <strong>Layout</strong> and choose the layout with one field.</li>
+            <li data-i18n="help.f.menu.6">Select <strong>Data Fields</strong>, select the field, then choose <strong>Connect IQ</strong> › <strong>Walker Pro</strong>.</li>
+            <li data-i18n="help.f.start.7">To see Walker Pro first when you start, choose <strong>Reorder</strong> and move the screen to the top.</li>
           </ol>
         </details>
-        <details>
-          <summary data-i18n="help.add.venusq">Venu, Venu Sq, Venu Sq 2</summary>
+        <details data-family="swipe">
+          <summary data-i18n="help.f.swipe">Venu 4, Venu X1, vívoactive 6, D2 Air X15, Approach S72</summary>
           <ol>
-            <li data-i18n="help.add.venusq.1">Press and hold the bottom button.</li>
-            <li data-i18n="help.add.venusq.2">Select <strong>Settings</strong> (gear icon) › <strong>Activities &amp; Apps</strong> › <strong>Walk</strong> › <strong>Walk Settings</strong> › <strong>Data Screens</strong>.</li>
-            <li data-i18n="help.add.venusq.3">Select a screen, set <strong>Layout</strong> to <strong>1 Field</strong>, then open <strong>Data Fields</strong> › <strong>Connect IQ</strong> › <strong>Walker Pro</strong>.</li>
+            <li data-i18n="help.f.swipe.1">From the watch face, swipe left and select <strong>Activities</strong> (on the Approach S72, the more activities icon), then <strong>Walk</strong>.</li>
+            <li data-i18n="help.f.start.3">Scroll down and select <strong>Walk Settings</strong> › <strong>Data Screens</strong>.</li>
+            <li data-i18n="help.f.swipe.3">Scroll to a screen and swipe left. Select <strong>Layout</strong> and choose the layout with one field, or <strong>Add New</strong> to add a screen.</li>
+            <li data-i18n="help.f.swipe.4">Tap the data field, choose <strong>Connect IQ</strong>, and select <strong>Walker Pro</strong>.</li>
+            <li data-i18n="help.f.swipe.5">To see Walker Pro first when you start, swipe left on the screen, choose <strong>Reorder</strong> and move it to the top.</li>
+          </ol>
+        </details>
+        <details data-family="pressA">
+          <summary data-i18n="help.f.pressA">Venu 3 and 3S, vívoactive 5</summary>
+          <ol>
+            <li data-i18n="help.f.pressA.1">From the watch face, press <kbd>A</kbd>, the top button on the right, and select <strong>Walk</strong>.</li>
+            <li data-i18n="help.f.pressA.2">Select the menu icon, then <strong>Walk Settings</strong> › <strong>Data Screens</strong>.</li>
+            <li data-i18n="help.f.touch.3">Select a screen, select <strong>Layout</strong>, and choose the layout with one field.</li>
+            <li data-i18n="help.f.touch.4">Select <strong>Edit Data Fields</strong>, tap the field, then choose <strong>Connect IQ</strong> › <strong>Walker Pro</strong>.</li>
+            <li data-i18n="help.f.touch.5">If the screen is switched off, turn on its switch in the <strong>Data Screens</strong> list.</li>
+          </ol>
+        </details>
+        <details data-family="holdB">
+          <summary data-i18n="help.f.holdB">Venu 2, 2S and 2 Plus, Venu Sq 2, D2 Air X10</summary>
+          <ol>
+            <li data-i18n="help.f.holdB.1">From the watch face, hold <kbd>B</kbd>, the bottom button on the right.</li>
+            <li data-i18n="help.f.holdB.2">Select <strong>Settings</strong> › <strong>Activities &amp; Apps</strong> › <strong>Walk</strong> › <strong>Walk Settings</strong> › <strong>Data Screens</strong>.</li>
+            <li data-i18n="help.f.touch.3">Select a screen, select <strong>Layout</strong>, and choose the layout with one field.</li>
+            <li data-i18n="help.f.touch.4">Select <strong>Edit Data Fields</strong>, tap the field, then choose <strong>Connect IQ</strong> › <strong>Walker Pro</strong>.</li>
+            <li data-i18n="help.f.touch.5">If the screen is switched off, turn on its switch in the <strong>Data Screens</strong> list.</li>
+          </ol>
+        </details>
+        <details data-family="s50">
+          <summary data-i18n="help.f.s50">Approach S50</summary>
+          <ol>
+            <li data-i18n="help.f.s50.1">From the watch face, press the top button, select the more activities icon, then <strong>Walk</strong>.</li>
+            <li data-i18n="help.f.s50.2">Select the settings icon, then <strong>Walk Settings</strong> › <strong>Data Screens</strong>.</li>
+            <li data-i18n="help.f.touch.3">Select a screen, select <strong>Layout</strong>, and choose the layout with one field.</li>
+            <li data-i18n="help.f.touch.4">Select <strong>Edit Data Fields</strong>, tap the field, then choose <strong>Connect IQ</strong> › <strong>Walker Pro</strong>.</li>
+            <li data-i18n="help.f.touch.5">If the screen is switched off, turn on its switch in the <strong>Data Screens</strong> list.</li>
+          </ol>
+        </details>
+        <details data-family="s70">
+          <summary data-i18n="help.f.s70">Approach S70</summary>
+          <ol>
+            <li data-i18n="help.f.s70.1">From the watch face, press the action button (top right), select the more activities icon, then <strong>Walk</strong>.</li>
+            <li data-i18n="help.f.s50.2">Select the settings icon, then <strong>Walk Settings</strong> › <strong>Data Screens</strong>.</li>
+            <li data-i18n="help.f.s70.3">Swipe to a screen and press the action button. Select <strong>Layout</strong> and choose the layout with one field, or <strong>Add New</strong> to add a screen.</li>
+            <li data-i18n="help.f.s70.4">Select the field, then choose <strong>Connect IQ</strong> › <strong>Walker Pro</strong>.</li>
+            <li data-i18n="help.f.start.7">To see Walker Pro first when you start, choose <strong>Reorder</strong> and move the screen to the top.</li>
           </ol>
         </details>
       </div>
-      <p class="muted" data-i18n="help.add.tip">Menu wording can vary a little between Garmin firmware updates. If you get stuck, look in your watch's Garmin manual under <strong>Customizing the Data Screens</strong>, or <a href="#contact">get in touch</a>.</p>
+      <p class="muted" data-i18n="help.add.phone">On many newer watches you can also edit data screens from your phone, in the <strong>Garmin Connect</strong> app under your watch's activity settings. What the app offers depends on your watch, so the steps above are the sure way.</p>
+      <p class="muted" data-i18n="help.add.tip">These steps come from each watch's Garmin owner's manual (<strong>Customizing the Data Screens</strong>), checked in December 2026. Menu names can change a little with watch updates. If you get stuck, <a href="#contact">get in touch</a>.</p>
 
       <h2 id="code" data-i18n="help.code">3. Apply your setup code</h2>
-      <p data-i18n="help.code0">Make your screen on the <a href="../setup/">setup page</a> and copy the code. Then paste it into Walker Pro's settings, using whichever of these you have:</p>
-      <ul>
-        <li data-i18n="help.code1"><strong>Garmin Connect app:</strong> your watch › <strong>Activities, Apps &amp; More</strong> › <strong>Data Fields</strong> › <strong>Walker Pro</strong> › <strong>Settings</strong>.</li>
-        <li data-i18n="help.code2"><strong>Connect IQ Store app:</strong> <strong>My Device</strong> › <strong>Walker Pro</strong> › <strong>Settings</strong>.</li>
-        <li data-i18n="help.code3"><strong>Garmin Express</strong> on a computer: plug in your watch, open <strong>Manage Apps</strong>, find Walker Pro and choose <strong>Settings</strong>.</li>
-      </ul>
-      <p data-i18n="help.code4">Paste the code into the first setting, <strong>Easiest: paste a setup code</strong>, and save. Your watch syncs the new settings, and shows <strong>Setup applied</strong> the next time the Walker Pro screen appears. The setup code box then empties itself, and every option shows its new value.</p>
+      <p data-i18n="help.code0">You set up Walker Pro with a code. Make your screen on the <a href="../setup/">setup page</a>, and it gives you a short code that holds everything on it.</p>
+      <p data-i18n="help.code0b"><strong>Made it on a computer?</strong> Point your phone's camera at the QR code next to the code on the setup page, or use <strong>Copy link</strong> and send the link to yourself. Your phone opens a page with the code, a Copy button and these steps.</p>
+      <ol>
+        <li data-i18n="help.code1">Copy the code.</li>
+        <li data-i18n="help.code2">Open the <strong>Connect IQ Store</strong> app on your phone and tap <strong>My Device</strong> (bottom right), then <strong>Walker Pro</strong>, which is listed with your data fields, then <strong>Settings</strong>.</li>
+        <li data-i18n="help.code3">Paste the code into the setup code setting at the top, and tap <strong>Save</strong>.</li>
+        <li data-i18n="help.code4">Start a walk. Once your watch has synced, Walker Pro shows <strong>Setup applied</strong>, then your new screen.</li>
+      </ol>
+      <p data-i18n="help.code6"><strong>Garmin Connect app:</strong> tap your watch, then <strong>Activities, Apps &amp; More</strong> (the name varies a little by watch) › <strong>Data Fields</strong> › <strong>Walker Pro</strong> › <strong>Settings</strong>.<br><strong>Garmin Express on a computer:</strong> plug in your watch, choose it, then <strong>Connect IQ Apps</strong>, find Walker Pro and open its <strong>Settings</strong>.</p>
       <div class="callout" data-i18n="help.code5"><strong>"Setup code not recognised"?</strong> Part of the code is missing or was changed. Copy it again from the setup page; the Copy button copies all of it. Spaces and line breaks don't matter.</div>
 
       <h2 id="settings" data-i18n="help.settings">Changing one thing</h2>
-      <p data-i18n="help.settings0">You don't need a code to change a single field. Every option is also in Walker Pro's settings: <strong>Layout</strong>, a list for each position on the screen, and the options for icons, units, smoothing and the progress bar.</p>
+      <p data-i18n="help.settings0">Open the <a href="../setup/">setup page</a>: it remembers your last screen on that browser. On another device, paste your current code into <strong>Edit an existing code</strong> at the bottom of the page. Change what you like, then paste the new code into Walker Pro's settings as before.</p>
 
       <h2 id="layouts" data-i18n="help.layouts">Layouts and screen sizes</h2>
       <p data-i18n="help.layouts0">Bigger layouts need bigger screens: Classic Plus needs a screen at least 240 pixels wide, Dense at least 360 and Big screen at least 416. If you choose a layout your watch can't show, it uses the biggest one it can, and keeps your choices for the extra positions in case you use the same code on a bigger watch.</p>
@@ -127,6 +186,7 @@
 
       <h2 id="contact" data-i18n="help.contact">Still stuck?</h2>
       <p data-i18n="help.contact0">Leave a note on the store page, or <a href="https://github.com/wwarby/walker-pro-site/issues">open an issue</a>. Say which watch you have and what you see.</p>
+    </div>
     </div>
   </main>
 

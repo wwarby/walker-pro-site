@@ -2,6 +2,7 @@ import { loadCatalogue, loadDevices, defaultSettings, iconBase, ready } from "./
 import { renderWatch, effectiveLayout } from "./watch.js";
 import { formatValue, iconFile } from "./fields.js";
 import { encode, decode } from "./setupcode.js";
+import { codeLink, qrSvg } from "./handoff.js";
 
 const [catalogue, devices] = await Promise.all([loadCatalogue(), loadDevices(), ready]);
 const fieldsById = new Map(catalogue.fields.map((f) => [f.id, f]));
@@ -78,16 +79,35 @@ for (const id of ["icons", "units", "paceAveraging", "hrAveraging", "showHrZone"
 
 // ---------- Graph and interval walking ----------
 
-const graphSelect = $("#graph");
-graphSelect.innerHTML = catalogue.graphs.map((g) => `<option value="${g.id}">${esc(g.name)}</option>`).join("");
-graphSelect.addEventListener("change", () => {
-  settings.graph = Number(graphSelect.value);
+// Graph choices are drawn as small watches, like the layouts. A watch with too little memory for graphs still
+// shows what each one looks like, marked as not on this watch.
+const GRAPH_NOTES = { 0: "Just the numbers", 1: "Climbs and descents", 2: "Coloured by zone", 3: "Weather on its way" };
+const graphCount = devices.filter((d) => d.premium).length;
+
+function renderGraphs() {
+  $("#graphs").innerHTML = catalogue.graphs
+    .map((g) => {
+      const svg = renderWatch({
+        catalogue, width: device.width, height: device.height, shape: device.shape, metric: metric(), iconBase,
+        settings, graph: g.id,
+      });
+      const name = g.id === 0 ? "No graph" : g.name.replace(/, coloured by zone$/, "");
+      const off = g.id && !device.premium;
+      return `<button type="button" class="layout-option${off ? " unavailable" : ""}" data-graph="${g.id}" aria-pressed="${(settings.graph | 0) === g.id}"${off ? " disabled" : ""}>
+        ${svg}<span class="name">${esc(name)}</span><span class="note">${off ? "Not on this watch" : GRAPH_NOTES[g.id] || ""}</span></button>`;
+    })
+    .join("");
+}
+$("#graphs").addEventListener("click", (event) => {
+  const option = event.target.closest("[data-graph]");
+  if (!option || option.disabled) return;
+  settings.graph = Number(option.dataset.graph);
   render();
 });
 
 $("#intervals").innerHTML = catalogue.intervals
   .map(
-    (t) => `<div class="field-row"><label for="interval-${t.property}">${esc(t.name.replace(/^Interval walking: /, ""))}</label>
+    (t) => `<div class="field-row"><label for="interval-${t.property}">${esc(sentence(t.name.replace(/^Interval walking: /, "")))}</label>
       <input type="number" id="interval-${t.property}" min="${t.property === "intervalRounds" ? 0 : 1}" max="${t.max}" step="1" inputmode="numeric"></div>`,
   )
   .join("");
@@ -103,11 +123,9 @@ for (const t of catalogue.intervals) {
 
 // Shows the graph and interval settings, and says when the chosen watch can't use them
 function syncExtras() {
-  graphSelect.value = String(settings.graph | 0);
-  graphSelect.disabled = !device.premium;
   $("#graph-note").textContent = device.premium
-    ? "A graph of your whole walk so far, just above the bottom line. It takes a little room from the other rows."
-    : "Graphs need a watch with more memory for data fields, so this watch won't show one.";
+    ? "The graph shows your whole walk so far, just above the bottom line. Tap it on the watch to change it."
+    : `${device.name} doesn't give data fields enough memory for graphs. ${graphCount} of the ${devices.length} watches can show one, including fēnix 7, epix 2, Forerunner 165, 170, 255, 265, 570, 955 and 965, Venu 2 and later, and vívoactive 5 and 6.`;
   for (const t of catalogue.intervals) $(`#interval-${t.property}`).value = String(settings[t.property] ?? t.default);
   $("#intervals-note").hidden = !!device.workout;
 }
@@ -130,6 +148,11 @@ const GOAL_UNITS = {
 const measureById = new Map(catalogue.progress.map((p) => [p.id, p]));
 const measureOptions = catalogue.progress.map((p) => `<option value="${p.id}">${esc(p.name)}</option>`).join("");
 
+// "brisk minutes" -> "Brisk minutes"
+function sentence(text) {
+  return text.charAt(0).toUpperCase() + text.slice(1);
+}
+
 function esc(text) {
   return String(text).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
 }
@@ -144,6 +167,40 @@ $("#bars").innerHTML = catalogue.progressBars
     </div>`,
   )
   .join("");
+
+// Ready-made looks for the bars, drawn on the chosen watch. Rings only show on round screens.
+const LOOKS = [
+  { name: "One bar", note: "Steps towards your goal", set: { progress: 1, progress2: 0, ring: 0, ring2: 0 } },
+  { name: "Heart rate zones", note: "Your zone, and time in each", set: { progress: 15, progress2: 16, ring: 0, ring2: 0 } },
+  { name: "Two bars", note: "Steps and distance", set: { progress: 1, progress2: 3, ring: 0, ring2: 0 } },
+  { name: "Edge ring", note: "Steps around the edge", round: true, set: { progress: 0, progress2: 0, ring: 1, ring2: 0 } },
+  { name: "Two rings", note: "Steps and heart rate zones", round: true, set: { progress: 0, progress2: 0, ring: 1, ring2: 15 } },
+  { name: "No bars", note: "Just the numbers", set: { progress: 0, progress2: 0, ring: 0, ring2: 0 } },
+];
+
+function renderLooks() {
+  const round = device.shape !== "rectangle";
+  $("#looks").innerHTML = LOOKS.map((look, i) => {
+    if (look.round && !round) return "";
+    const svg = renderWatch({
+      catalogue, width: device.width, height: device.height, shape: device.shape, metric: metric(), iconBase,
+      settings: { ...settings, ...look.set }, graph: device.premium ? settings.graph : 0,
+    });
+    const on = Object.entries(look.set).every(([k, v]) => (settings[k] | 0) === v || (k.startsWith("ring") && !round && v === 0));
+    return `<button type="button" class="layout-option" data-look="${i}" aria-pressed="${on}">
+      ${svg}<span class="name">${look.name}</span><span class="note">${look.note}</span></button>`;
+  }).join("");
+}
+$("#looks").addEventListener("click", (event) => {
+  const option = event.target.closest("[data-look]");
+  if (!option) return;
+  for (const [key, value] of Object.entries(LOOKS[Number(option.dataset.look)].set)) {
+    if (settings[key] !== value) settings[`${key}Goal`] = 0;
+    settings[key] = value;
+  }
+  syncBars();
+  render();
+});
 
 // Shows each bar's measure and goal, and only the goal boxes that apply
 function syncBars() {
@@ -185,7 +242,7 @@ $("#targets").innerHTML = catalogue.targets
   .map(
     (t) => `<div class="field-row"><label for="target-${t.property}">${esc(t.name)}</label>
       <input type="number" id="target-${t.property}" step="any" inputmode="decimal"
-        ${t.type === "coordinate" ? 'min="-180" max="180" placeholder="e.g. 53.38123"' : 'min="0" max="100000"'}></div>`,
+        ${t.type === "coordinate" ? `min="-180" max="180" placeholder="e.g. ${t.property === "waypointLon" ? "-1.47362" : "53.38123"}"` : 'min="0" max="100000"'}></div>`,
   )
   .join("");
 
@@ -246,16 +303,77 @@ function fillPicker(filter = "") {
     .join("") || `<p class="muted">No fields match.</p>`;
 }
 
-function openPicker(target) {
-  selected = target;
-  $("#picker-title").textContent = PLACES[target] || "Choose a field";
-  search.value = "";
-  fillPicker();
-  render();
-  picker.showModal();
-  if (matchMedia("(pointer: fine)").matches) search.focus();
-  picker.querySelector(".option.current")?.scrollIntoView({ block: "center" });
+// The positions on the current screen, top to bottom, for the picker's previous and next buttons
+function currentTargets() {
+  return slotTargets(effectiveLayout(catalogue, settings.layout, device.width));
 }
+
+// Shows which position the picker is choosing for: its name and its place in the list. The watch itself
+// stays in view beside or above the picker, with that position highlighted.
+function showPickerPlace() {
+  const targets = currentTargets();
+  $("#picker-title").textContent = PLACES[selected] || "Choose a field";
+  $("#picker-count").textContent = `Position ${targets.indexOf(selected) + 1} of ${targets.length}`;
+}
+
+// The picker never covers the watch. On wide screens it fills the settings panel on the right; on phones it
+// rises from the bottom of the screen up to the pinned watch.
+const wide = matchMedia("(min-width: 900px)");
+function placePicker() {
+  if (!picker.open) return;
+  const s = picker.style;
+  if (wide.matches) {
+    const r = $(".panels").getBoundingClientRect();
+    const top = Math.max(r.top, $(".site-header").getBoundingClientRect().bottom) + 12;
+    const bottom = Math.min(r.bottom, innerHeight) - 12;
+    Object.assign(s, { top: `${top}px`, left: `${r.left}px`, width: `${r.width - 6}px`, height: `${bottom - top}px` });
+  } else {
+    let top = $(".composer .preview").getBoundingClientRect().bottom - 6;
+    if (innerHeight - top < innerHeight * 0.45) top = innerHeight * 0.3;
+    Object.assign(s, { top: `${Math.round(top)}px`, left: "0px", width: "100%", height: `${Math.round(innerHeight - top)}px` });
+  }
+}
+wide.addEventListener("change", placePicker);
+
+function choose(target, keepSearch = false) {
+  selected = target;
+  if (!keepSearch) search.value = "";
+  showPickerPlace();
+  fillPicker(search.value);
+  render();
+  const current = picker.querySelector(".option.current");
+  if (current) current.scrollIntoView({ block: "center" });
+  else $("#picker-groups").scrollTop = 0;
+}
+
+// The graph on the watch isn't a field: tapping it brings up the graph choices instead
+function showGraphs(smooth = true) {
+  if (picker.open) closePicker();
+  // On phones the watch stays pinned at the top of the screen: stop just below it
+  const pinned = wide.matches ? 0 : $(".composer .preview").getBoundingClientRect().height;
+  $("#graph-title").style.scrollMarginTop = `${pinned + 12}px`;
+  $("#graph-title").scrollIntoView({ block: "start", behavior: smooth && !matchMedia("(prefers-reduced-motion: reduce)").matches ? "smooth" : "auto" });
+  const current = $("#graphs [aria-pressed=true]") || $("#graphs button:not([disabled])");
+  if (current) current.focus({ preventScroll: true });
+}
+
+function openPicker(target) {
+  if (target === "graph") return showGraphs();
+  if (!picker.open) {
+    picker.show();
+    placePicker();
+  }
+  choose(target);
+  if (matchMedia("(pointer: fine)").matches) search.focus();
+}
+
+function step(by) {
+  const targets = currentTargets();
+  const i = targets.indexOf(selected);
+  choose(targets[(i + by + targets.length) % targets.length]);
+}
+$("#picker-prev").addEventListener("click", () => step(-1));
+$("#picker-next").addEventListener("click", () => step(1));
 
 function closePicker() {
   picker.close();
@@ -267,7 +385,6 @@ picker.addEventListener("close", () => {
 });
 $("#picker-close").addEventListener("click", closePicker);
 picker.addEventListener("click", (event) => {
-  if (event.target === picker) closePicker();
   const option = event.target.closest(".option");
   if (option) {
     settings[selected] = Number(option.dataset.id);
@@ -275,6 +392,9 @@ picker.addEventListener("click", (event) => {
   }
 });
 search.addEventListener("input", () => fillPicker(search.value));
+addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && picker.open) closePicker();
+});
 
 // ---------- Preview ----------
 
@@ -334,10 +454,10 @@ function renderSlots(layout) {
   $("#slots").innerHTML = slotTargets(layout)
     .map((target) => {
       const f = fieldsById.get(settings[target]);
-      return `<div class="field-row"><label>${PLACES[target] || target}</label>
-        <button type="button" class="slot-button${selected === target ? " selected" : ""}" data-target="${target}">
-          ${f ? `<img src="${iconBase}${iconFile(f)}" alt="" width="22" height="22">` : ""}
-          <span>${f ? f.name : "Nothing"}</span><span class="chev">›</span></button></div>`;
+      return `<button type="button" class="slot-button${selected === target ? " selected" : ""}" data-target="${target}">
+          ${f ? `<img src="${iconBase}${iconFile(f)}" alt="" width="26" height="26">` : `<span class="blank"></span>`}
+          <span class="text"><span class="place">${PLACES[target] || target}</span><span class="name">${f ? f.name : "Nothing"}</span></span>
+          <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>`;
     })
     .join("");
 }
@@ -370,6 +490,9 @@ function renderMap() {
   // Centre positions (top and bottom lines, the middle badge) go to whichever side has room, top ones left first
   for (const spot of centre.sort((a, b) => a.y - b.y)) (left.length <= right.length ? left : right).push(spot);
   const button = (spot) => {
+    if (spot.target === "graph") {
+      return `<button type="button" class="map-button" data-target="graph"><span class="place">Graph</span><span class="name">${esc(graphName())}</span></button>`;
+    }
     const f = fieldsById.get(settings[spot.target]);
     return `<button type="button" class="map-button${selected === spot.target ? " selected" : ""}" data-target="${spot.target}">
       <span class="place">${PLACES[spot.target] || spot.target}</span>
@@ -440,7 +563,10 @@ watch.addEventListener("mouseout", (event) => {
 let resizeTimer;
 addEventListener("resize", () => {
   clearTimeout(resizeTimer);
-  resizeTimer = setTimeout(renderMap, 80);
+  resizeTimer = setTimeout(() => {
+    renderMap();
+    placePicker();
+  }, 80);
 });
 
 $("#slots").addEventListener("click", (event) => {
@@ -473,7 +599,33 @@ async function copy(text, message) {
 
 $("#copy").addEventListener("click", () => copy(code(), "Code copied"));
 $("#quick-copy").addEventListener("click", () => copy(code(), "Code copied"));
-$("#share").addEventListener("click", () => copy(`${location.origin}${location.pathname}?code=${code()}`, "Link copied"));
+$("#copy-link").addEventListener("click", () => copy(codeLink(code(), device.id), "Link copied"));
+// The phone's own share sheet, where there is one (send the link by message or email, or AirDrop it)
+if (navigator.share) {
+  $("#share").hidden = false;
+  $("#share").addEventListener("click", () => {
+    navigator.share({ title: "My Walker Pro setup code", text: "Open this on your phone to put my Walker Pro screen on my watch.", url: codeLink(code(), device.id) }).catch(() => {});
+  });
+}
+
+// On a computer, the bar under the watch jumps to the QR code
+$("#quick-send").addEventListener("click", () => {
+  const box = $("#send-phone");
+  box.scrollIntoView({ block: "center", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  box.classList.remove("flash");
+  void box.offsetWidth;
+  box.classList.add("flash");
+});
+
+// The QR code and the phone button follow the code; the QR is only redrawn when the code changes
+let qrFor = "";
+function renderHandoff(current) {
+  const link = codeLink(current, device.id);
+  $("#quick-next").href = link;
+  if (qrFor === link) return;
+  qrFor = link;
+  $("#qr").innerHTML = qrSvg(link, "QR code: opens your setup code on your phone");
+}
 $("#reset").addEventListener("click", () => {
   settings = defaultSettings(catalogue);
   for (const id of ["icons", "units", "paceAveraging", "hrAveraging"]) $(`#${id}`).value = String(settings[id]);
@@ -496,9 +648,14 @@ $("#load").addEventListener("click", () => {
   syncBars();
   syncTargets();
   syncExtras();
-  $("#import-result").textContent = "Loaded. Your screen is shown on the left.";
+  $("#import-result").textContent = "Loaded. The watch now shows that screen.";
   render();
+
 });
+
+function graphName() {
+  return (catalogue.graphs.find((g) => g.id === (settings.graph | 0)) || { name: "None" }).name;
+}
 
 // ---------- Everything ----------
 
@@ -513,11 +670,20 @@ function render() {
   $("#device-note").textContent = layout.id !== chosen.id
     ? `${chosen.name} needs a screen at least ${chosen.minWidth} pixels wide, so this watch shows ${layout.name}.`
     : `${device.width} × ${device.height} pixels${device.amoled ? ", AMOLED" : ""}.`;
+  // Name each position for screen readers: where it is and what it shows
+  watch.querySelectorAll(".hit").forEach((hit) => {
+    const f = fieldsById.get(settings[hit.dataset.target]);
+    hit.setAttribute("aria-label", `${PLACES[hit.dataset.target] || hit.dataset.target}: ${hit.dataset.target === "graph" ? graphName() : f ? f.name : "Nothing"}`);
+  });
   renderLayouts();
+  renderGraphs();
+  renderLooks();
   renderSlots(layout);
   requestAnimationFrame(renderMap);
-  $("#code").textContent = code();
-  $("#quick-code").textContent = code();
+  const current = code();
+  $("#code").textContent = current;
+  $("#quick-code").textContent = current;
+  renderHandoff(current);
   localStorage.setItem(STATE_KEY, JSON.stringify(settings));
 }
 
@@ -526,3 +692,5 @@ syncTargets();
 syncExtras();
 render();
 if (linked) toast("Screen loaded from your link");
+// The home page links straight to the graph and bar choices
+if (location.hash === "#extras-panel") requestAnimationFrame(() => showGraphs(false));

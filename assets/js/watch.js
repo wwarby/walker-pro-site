@@ -401,6 +401,7 @@ export function renderWatch(o) {
       hit(`s${b.slots[2]}`, W - inner, b.top, inner - outer, h);
     } else if (b.kind === "graph") {
       drawGraph(b);
+      hit("graph", cx - halfChord(b.bottom) + margin, b.top, (halfChord(b.bottom) - margin) * 2, b.bottom - b.top, "Graph");
     } else {
       const valueY = b.top + h * 0.27;
       const lowerY = b.top + h * 0.7;
@@ -461,7 +462,7 @@ export function renderWatch(o) {
   const hitMarkup = hits
     .map((h) => `<rect class="hit${o.selected === h.target ? " selected" : ""}" data-target="${h.target}" x="${h.x.toFixed(1)}" y="${h.y.toFixed(1)}" width="${Math.max(0, h.w).toFixed(1)}" height="${Math.max(0, h.h).toFixed(1)}" rx="${W * 0.02}" tabindex="0" role="button" aria-label="${esc(h.label || "")}"/>`)
     .join("");
-  return `<svg class="watch-screen" viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" font-family='${FONT}' role="img" aria-label="Walker Pro screen preview">
+  return `<svg class="watch-screen" viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" font-family='${FONT}' role="${o.interactive ? "group" : "img"}" aria-label="Walker Pro screen preview">
 <defs><clipPath id="${id}">${clip}</clipPath></defs>
 <g clip-path="url(#${id})"><rect width="${W}" height="${H}" fill="#000"/>${parts.join("")}${hitMarkup}</g></svg>`;
 }
