@@ -18,6 +18,26 @@ Plain HTML, CSS and JavaScript modules, served by GitHub Pages from `main`. No b
 | `assets/js/vendor/qrcode.mjs` | QR code generator by Kazuhiko Arase, MIT licence, unchanged from npm `qrcode-generator` 2.0.4 |
 | `assets/fonts/` | Plus Jakarta Sans (variable, Latin and Latin Extended), self-hosted, SIL Open Font License |
 
+## Contact form
+
+The **Get in touch** form on the help page (`assets/js/contact.js`) posts to a Cloudflare Worker in
+`contact-worker/`, served at `https://api.walker-pro.wwarby.com/contact`. The Worker checks the form's Cloudflare
+Turnstile token (invisible, run when Send is pressed), then emails the message and up to 5 attachments (10 MB in all) to
+walker-pro@wwarby.com through Resend, with the sender's address as Reply-To. It also has a honeypot field and allows 5
+messages a minute per IP address. The site never sends people to GitHub.
+
+Setting it up once, from `contact-worker/`:
+
+1. In Cloudflare, **Turnstile › Add widget**: hostname `walker-pro.wwarby.com`, mode **Invisible**. Put its site key in
+   `SITE_KEY` in `assets/js/contact.js`.
+2. `npx wrangler deploy` creates the Worker and its `api.walker-pro.wwarby.com` custom domain (DNS and certificate
+   included).
+3. `npx wrangler secret put TURNSTILE_SECRET` (the widget's secret key) and `npx wrangler secret put RESEND_API_KEY` (a
+   Resend key with sending access for wwarby.com).
+
+Tests, with Turnstile and Resend faked: `node --test contact-worker/test.mjs`. On `localhost` the page uses Turnstile's
+always-pass test key.
+
 ## Updating from the app
 
 When fields, icons or supported watches change in [walker-pro](https://github.com/wwarby/walker-pro), run this from the
