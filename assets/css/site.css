@@ -160,37 +160,34 @@ p { margin: 0 0 1em; text-wrap: pretty; }
 .facts li { display: flex; flex-direction: column; }
 .facts strong { font-size: 1.5rem; font-weight: 800; letter-spacing: -0.02em; }
 .facts span { color: var(--muted); font-size: 0.88rem; }
-.hero-visual { position: relative; aspect-ratio: 4 / 5; border-radius: 28px; overflow: hidden; box-shadow: 0 40px 80px -30px #000; }
+.hero-visual { position: relative; container-type: inline-size; aspect-ratio: 4 / 5; border-radius: 28px; overflow: hidden; box-shadow: 0 40px 80px -30px #000; }
 .hero-visual picture, .hero-visual img { width: 100%; height: 100%; object-fit: cover; }
 .hero-visual::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 45%, rgba(5, 6, 8, 0.75)); }
-/* The hero watch wears a case: strap, lugs and side buttons (three left, two right, as on most Garmins),
-   with a titanium bezel around Walker Pro's black screen */
-.hero-visual .watch-case { position: absolute; z-index: 2; width: 54%; left: 5%; bottom: 7%; aspect-ratio: 1; container-type: inline-size;
-  animation: float 8s ease-in-out infinite; }
-@keyframes float { 50% { transform: translateY(-10px) rotate(-0.8deg); } }
-@media (prefers-reduced-motion: reduce) { .hero-visual .watch-case { animation: none; } }
-.watch-case .watch { position: absolute; inset: 0; width: 100%; padding: 8%;
+/* The hero watch wears a case drawn in vectors (assets/js/watch-case.js): strap, lugs, five pushers, a brushed
+   titanium bezel and domed glass over Walker Pro's screen. The bezel and chamfer are CSS conic gradients, the way
+   circular-brushed metal catches a single light. */
+.hero-visual .watch-case { position: absolute; z-index: 2; width: 60%; left: 4%; bottom: 6%; aspect-ratio: 1;
+  filter: drop-shadow(0 0.4cqw 0.3cqw rgba(0, 0, 0, 0.55)) drop-shadow(1cqw 3cqw 3.6cqw rgba(0, 0, 0, 0.6)); }
+.watch-case > * { position: absolute; inset: 0; width: 100%; height: 100%; }
+.watch-case svg { overflow: visible; }
+.watch-case .case-bezel { inset: 3%; width: auto; height: auto; border-radius: 50%;
   background:
-    conic-gradient(from 210deg, #4a4e53, #c3c8cd 12%, #50555a 28%, #959ba1 46%, #383c40 62%, #b4babf 82%, #4a4e53);
-  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.16), inset 0 0 0 9px rgba(0, 0, 0, 0.28),
-    0 40px 90px -20px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(0, 0, 0, 0.6); }
-.watch-case .watch::before { inset: 6.5%; background: #030405; box-shadow: inset 0 0 0 2px #0b0d10, inset 0 0 18px rgba(0, 0, 0, 0.9); }
-.watch-case .watch::after { content: ""; position: absolute; inset: 8%; border-radius: 50%; pointer-events: none;
-  background: linear-gradient(140deg, rgba(255, 255, 255, 0.13), transparent 36%); }
-.watch-strap { position: absolute; left: 29%; right: 29%; top: -15%; bottom: -15%; border-radius: 10px;
-  background: linear-gradient(90deg, #0c0d0f, #1f2124 18%, #26282c 50%, #1f2124 82%, #0c0d0f);
-  -webkit-mask-image: linear-gradient(transparent, #000 14%, #000 86%, transparent);
-          mask-image: linear-gradient(transparent, #000 14%, #000 86%, transparent); }
-.watch-lugs { position: absolute; left: 24%; right: 24%; top: -6%; bottom: -6%; border-radius: 22% / 12%;
-  background: linear-gradient(90deg, #1d1f22, #6d737a 22%, #42464b 50%, #6d737a 78%, #1d1f22);
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08); }
-.watch-btn { position: absolute; left: 50%; top: 50%; width: 7%; height: 11.5%; margin: -5.75% 0 0 -3.5%;
-  transform: rotate(var(--a)) translateX(50cqw); border-radius: 2px 7px 7px 2px;
-  background: repeating-linear-gradient(90deg, transparent 0 3px, rgba(0, 0, 0, 0.22) 3px 4px) 60% 0 / 40% 100% no-repeat,
-    linear-gradient(#18191b, #7b8187 28%, #50555a 55%, #151618);
-  box-shadow: inset -1px 0 0 rgba(255, 255, 255, 0.12), 0 2px 4px rgba(0, 0, 0, 0.5); }
-.watch-btn--start { background: linear-gradient(90deg, transparent 72%, var(--accent) 72% 84%, transparent 84%),
-    linear-gradient(#18191b, #7b8187 28%, #50555a 55%, #151618); }
+    radial-gradient(circle closest-side, rgba(0, 0, 0, 0.5) 84%, rgba(0, 0, 0, 0) 87.5%, rgba(0, 0, 0, 0) 95%, rgba(0, 0, 0, 0.55) 100%),
+    linear-gradient(150deg, rgba(255, 236, 214, 0.2), rgba(255, 255, 255, 0) 38%, rgba(0, 0, 0, 0) 60%, rgba(0, 0, 0, 0.3)),
+    conic-gradient(#646a70, #3a3e43 40deg, #4f545a 80deg, #a7adb2 128deg, #c3c8cc 138deg, #5b6066 178deg, #2a2d31 225deg,
+      #40444a 260deg, #8b9096 292deg, #f0e4d4 314deg, #fff6ea 320deg, #959aa0 342deg, #646a70);
+  -webkit-mask: radial-gradient(circle closest-side, transparent 83.9%, #000 84.3%, #000 99.4%, transparent 100%);
+          mask: radial-gradient(circle closest-side, transparent 83.9%, #000 84.3%, #000 99.4%, transparent 100%); }
+.watch-case .case-chamfer { inset: 10.5%; width: auto; height: auto; border-radius: 50%;
+  background:
+    linear-gradient(150deg, rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0) 40%, rgba(255, 246, 232, 0.25)),
+    conic-gradient(#7d838a, #1b1d20 38deg, #50555b 95deg, #e6e9eb 132deg, #fff 138deg, #6f747a 165deg, #121315 222deg,
+      #3d4146 270deg, #c7ccd0 305deg, #fff8ee 316deg, #545a60 340deg, #7d838a);
+  -webkit-mask: radial-gradient(circle closest-side, transparent 94.4%, #000 95.2%, #000 99.2%, transparent 100%);
+          mask: radial-gradient(circle closest-side, transparent 94.4%, #000 95.2%, #000 99.2%, transparent 100%); }
+.watch-case .watch { position: absolute; inset: 0; padding: 14%; background: none; box-shadow: none; border-radius: 50%; }
+.watch-case .watch::before, .watch-case .watch::after { content: none; }
+.watch-case .case-glass { pointer-events: none; }
 @media (max-width: 900px) {
   .hero .wrap { grid-template-columns: 1fr; }
   .hero-visual { max-width: 520px; }
