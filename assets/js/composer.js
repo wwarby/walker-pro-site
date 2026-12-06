@@ -78,10 +78,29 @@ for (const id of ["icons", "units", "paceAveraging", "hrAveraging", "showHrZone"
 
 // ---------- Graph and interval walking ----------
 
-const graphSelect = $("#graph");
-graphSelect.innerHTML = catalogue.graphs.map((g) => `<option value="${g.id}">${esc(g.name)}</option>`).join("");
-graphSelect.addEventListener("change", () => {
-  settings.graph = Number(graphSelect.value);
+// Graph choices are drawn as small watches, like the layouts. A watch with too little memory for graphs still
+// shows what each one looks like, marked as not on this watch.
+const GRAPH_NOTES = { 0: "Just the numbers", 1: "Climbs and descents", 2: "Coloured by zone", 3: "Weather on its way" };
+const graphCount = devices.filter((d) => d.premium).length;
+
+function renderGraphs() {
+  $("#graphs").innerHTML = catalogue.graphs
+    .map((g) => {
+      const svg = renderWatch({
+        catalogue, width: device.width, height: device.height, shape: device.shape, metric: metric(), iconBase,
+        settings, graph: g.id,
+      });
+      const name = g.id === 0 ? "No graph" : g.name.replace(/, coloured by zone$/, "");
+      const off = g.id && !device.premium;
+      return `<button type="button" class="layout-option${off ? " unavailable" : ""}" data-graph="${g.id}" aria-pressed="${(settings.graph | 0) === g.id}"${off ? " disabled" : ""}>
+        ${svg}<span class="name">${esc(name)}</span><span class="note">${off ? "Not on this watch" : GRAPH_NOTES[g.id] || ""}</span></button>`;
+    })
+    .join("");
+}
+$("#graphs").addEventListener("click", (event) => {
+  const option = event.target.closest("[data-graph]");
+  if (!option || option.disabled) return;
+  settings.graph = Number(option.dataset.graph);
   render();
 });
 
@@ -103,11 +122,9 @@ for (const t of catalogue.intervals) {
 
 // Shows the graph and interval settings, and says when the chosen watch can't use them
 function syncExtras() {
-  graphSelect.value = String(settings.graph | 0);
-  graphSelect.disabled = !device.premium;
   $("#graph-note").textContent = device.premium
-    ? "A graph of your whole walk so far, just above the bottom line. It takes a little room from the other rows."
-    : "Graphs need a watch with more memory for data fields, so this watch won't show one.";
+    ? "The graph shows your whole walk so far, just above the bottom line. Tap it on the watch to change it."
+    : `${device.name} doesn't give data fields enough memory for graphs. ${graphCount} of the ${devices.length} watches can show one, including fēnix 7, epix 2, Forerunner 165, 170, 255, 265, 570, 955 and 965, Venu 2 and later, and vívoactive 5 and 6.`;
   for (const t of catalogue.intervals) $(`#interval-${t.property}`).value = String(settings[t.property] ?? t.default);
   $("#intervals-note").hidden = !!device.workout;
 }
@@ -149,6 +166,40 @@ $("#bars").innerHTML = catalogue.progressBars
     </div>`,
   )
   .join("");
+
+// Ready-made looks for the bars, drawn on the chosen watch. Rings only show on round screens.
+const LOOKS = [
+  { name: "One bar", note: "Steps towards your goal", set: { progress: 1, progress2: 0, ring: 0, ring2: 0 } },
+  { name: "Heart rate zones", note: "Your zone, and time in each", set: { progress: 15, progress2: 16, ring: 0, ring2: 0 } },
+  { name: "Two bars", note: "Steps and distance", set: { progress: 1, progress2: 3, ring: 0, ring2: 0 } },
+  { name: "Edge ring", note: "Steps around the edge", round: true, set: { progress: 0, progress2: 0, ring: 1, ring2: 0 } },
+  { name: "Two rings", note: "Steps and heart rate zones", round: true, set: { progress: 0, progress2: 0, ring: 1, ring2: 15 } },
+  { name: "No bars", note: "Just the numbers", set: { progress: 0, progress2: 0, ring: 0, ring2: 0 } },
+];
+
+function renderLooks() {
+  const round = device.shape !== "rectangle";
+  $("#looks").innerHTML = LOOKS.map((look, i) => {
+    if (look.round && !round) return "";
+    const svg = renderWatch({
+      catalogue, width: device.width, height: device.height, shape: device.shape, metric: metric(), iconBase,
+      settings: { ...settings, ...look.set }, graph: device.premium ? settings.graph : 0,
+    });
+    const on = Object.entries(look.set).every(([k, v]) => (settings[k] | 0) === v || (k.startsWith("ring") && !round && v === 0));
+    return `<button type="button" class="layout-option" data-look="${i}" aria-pressed="${on}">
+      ${svg}<span class="name">${look.name}</span><span class="note">${look.note}</span></button>`;
+  }).join("");
+}
+$("#looks").addEventListener("click", (event) => {
+  const option = event.target.closest("[data-look]");
+  if (!option) return;
+  for (const [key, value] of Object.entries(LOOKS[Number(option.dataset.look)].set)) {
+    if (settings[key] !== value) settings[`${key}Goal`] = 0;
+    settings[key] = value;
+  }
+  syncBars();
+  render();
+});
 
 // Shows each bar's measure and goal, and only the goal boxes that apply
 function syncBars() {
@@ -294,7 +345,19 @@ function choose(target, keepSearch = false) {
   else $("#picker-groups").scrollTop = 0;
 }
 
+// The graph on the watch isn't a field: tapping it brings up the graph choices instead
+function showGraphs(smooth = true) {
+  if (picker.open) closePicker();
+  // On phones the watch stays pinned at the top of the screen: stop just below it
+  const pinned = wide.matches ? 0 : $(".composer .preview").getBoundingClientRect().height;
+  $("#graph-title").style.scrollMarginTop = `${pinned + 12}px`;
+  $("#graph-title").scrollIntoView({ block: "start", behavior: smooth && !matchMedia("(prefers-reduced-motion: reduce)").matches ? "smooth" : "auto" });
+  const current = $("#graphs [aria-pressed=true]") || $("#graphs button:not([disabled])");
+  if (current) current.focus({ preventScroll: true });
+}
+
 function openPicker(target) {
+  if (target === "graph") return showGraphs();
   if (!picker.open) {
     picker.show();
     placePicker();
@@ -426,6 +489,9 @@ function renderMap() {
   // Centre positions (top and bottom lines, the middle badge) go to whichever side has room, top ones left first
   for (const spot of centre.sort((a, b) => a.y - b.y)) (left.length <= right.length ? left : right).push(spot);
   const button = (spot) => {
+    if (spot.target === "graph") {
+      return `<button type="button" class="map-button" data-target="graph"><span class="place">Graph</span><span class="name">${esc(graphName())}</span></button>`;
+    }
     const f = fieldsById.get(settings[spot.target]);
     return `<button type="button" class="map-button${selected === spot.target ? " selected" : ""}" data-target="${spot.target}">
       <span class="place">${PLACES[spot.target] || spot.target}</span>
@@ -560,6 +626,10 @@ $("#load").addEventListener("click", () => {
 
 });
 
+function graphName() {
+  return (catalogue.graphs.find((g) => g.id === (settings.graph | 0)) || { name: "None" }).name;
+}
+
 // ---------- Everything ----------
 
 function render() {
@@ -576,9 +646,11 @@ function render() {
   // Name each position for screen readers: where it is and what it shows
   watch.querySelectorAll(".hit").forEach((hit) => {
     const f = fieldsById.get(settings[hit.dataset.target]);
-    hit.setAttribute("aria-label", `${PLACES[hit.dataset.target] || hit.dataset.target}: ${f ? f.name : "Nothing"}`);
+    hit.setAttribute("aria-label", `${PLACES[hit.dataset.target] || hit.dataset.target}: ${hit.dataset.target === "graph" ? graphName() : f ? f.name : "Nothing"}`);
   });
   renderLayouts();
+  renderGraphs();
+  renderLooks();
   renderSlots(layout);
   requestAnimationFrame(renderMap);
   $("#code").textContent = code();
@@ -591,3 +663,5 @@ syncTargets();
 syncExtras();
 render();
 if (linked) toast("Screen loaded from your link");
+// The home page links straight to the graph and bar choices
+if (location.hash === "#extras-panel") requestAnimationFrame(() => showGraphs(false));

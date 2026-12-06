@@ -401,6 +401,7 @@ export function renderWatch(o) {
       hit(`s${b.slots[2]}`, W - inner, b.top, inner - outer, h);
     } else if (b.kind === "graph") {
       drawGraph(b);
+      hit("graph", cx - halfChord(b.bottom) + margin, b.top, (halfChord(b.bottom) - margin) * 2, b.bottom - b.top, "Graph");
     } else {
       const valueY = b.top + h * 0.27;
       const lowerY = b.top + h * 0.7;

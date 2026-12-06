@@ -52,23 +52,35 @@
 
       <div class="panels">
         <section class="panel" id="watch-panel" aria-labelledby="watch-title">
-          <h2 id="watch-title"><span class="num">1</span><span data-i18n="setup.watch">Your watch</span></h2>
+          <h2 id="watch-title"><span class="num"></span><span data-i18n="setup.watch">Your watch</span></h2>
           <select id="device" aria-label="Your watch"></select>
           <p class="note" id="device-note"></p>
         </section>
 
         <section class="panel" id="layout-panel" aria-labelledby="layout-title">
-          <h2 id="layout-title"><span class="num">2</span><span data-i18n="setup.layout">Layout</span></h2>
+          <h2 id="layout-title"><span class="num"></span><span data-i18n="setup.layout">Layout</span></h2>
           <div class="layout-options" id="layouts"></div>
         </section>
 
         <section class="panel fields-panel" aria-labelledby="fields-title">
-          <h2 id="fields-title"><span class="num">3</span><span data-i18n="setup.fields">Fields</span></h2>
+          <h2 id="fields-title"><span class="num"></span><span data-i18n="setup.fields">Fields</span></h2>
           <div class="slot-list" id="slots"></div>
         </section>
 
+        <section class="panel extras-panel" id="extras-panel" aria-labelledby="extras-title">
+          <h2 id="extras-title"><span class="num"></span><span><span data-i18n="setup.extras">Graph and progress bars</span><span class="sub" data-i18n="setup.extrasSub">See how your walk is going at a glance</span></span></h2>
+          <h3 class="group-title" id="graph-title"><span data-i18n="setup.graph">Graph</span><span class="tag" id="graph-tag" data-i18n="setup.graphTag">Watches with more memory</span></h3>
+          <div class="layout-options choice-row" id="graphs" role="group" aria-labelledby="graph-title"></div>
+          <p class="note" id="graph-note"></p>
+          <h3 class="group-title" id="looks-title"><span data-i18n="setup.bars">Progress bars</span></h3>
+          <div class="layout-options choice-row" id="looks" role="group" aria-labelledby="looks-title"></div>
+          <p class="note" data-i18n="setup.barsIntro">Each bar fills up towards its own goal. Pick a look above, or choose each bar below. Leave a goal empty to use the usual one.</p>
+          <div id="bars"></div>
+          <p class="note" id="ring-note" hidden data-i18n="setup.ringNote">Edge rings are for round watches, so this watch won't show them.</p>
+        </section>
+
         <details class="panel fold">
-          <summary><h2 id="options-title"><span class="num">4</span><span><span data-i18n="setup.options">Options</span><span class="sub" data-i18n="setup.optionsSub">Icons, units, smoothing and graphs</span></span></h2></summary>
+          <summary><h2 id="options-title"><span class="num"></span><span><span data-i18n="setup.options">Options</span><span class="sub" data-i18n="setup.optionsSub">Icons, units and smoothing</span></span></h2></summary>
           <div class="body">
           <div class="field-row"><label for="icons" data-i18n="setup.icons">Icons</label>
             <select id="icons">
@@ -104,23 +116,11 @@
               <option value="0" data-i18n="setup.off">Off</option>
               <option value="1" data-i18n="setup.on">On</option>
             </select></div>
-          <div class="field-row"><label for="graph" data-i18n="setup.graph">Graph</label>
-            <select id="graph"></select></div>
-          <p class="note" id="graph-note">A graph of your whole walk so far, just above the bottom line. It takes a little room from the other rows.</p>
           </div>
         </details>
 
         <details class="panel fold">
-          <summary><h2 id="bars-title"><span class="num">5</span><span><span data-i18n="setup.bars">Progress bars</span><span class="sub" data-i18n="setup.barsSub">Bars, edge rings and heart rate zones</span></span></h2></summary>
-          <div class="body">
-          <p class="intro" data-i18n="setup.barsIntro">Each bar fills up towards its own goal. Leave a goal empty to use the usual one.</p>
-          <div id="bars"></div>
-          <p class="note" id="ring-note" hidden data-i18n="setup.ringNote">Edge rings are for round watches, so this watch won't show them.</p>
-          </div>
-        </details>
-
-        <details class="panel fold">
-          <summary><h2 id="targets-title"><span class="num">6</span><span><span data-i18n="setup.targets">Targets</span><span class="sub" data-i18n="setup.targetsSub">Distance, time, summit and waypoint</span></span></h2></summary>
+          <summary><h2 id="targets-title"><span class="num"></span><span><span data-i18n="setup.targets">Targets</span><span class="sub" data-i18n="setup.targetsSub">Distance, time, summit and waypoint</span></span></h2></summary>
           <div class="body">
           <p class="intro" data-i18n="setup.targetsIntro">For the target, summit, zone and waypoint fields. Leave a box empty if you don't use it.</p>
           <div id="targets"></div>
@@ -128,7 +128,7 @@
         </details>
 
         <details class="panel fold">
-          <summary><h2 id="intervals-title"><span class="num">7</span><span><span data-i18n="setup.intervals">Interval walking</span><span class="sub" data-i18n="setup.intervalsSub">Brisk and easy minutes, in rounds</span></span></h2></summary>
+          <summary><h2 id="intervals-title"><span class="num"></span><span><span data-i18n="setup.intervals">Interval walking</span><span class="sub" data-i18n="setup.intervalsSub">Brisk and easy minutes, in rounds</span></span></h2></summary>
           <div class="body">
           <p class="intro" data-i18n="setup.intervalsIntro">Alternate brisk and easy walking. When you start the timer, Walker Pro loads the workout and your watch tells you when to change pace. Use the workout step fields to see where you are.</p>
           <div id="intervals"></div>
@@ -137,7 +137,7 @@
         </details>
 
         <section class="panel" aria-labelledby="code-title" id="code-panel">
-          <h2 id="code-title"><span class="num">8</span><span data-i18n="setup.code">Your setup code</span></h2>
+          <h2 id="code-title"><span class="num"></span><span data-i18n="setup.code">Your setup code</span></h2>
           <div class="code-box" id="code" aria-live="polite"></div>
           <div class="code-actions">
             <button class="button primary small" id="copy" type="button" data-i18n="setup.copy">Copy code</button>
