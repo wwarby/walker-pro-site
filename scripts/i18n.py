@@ -129,7 +129,7 @@ def make_pages():
             continue
         for key, suffix, layout in PAGES:
             path = ROOT / lang["slug"] / suffix / "index.html"
-            text = f"---\nlayout: {layout}\nlang: {lang['code']}\nkey: {key}\npath_suffix: \"{suffix}\"\n"
+            text = f"---\nlayout: {layout}\nlang: \"{lang['code']}\"\nkey: {key}\npath_suffix: \"{suffix}\"\n"
             if key in NOINDEX:
                 text += "noindex: true\n"
             text += "---\n"
