@@ -58,6 +58,7 @@ layout: null
   <script type="module" src="/assets/js/composer.js"></script>
   {%- when 'help' %}
   <script type="module" src="/assets/js/help.js"></script>
+  <script type="module" src="/assets/js/contact.js"></script>
   {%- when 'code' %}
   <script type="module" src="/assets/js/code.js"></script>
   {%- else %}
@@ -102,6 +103,7 @@ layout: null
         <a href="{{ base }}/help/">{% include t.html k="nav.help" %}</a>
         {%- endunless %}
         <a href="https://walker.wwarby.com/">{% include t.html k="footer.walker" %}</a>
+        <a href="{% if page.key == 'help' %}#contact{% else %}{{ base }}/help/#contact{% endif %}">{% include t.html k="footer.contact" %}</a>
         {% include lang-menu.html %}
       </nav>
     </div>

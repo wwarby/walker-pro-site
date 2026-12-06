@@ -498,11 +498,31 @@ const mapLeft = $("#map-left");
 const mapRight = $("#map-right");
 const mapLines = $("#map-lines");
 
+const mapWide = matchMedia("(min-width: 1240px)");
+const composerBox = $(".composer");
+const previewBox = $(".composer .preview");
+const pageHead = $(".setup-main .page-head");
+
+// The map only stays on when it fits: each field name on one line, the labels at least 190px wide, and both
+// columns inside the preview without spilling over the heading. Labels pack closer before giving up, and then
+// the fields go back to the list in the side panel.
+function mapFits() {
+  const buttons = [...map.querySelectorAll(".map-button")];
+  if (!buttons.length) return true;
+  if (buttons.some((b) => b.offsetWidth < 190 || b.querySelector(".name").offsetHeight > 24)) return false;
+  const head = pageHead.getBoundingClientRect().bottom;
+  const tops = [mapLeft, mapRight].map((side) => side.firstElementChild?.getBoundingClientRect().top ?? Infinity);
+  return previewBox.scrollHeight <= previewBox.clientHeight + 1 && Math.min(...tops) >= head;
+}
+
 function renderMap() {
-  if (getComputedStyle(mapLeft).display === "none") {
-    mapLines.innerHTML = "";
+  if (!mapWide.matches) {
+    composerBox.classList.remove("map-on", "map-tight");
+    mapLeft.innerHTML = mapRight.innerHTML = mapLines.innerHTML = "";
     return;
   }
+  composerBox.classList.add("map-on");
+  composerBox.classList.remove("map-tight");
   const watchBox = watch.getBoundingClientRect();
   const middle = watchBox.left + watchBox.width / 2;
   const spots = [...watch.querySelectorAll(".hit[data-target]")].map((el) => {
@@ -532,6 +552,14 @@ function renderMap() {
   right.sort((a, b) => a.y - b.y);
   mapLeft.innerHTML = left.map(button).join("");
   mapRight.innerHTML = right.map(button).join("");
+  if (!mapFits()) {
+    composerBox.classList.add("map-tight");
+    if (!mapFits()) {
+      composerBox.classList.remove("map-on", "map-tight");
+      mapLeft.innerHTML = mapRight.innerHTML = mapLines.innerHTML = "";
+      return;
+    }
+  }
 
   // The buttons change the map's height and so where the watch sits: measure the positions again
   const watchNow = watch.getBoundingClientRect();

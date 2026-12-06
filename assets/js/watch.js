@@ -11,6 +11,8 @@ const FONT = '"Roboto Condensed", "Roboto", "Arial Narrow", "Helvetica Neue", Ar
 // Font size per pixel of cap height, roughly, for the stack above
 const EM_PER_CAP = 1.4;
 
+// Battery colours by charge, as on the watch (resources/drawables/battery_*.svg)
+const BATTERY = { green: "#00aa00", grey: "#aaaaaa", yellow: "#ffaa00", red: "#ff0000" };
 const COLORS = { text: "#ffffff", grey: "#8a8a8a", divider: "#9a9a9a", progress: "#29d65f", label: "#ffffff" };
 
 // Progress measures: a sample fill for the preview, and the watch's colour for each (source/Progress.mc)
@@ -85,6 +87,7 @@ export function effectiveLayout(catalogue, layoutId, width) {
  *   iconBase    URL of the icon folder, ending in /
  *   interactive add hit areas with data-slot and data-target attributes
  *   selected    the target to highlight, e.g. "s3" or "t6"
+ *   battery     the battery charge to show on the bottom line, 75 if left out
  *   graph       the graph shown above the bottom line (settings.graph), or 0 for none, as on watches without graphs
  */
 export function renderWatch(o) {
@@ -447,12 +450,17 @@ export function renderWatch(o) {
   const bottomY = (bottomTop + H - edgeInset) / 2;
   const bottomBand = H - edgeInset - bottomTop;
   if (st.bottom === 65) {
-    const bw = W * 0.13;
-    const bh = bottomBand * 0.42;
+    // As the watch draws it (Theme.mc): a battery 19% of the screen wide, coloured by charge, with the
+    // percentage in black inside it, so it reads on every colour
+    const level = o.battery ?? 75;
+    const fill = level >= 50 ? BATTERY.green : level > 20 ? BATTERY.grey : level > 10 ? BATTERY.yellow : BATTERY.red;
+    const bh = Math.min(W * 0.19 * 0.44, bottomBand * 0.8);
+    const bw = bh / 0.44;
     const bx = cx - bw / 2;
-    parts.push(`<rect x="${bx}" y="${bottomY - bh / 2}" width="${bw * 0.93}" height="${bh}" rx="${bh * 0.18}" fill="#2fbf4a"/>`);
-    parts.push(`<rect x="${bx + bw * 0.93}" y="${bottomY - bh * 0.22}" width="${bw * 0.07}" height="${bh * 0.44}" rx="1" fill="#2fbf4a"/>`);
-    text(bx + bw * 0.46, bottomY + 0.5, bh * 0.72, "75%", "middle", "#ffffff", 500);
+    parts.push(`<rect x="${bx}" y="${bottomY - bh / 2}" width="${bw * 0.92}" height="${bh}" rx="${bh * 0.16}" fill="${fill}"/>`);
+    parts.push(`<rect x="${bx + bw * 0.88}" y="${bottomY - bh * 0.23}" width="${bw * 0.12}" height="${bh * 0.46}" rx="${bh * 0.08}" fill="${fill}"/>`);
+    const label = `${Math.round(level)}%`;
+    text(bx + bw * 0.46, bottomY + 0.5, fit("100%", bh * 0.86, bw * 0.8, 600), label, "middle", "#000000", 600);
   } else {
     inline(st.bottom, cx, bottomY, bottomBand * 0.36, halfChord(bottomY + bottomBand * 0.2) * 2 - margin * 2, "middle", false);
   }
