@@ -620,8 +620,13 @@ dialog.picker::backdrop { background: rgba(2, 3, 5, 0.7); backdrop-filter: blur(
 @media (max-width: 760px) {
   .page-head { padding: 36px 0 8px; }
   /* On phones the setup page goes straight to the watch: the hint under it says what to do */
-  .page-head.setup-head { padding: 22px 0 4px; }
-  .page-head.setup-head h1 { font-size: 2rem; margin: 0; }
+  .page-head.setup-head { padding: 14px 0 0; }
+  .page-head.setup-head h1 { font-size: 1.75rem; margin: 0; }
+  #watch-panel { padding: 14px 16px; }
+  #watch-panel h2 { font-size: 1rem; margin-bottom: 10px; }
+  #watch-panel h2 .num { width: 24px; height: 24px; font-size: 0.78rem; }
+  #watch-panel .note { font-size: 0.82rem; margin-top: 8px; }
+  .composer .preview { padding-top: 4px; }
   .page-head.setup-head p { display: none; }
   .page-head p { font-size: 1.04rem; }
   .faq.menus summary { font-size: 0.97rem; }
