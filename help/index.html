@@ -59,7 +59,26 @@
         <label for="help-device" data-i18n="help.pick">Your watch</label>
         <select id="help-device"><option value="" data-i18n="help.pick.prompt">Choose your watch</option></select>
         <p class="pick-result" id="pick-result" aria-live="polite"></p>
+        <span hidden id="pick-phone" data-i18n="help.pick.phone">Your {watch} can do this from your phone, so start there.</span>
+        <span hidden id="pick-watch" data-i18n="help.pick.watch">These are the steps for your {watch}, on the watch itself.</span>
       </div>
+
+      <section class="route phone-route" id="phone-route" aria-labelledby="phone-title">
+        <h3 id="phone-title"><span data-i18n="help.phone.title">On your phone</span> <span class="tag" data-i18n="help.phone.tag">Easiest</span></h3>
+        <p class="route-who" id="phone-who" data-i18n="help.phone.who">For fēnix 7 and later, epix (Gen 2) and later, Forerunner 165, 255, 265, 570, 955, 965 and 970, Venu 3, Venu 4 and Venu X1, vívoactive 5 and 6, Enduro 3 and 4, Instinct 3 AMOLED and Crossover AMOLED, MARQ (Gen 2) and later, D2 Mach, and Descent Mk3 and G2. Choose your watch above to check yours.</p>
+        <ol>
+          <li data-i18n="help.phone.1">Open the <strong>Garmin Connect</strong> app and go to your watch: tap its picture at the top of the screen, or <strong>More</strong> › <strong>Garmin Devices</strong>.</li>
+          <li data-i18n="help.phone.2">Tap <strong>Activities &amp; Apps</strong>, then <strong>Walk</strong> (or <strong>Hike</strong>), then <strong>Walk Settings</strong>.</li>
+          <li data-i18n="help.phone.3">Tap <strong>Data Screens</strong>, then a screen to change, or <strong>Add New</strong> to add one.</li>
+          <li data-i18n="help.phone.4">Tap <strong>Layout</strong> and choose the layout with one field.</li>
+          <li data-i18n="help.phone.5">Tap the field, then choose <strong>Connect IQ</strong> › <strong>Walker Pro</strong>.</li>
+          <li data-i18n="help.phone.6">Keep your watch near your phone. It picks up the new screen the next time it syncs.</li>
+        </ol>
+        <p class="muted" data-i18n="help.phone.note">Menu names vary a little between watches. If you can't find <strong>Data Screens</strong>, or Walker Pro isn't in the list, use the steps on the watch instead.</p>
+      </section>
+
+      <details class="route watch-route" id="watch-route">
+        <summary><span class="when-phone" data-i18n="help.watch.or">Or set it up on the watch</span><span class="when-watch" data-i18n="help.watch.on">Set it up on the watch</span></summary>
       <div class="faq menus" id="menus">
         <details data-family="menu">
           <summary data-i18n="help.f.menu">fēnix 6 and 7, epix (Gen 2), Enduro 2, Forerunner 745, 945 LTE, 955 and 965, MARQ (first generation and Gen 2), D2 Mach 1, Descent G2, Mk2 and Mk3, Instinct 3 AMOLED</summary>
@@ -160,8 +179,8 @@
           </ol>
         </details>
       </div>
-      <p class="muted" data-i18n="help.add.phone">On many newer watches you can also edit data screens from your phone, in the <strong>Garmin Connect</strong> app under your watch's activity settings. What the app offers depends on your watch, so the steps above are the sure way.</p>
-      <p class="muted" data-i18n="help.add.tip">These steps come from each watch's Garmin owner's manual (<strong>Customizing the Data Screens</strong>), checked in December 2026. Menu names can change a little with watch updates. If you get stuck, <a href="#contact">get in touch</a>.</p>
+      </details>
+      <p class="muted" data-i18n="help.add.tip">The steps on the watch come from each watch's Garmin owner's manual (<strong>Customizing the Data Screens</strong>), checked in December 2026. Menu names can change a little with watch updates. If you get stuck, <a href="#contact">get in touch</a>.</p>
 
       <h2 id="code" data-i18n="help.code">3. Apply your setup code</h2>
       <p data-i18n="help.code0">You set up Walker Pro with a code. Make your screen on the <a href="../setup/">setup page</a>, and it gives you a short code that holds everything on it.</p>
@@ -169,14 +188,14 @@
       <ol>
         <li data-i18n="help.code1">Copy the code.</li>
         <li data-i18n="help.code2">Open the <strong>Connect IQ Store</strong> app on your phone and tap <strong>My Device</strong> (bottom right), then <strong>Walker Pro</strong>, which is listed with your data fields, then <strong>Settings</strong>.</li>
-        <li data-i18n="help.code3">Paste the code into the setup code setting at the top, and tap <strong>Save</strong>.</li>
+        <li data-i18n="help.code3">Paste the code into the setup code setting at the top, in place of any code already there, and tap <strong>Save</strong>.</li>
         <li data-i18n="help.code4">Start a walk. Once your watch has synced, Walker Pro shows <strong>Setup applied</strong>, then your new screen.</li>
       </ol>
       <p data-i18n="help.code6"><strong>Garmin Connect app:</strong> tap your watch, then <strong>Activities, Apps &amp; More</strong> (the name varies a little by watch) › <strong>Data Fields</strong> › <strong>Walker Pro</strong> › <strong>Settings</strong>.<br><strong>Garmin Express on a computer:</strong> plug in your watch, choose it, then <strong>Connect IQ Apps</strong>, find Walker Pro and open its <strong>Settings</strong>.</p>
       <div class="callout" data-i18n="help.code5"><strong>"Setup code not recognised"?</strong> Part of the code is missing or was changed. Copy it again from the setup page; the Copy button copies all of it. Spaces and line breaks don't matter.</div>
 
       <h2 id="settings" data-i18n="help.settings">Changing one thing</h2>
-      <p data-i18n="help.settings0">Open the <a href="../setup/">setup page</a>: it remembers your last screen on that browser. On another device, paste your current code into <strong>Edit an existing code</strong> at the bottom of the page. Change what you like, then paste the new code into Walker Pro's settings as before.</p>
+      <p data-i18n="help.settings0">Open the <a href="../setup/">setup page</a>: it remembers your last screen on that browser. On another device, copy your current code from Walker Pro's setup code setting, which keeps the last code you saved, and paste it into <strong>Edit an existing code</strong> at the bottom of the setup page. Change what you like, then paste the new code over the old one in Walker Pro's settings.</p>
 
       <h2 id="layouts" data-i18n="help.layouts">Layouts and screen sizes</h2>
       <p data-i18n="help.layouts0">Bigger layouts need bigger screens: Classic Plus needs a screen at least 240 pixels wide, Dense at least 360 and Big screen at least 416. If you choose a layout your watch can't show, it uses the biggest one it can, and keeps your choices for the extra positions in case you use the same code on a bigger watch.</p>
