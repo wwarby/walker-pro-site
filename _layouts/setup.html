@@ -142,7 +142,7 @@ layout: base
         <section class="panel" aria-labelledby="import-title">
           <h2 id="import-title">{% include t.html k="setup.import" %}</h2>
           <div class="import-row">
-            <input type="text" id="import" placeholder="{% include ta.html k="setup.importPlaceholder" %}" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="{% include ta.html k="setup.codeLabel" %}">
+            <input type="text" id="import" dir="auto" placeholder="{% include ta.html k="setup.importPlaceholder" %}" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="{% include ta.html k="setup.codeLabel" %}">
             <button class="button ghost small" id="load" type="button">{% include t.html k="setup.load" %}</button>
           </div>
           <p class="note" id="import-result" aria-live="polite"></p>
