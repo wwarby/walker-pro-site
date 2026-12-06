@@ -2,7 +2,6 @@
 // band shares, the same fallback to a smaller layout on narrow screens, and text shrunk until it fits.
 
 import { formatValue, unitSuffix, iconFile } from "./fields.js";
-import { t } from "./i18n.js";
 
 const TOP_SHARE = 0.128;
 const BOTTOM_SHARE = 0.138;
@@ -11,8 +10,9 @@ const FONT = '"Roboto Condensed", "Roboto", "Arial Narrow", "Helvetica Neue", Ar
 // Font size per pixel of cap height, roughly, for the stack above
 const EM_PER_CAP = 1.4;
 
-// Battery colours by charge, as in the original Walker: red below 10%, orange below 20%, green from 20%
-const BATTERY = { green: "#00aa00", orange: "#ffaa00", red: "#ff0000" };
+// Battery colours by charge, as in the original Walker: red below 10%, orange below 20%, green from 20%. The
+// green and red are deep enough for white text (5.1:1 and 5.9:1); orange takes black text (11:1).
+const BATTERY = { green: "#008000", orange: "#ffaa00", red: "#cc0000" };
 
 // Black or white, whichever has the higher WCAG contrast on the colour
 function textOn(hex) {
@@ -328,7 +328,7 @@ export function renderWatch(o) {
   const topBand = inner * topShare;
   const topY = top0 + topBand / 2;
   inline(st.top, cx, topY, topBand * 0.42, halfChord(topY - topBand * 0.2) * 2 - margin * 2, "middle", false);
-  hit("top", cx - W * 0.22, 0, W * 0.44, topBand, t("place.top", "Top line"));
+  hit("top", cx - W * 0.22, 0, W * 0.44, topBand, "Top line");
 
   for (const b of bands) {
     const h = b.bottom - b.top;
@@ -413,7 +413,7 @@ export function renderWatch(o) {
       hit(`s${b.slots[2]}`, W - inner, b.top, inner - outer, h);
     } else if (b.kind === "graph") {
       drawGraph(b);
-      hit("graph", cx - halfChord(b.bottom) + margin, b.top, (halfChord(b.bottom) - margin) * 2, b.bottom - b.top, t("setup.graph", "Graph"));
+      hit("graph", cx - halfChord(b.bottom) + margin, b.top, (halfChord(b.bottom) - margin) * 2, b.bottom - b.top, "Graph");
     } else {
       const valueY = b.top + h * 0.27;
       const lowerY = b.top + h * 0.7;
@@ -472,14 +472,14 @@ export function renderWatch(o) {
   } else {
     inline(st.bottom, cx, bottomY, bottomBand * 0.36, halfChord(bottomY + bottomBand * 0.2) * 2 - margin * 2, "middle", false);
   }
-  hit("bottom", cx - W * 0.22, bottomTop, W * 0.44, bottomBand, t("place.bottom", "Bottom line"));
+  hit("bottom", cx - W * 0.22, bottomTop, W * 0.44, bottomBand, "Bottom line");
 
   const clip = round ? `<circle cx="${cx}" cy="${H / 2}" r="${r}"/>` : `<rect width="${W}" height="${H}" rx="${W * 0.06}"/>`;
   const id = `clip${Math.random().toString(36).slice(2, 8)}`;
   const hitMarkup = hits
     .map((h) => `<rect class="hit${o.selected === h.target ? " selected" : ""}" data-target="${h.target}" x="${h.x.toFixed(1)}" y="${h.y.toFixed(1)}" width="${Math.max(0, h.w).toFixed(1)}" height="${Math.max(0, h.h).toFixed(1)}" rx="${W * 0.02}" tabindex="0" role="button" aria-label="${esc(h.label || "")}"/>`)
     .join("");
-  return `<svg class="watch-screen" viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" font-family='${FONT}' role="${o.interactive ? "group" : "img"}" aria-label="${t("watch.label", "Walker Pro screen preview")}">
+  return `<svg class="watch-screen" viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" font-family='${FONT}' role="${o.interactive ? "group" : "img"}" aria-label="Walker Pro screen preview">
 <defs><clipPath id="${id}">${clip}</clipPath></defs>
 <g clip-path="url(#${id})"><rect width="${W}" height="${H}" fill="#000"/>${parts.join("")}${hitMarkup}</g></svg>`;
 }
