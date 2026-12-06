@@ -3,6 +3,12 @@ import "./i18n.js";
 
 const base = new URL("../", import.meta.url);
 
+// Launch notes and other dated notices show until the end of their data-until day, then stay hidden for good.
+// To end one sooner or later, change its date; to remove it, delete the element.
+for (const note of document.querySelectorAll("[data-until]")) {
+  note.hidden = Date.now() > new Date(`${note.dataset.until}T23:59:59`).getTime();
+}
+
 export const iconBase = new URL("icons/", base).href;
 
 let cataloguePromise = null;

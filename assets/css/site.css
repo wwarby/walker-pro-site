@@ -875,3 +875,18 @@ button.link:hover { color: #fff; }
 .watch-route.only > summary::after { content: none; }
 .watch-route .faq.menus { margin-top: 14px; }
 @media (max-width: 620px) { .phone-route { padding: 4px 18px 6px; } }
+
+/* Launch note: shown until its data-until date (common.js) */
+.launch-note { display: flex; gap: 18px; align-items: flex-start; margin-block: 0 8px; padding: 22px 26px; border-radius: 20px;
+  border: 1px solid color-mix(in srgb, var(--accent) 50%, transparent);
+  background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 14%, transparent), rgba(255, 255, 255, 0.02) 60%); box-shadow: var(--glow); }
+.launch-note[hidden] { display: none; }
+.launch-note h2 { font-size: clamp(1.15rem, 1.6vw, 1.35rem); margin: 0 0 6px; letter-spacing: -0.01em; }
+.launch-note p { margin: 0 0 10px; color: var(--soft); max-width: 62em; }
+.launch-icon { flex: none; width: 44px; height: 44px; border-radius: 14px; display: grid; place-items: center;
+  background: color-mix(in srgb, var(--accent) 22%, transparent); color: var(--accent-2); }
+.launch-icon svg { width: 24px; height: 24px; }
+.launch-link { font-weight: 700; color: var(--accent-2); }
+.page-head + .launch-note { margin-bottom: 28px; }
+.hero + .launch-note { margin-top: -24px; }
+@media (max-width: 620px) { .launch-note { flex-direction: column; gap: 12px; padding: 18px; } }
