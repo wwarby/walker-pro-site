@@ -14,6 +14,7 @@ Plain HTML, CSS and JavaScript modules, served by GitHub Pages from `main`. No b
 | `assets/js/setupcode.js` | Setup code encoder and decoder. Must match `scripts/setup_code.py` in the app repo |
 | `assets/data/`, `assets/icons/` | Field catalogue, watch list and field icons, exported from the app repo |
 | `assets/i18n/` | Translations. `en.json` is generated; other languages are added once English is final |
+| `assets/fonts/` | Plus Jakarta Sans (variable, Latin and Latin Extended), self-hosted, SIL Open Font License |
 
 ## Updating from the app
 

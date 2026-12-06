@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Help · Walker Pro</title>
   <meta name="description" content="How to install Walker Pro, add it to your walk, and apply a setup code from the setup page.">
   <link rel="canonical" href="https://walker-pro.wwarby.com/help/">
@@ -18,11 +18,13 @@
     <div class="wrap">
       <a class="brand" href="../"><img src="../assets/img/icon.svg" alt="" width="34" height="34"><span>Walker <span class="pro">Pro</span></span></a>
       <nav class="nav" aria-label="Main">
+        <a href="../#more" data-i18n="nav.more">Features</a>
         <a href="../#fields" data-i18n="nav.fields">Fields</a>
         <a href="../#layouts" data-i18n="nav.layouts">Layouts</a>
         <a href="./" aria-current="page" data-i18n="nav.help">Help</a>
         <a class="button primary small" href="../setup/" data-i18n="nav.setup">Set up your screen</a>
       </nav>
+      <button class="menu-toggle" type="button" aria-label="Menu" aria-expanded="false" data-i18n-attr="aria-label:nav.menu"><svg class="bars" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
     </div>
   </header>
 
@@ -32,6 +34,16 @@
       <p data-i18n="help.lede">Install Walker Pro, add it to your walk, then make the screen your own.</p>
     </div>
 
+    <div class="help-layout">
+    <nav class="toc" aria-label="On this page">
+      <a href="#install" data-i18n="help.toc.install">Install it</a>
+      <a href="#add" data-i18n="help.toc.add">Add it to your walk</a>
+      <a href="#code" data-i18n="help.toc.code">Apply your setup code</a>
+      <a href="#settings" data-i18n="help.toc.settings">Changing one thing</a>
+      <a href="#layouts" data-i18n="help.toc.layouts">Layouts and screen sizes</a>
+      <a href="#fit" data-i18n="help.toc.fit">Why a number got smaller</a>
+      <a href="#contact" data-i18n="help.toc.contact">Still stuck?</a>
+    </nav>
     <div class="prose">
       <h2 id="install" data-i18n="help.install">1. Install it</h2>
       <ol>
@@ -42,7 +54,7 @@
 
       <h2 id="add" data-i18n="help.add">2. Add it to your walk</h2>
       <p data-i18n="help.add0">Walker Pro is a <strong>data field</strong>, not an app or a watch face. It fills a whole data screen in an activity such as Walk or Hike, so give your walk a <strong>1-field</strong> data screen and choose Walker Pro for it. Pick your watch below for the exact menus.</p>
-      <div class="faq steps">
+      <div class="faq menus">
         <details open>
           <summary data-i18n="help.add.phone">Option A: from your phone, with the Garmin Connect app (recommended)</summary>
           <p class="muted" data-i18n="help.add.phone.note">Works on watches that support Real-Time Settings, including fēnix 7, 8 and 9, epix 2, Enduro 2, 3 and 4, Forerunner 165, 170, 255, 265, 570, 955, 965 and 970, Venu 3, 4 and X1, vívoactive 5 and 6, Instinct 3 AMOLED, Approach S50, S70 and S72, MARQ (Gen 2 and 3), D2 Mach 1 and 2, and Descent G2 and Mk3.</p>
@@ -127,6 +139,7 @@
 
       <h2 id="contact" data-i18n="help.contact">Still stuck?</h2>
       <p data-i18n="help.contact0">Leave a note on the store page, or <a href="https://github.com/wwarby/walker-pro-site/issues">open an issue</a>. Say which watch you have and what you see.</p>
+    </div>
     </div>
   </main>
 

@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Walker Pro · The Garmin data field for walkers, hikers and climbers</title>
   <meta name="description" content="Walker Pro puts every number a walker, hiker or climber could want on one clean Garmin screen. Over 100 fields, 5 layouts, set up in your browser in a minute. $1.99, once.">
   <link rel="canonical" href="https://walker-pro.wwarby.com/">
@@ -22,11 +22,13 @@
     <div class="wrap">
       <a class="brand" href="./"><img src="assets/img/icon.svg" alt="" width="34" height="34"><span>Walker <span class="pro">Pro</span></span></a>
       <nav class="nav" aria-label="Main">
+        <a href="#more" data-i18n="nav.more">Features</a>
         <a href="#fields" data-i18n="nav.fields">Fields</a>
         <a href="#layouts" data-i18n="nav.layouts">Layouts</a>
         <a href="help/" data-i18n="nav.help">Help</a>
         <a class="button primary small" href="setup/" data-i18n="nav.setup">Set up your screen</a>
       </nav>
+      <button class="menu-toggle" type="button" aria-label="Menu" aria-expanded="false" data-i18n-attr="aria-label:nav.menu"><svg class="bars" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
     </div>
   </header>
 
@@ -87,9 +89,50 @@
       </div>
     </section>
 
+    <section id="more">
+      <div class="wrap">
+        <div class="section-head" data-reveal>
+          <div class="eyebrow" data-i18n="show.eyebrow">More than numbers</div>
+          <h2 data-i18n="show.title">Bars, rings and graphs that <span class="grad">do more</span>.</h2>
+          <p data-i18n="show.text">Progress bars that fill towards your goals, rings around the edge of round screens, and a graph of your walk so far. All of it is set up on the same page as your fields.</p>
+        </div>
+        <div class="showcase">
+          <article class="show-card" style="--hue: #ff3b3b" data-reveal>
+            <div class="watch" data-show="zones" aria-hidden="true"></div>
+            <div>
+              <h3 data-i18n="show.zones.title">Heart rate zones at a glance</h3>
+              <p data-i18n="show.zones.text">A bar split into your watch's own heart rate zones, with a marker at your heart rate. Or one that shows how long you've spent in each zone. The heart changes colour with your zone too.</p>
+            </div>
+          </article>
+          <article class="show-card" style="--hue: #2fd665" data-reveal>
+            <div class="watch" data-show="rings" aria-hidden="true"></div>
+            <div>
+              <h3 data-i18n="show.rings.title">Rings around the edge</h3>
+              <p data-i18n="show.rings.text">On round watches, a ring around the screen fills towards a goal. Or split it in two: your step goal on one side, heart rate zones on the other.</p>
+            </div>
+          </article>
+          <article class="show-card" style="--hue: #00aaff" data-reveal>
+            <div class="watch" data-show="graph" aria-hidden="true"></div>
+            <div>
+              <h3 data-i18n="show.graph.title">A graph of your walk</h3>
+              <p data-i18n="show.graph.text">An elevation profile, heart rate coloured by zone, or air pressure, drawn just above the bottom line.</p>
+              <span class="tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4"/></svg><span data-i18n="show.graph.tag">On newer watches with more memory</span></span>
+            </div>
+          </article>
+          <article class="show-card" style="--hue: #ffaa00" data-reveal>
+            <div class="watch" data-show="intervals" aria-hidden="true"></div>
+            <div>
+              <h3 data-i18n="show.intervals.title">Interval walking and rain ahead</h3>
+              <p data-i18n="show.intervals.text">Alternate brisk and easy minutes, and your watch tells you when to change pace. With your phone connected, see how many hours until rain is likely.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
     <section id="fields">
       <div class="wrap">
-        <div class="section-head">
+        <div class="section-head" data-reveal>
           <div class="eyebrow" data-i18n="fields.eyebrow">Fields</div>
           <h2 data-i18n="fields.title">Every number a walker could want.</h2>
           <p data-i18n="fields.text">Time, distance, pace, steps, heart rate, climbing and more, each with its own icon. Put any of them in any position.</p>
@@ -100,48 +143,49 @@
 
     <section class="band" id="layouts">
       <div class="wrap">
-        <div class="section-head">
+        <div class="section-head" data-reveal>
           <div class="eyebrow" data-i18n="layouts.eyebrow">Layouts</div>
           <h2 data-i18n="layouts.title">Bigger screen, more numbers.</h2>
           <p data-i18n="layouts.text">Start with Walker's classic screen, or go bigger. Text is sized for your exact watch, and always fits: if a value gets long, the icon steps aside or the text shrinks a little.</p>
         </div>
-        <div class="layout-gallery" id="layout-gallery"></div>
+        <div class="layout-gallery" id="layout-gallery" tabindex="0" role="region" aria-label="Layouts" data-i18n-attr="aria-label:nav.layouts"></div>
+        <p class="swipe-hint" data-i18n="layouts.swipe">Swipe to see them all.</p>
       </div>
     </section>
 
     <section>
       <div class="wrap">
-        <div class="section-head">
+        <div class="section-head" data-reveal>
           <div class="eyebrow" data-i18n="features.eyebrow">Details</div>
           <h2 data-i18n="features.title">Small things, done properly.</h2>
         </div>
         <div class="cards">
-          <div class="card">
+          <div class="card" style="--hue: #ffc061" data-reveal>
             <div class="glyph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h10M4 17h6"/></svg></div>
             <h3 data-i18n="features.fit.title">Always fits</h3>
             <p data-i18n="features.fit.text">Text is sized at run time for your watch's screen. Nothing overlaps and nothing gets cut off by the round edge.</p>
           </div>
-          <div class="card">
+          <div class="card" style="--hue: #00aaff" data-reveal>
             <div class="glyph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></div>
             <h3 data-i18n="features.smooth.title">Steady pace and heart rate</h3>
             <p data-i18n="features.smooth.text">Show them as they are, or smoothed over 5, 10, 30 or 60 seconds, so the numbers stop jumping about.</p>
           </div>
-          <div class="card">
+          <div class="card" style="--hue: #ff3b3b" data-reveal>
             <div class="glyph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.6-7 10-7 10z"/></svg></div>
             <h3 data-i18n="features.zones.title">Heart rate zones</h3>
             <p data-i18n="features.zones.text">A heart that changes colour with your zone, plus zone, percentage of max and reserve, and time in zone.</p>
           </div>
-          <div class="card">
+          <div class="card" style="--hue: #2fd665" data-reveal>
             <div class="glyph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20l6-10 4 6 3-4 5 8z"/></svg></div>
             <h3 data-i18n="features.climb.title">Made for hills</h3>
             <p data-i18n="features.climb.text">Elevation, ascent and descent, lap climbing, vertical speed, ascent rate and grade, for the days the path goes up.</p>
           </div>
-          <div class="card">
+          <div class="card" style="--hue: #5b8cff" data-reveal>
             <div class="glyph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 14l3 3 5-7"/></svg></div>
             <h3 data-i18n="features.connect.title">Saved to Garmin Connect</h3>
             <p data-i18n="features.connect.text">Steps, lap steps and steps per distance are recorded with your activity, so you can look back later.</p>
           </div>
-          <div class="card">
+          <div class="card" style="--hue: #ff8a2a" data-reveal>
             <div class="glyph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="8"/><path d="M12 8v4M12 16h.01"/></svg></div>
             <h3 data-i18n="features.icons.title">Icons your way</h3>
             <p data-i18n="features.icons.text">Show icons only on the lower rows like Walker, everywhere, only where there's room, or not at all.</p>
@@ -152,7 +196,7 @@
 
     <section id="price" class="tight">
       <div class="wrap">
-        <div class="price">
+        <div class="price" data-reveal>
           <picture>
             <source type="image/webp" srcset="assets/img/summit-1000.webp 1000w, assets/img/summit-2000.webp 2000w" sizes="100vw">
             <img src="assets/img/summit-2000.webp" alt="" loading="lazy">
@@ -173,7 +217,7 @@
 
     <section id="faq">
       <div class="wrap">
-        <div class="section-head">
+        <div class="section-head" data-reveal>
           <div class="eyebrow" data-i18n="faq.eyebrow">Questions</div>
           <h2 data-i18n="faq.title">Good to know.</h2>
         </div>

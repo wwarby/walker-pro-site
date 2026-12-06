@@ -42,3 +42,38 @@ export function defaultSettings(catalogue) {
 }
 
 export const ready = initLanguage();
+
+// Phone menu: the header's menu button shows and hides the links
+const header = document.querySelector(".site-header");
+const menuButton = header?.querySelector(".menu-toggle");
+if (menuButton) {
+  const setOpen = (open) => {
+    header.classList.toggle("open", open);
+    menuButton.setAttribute("aria-expanded", String(open));
+  };
+  menuButton.addEventListener("click", () => setOpen(!header.classList.contains("open")));
+  header.querySelector(".nav").addEventListener("click", (event) => {
+    if (event.target.closest("a")) setOpen(false);
+  });
+  addEventListener("keydown", (event) => {
+    if (event.key === "Escape") setOpen(false);
+  });
+  matchMedia("(min-width: 761px)").addEventListener("change", () => setOpen(false));
+}
+
+// Blocks marked data-reveal fade in as they scroll into view (only those below the fold when the page opens,
+// so nothing visible blinks, and nothing is hidden if this script doesn't run)
+if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  const observer = new IntersectionObserver((entries) => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      entry.target.classList.add("seen");
+      observer.unobserve(entry.target);
+    }
+  }, { rootMargin: "0px 0px -6% 0px" });
+  for (const el of document.querySelectorAll("[data-reveal]")) {
+    if (el.getBoundingClientRect().top < innerHeight) continue;
+    el.classList.add("reveal");
+    observer.observe(el);
+  }
+}

@@ -87,7 +87,7 @@ graphSelect.addEventListener("change", () => {
 
 $("#intervals").innerHTML = catalogue.intervals
   .map(
-    (t) => `<div class="field-row"><label for="interval-${t.property}">${esc(t.name.replace(/^Interval walking: /, ""))}</label>
+    (t) => `<div class="field-row"><label for="interval-${t.property}">${esc(sentence(t.name.replace(/^Interval walking: /, "")))}</label>
       <input type="number" id="interval-${t.property}" min="${t.property === "intervalRounds" ? 0 : 1}" max="${t.max}" step="1" inputmode="numeric"></div>`,
   )
   .join("");
@@ -129,6 +129,11 @@ const GOAL_UNITS = {
 };
 const measureById = new Map(catalogue.progress.map((p) => [p.id, p]));
 const measureOptions = catalogue.progress.map((p) => `<option value="${p.id}">${esc(p.name)}</option>`).join("");
+
+// "brisk minutes" -> "Brisk minutes"
+function sentence(text) {
+  return text.charAt(0).toUpperCase() + text.slice(1);
+}
 
 function esc(text) {
   return String(text).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
@@ -185,7 +190,7 @@ $("#targets").innerHTML = catalogue.targets
   .map(
     (t) => `<div class="field-row"><label for="target-${t.property}">${esc(t.name)}</label>
       <input type="number" id="target-${t.property}" step="any" inputmode="decimal"
-        ${t.type === "coordinate" ? 'min="-180" max="180" placeholder="e.g. 53.38123"' : 'min="0" max="100000"'}></div>`,
+        ${t.type === "coordinate" ? `min="-180" max="180" placeholder="e.g. ${t.property === "waypointLon" ? "-1.47362" : "53.38123"}"` : 'min="0" max="100000"'}></div>`,
   )
   .join("");
 
@@ -246,16 +251,48 @@ function fillPicker(filter = "") {
     .join("") || `<p class="muted">No fields match.</p>`;
 }
 
-function openPicker(target) {
-  selected = target;
-  $("#picker-title").textContent = PLACES[target] || "Choose a field";
-  search.value = "";
-  fillPicker();
-  render();
-  picker.showModal();
-  if (matchMedia("(pointer: fine)").matches) search.focus();
-  picker.querySelector(".option.current")?.scrollIntoView({ block: "center" });
+// The positions on the current screen, top to bottom, for the picker's previous and next buttons
+function currentTargets() {
+  return slotTargets(effectiveLayout(catalogue, settings.layout, device.width));
 }
+
+// Shows which position the picker is choosing for: its name, its place in the list and a small copy of the screen
+function showPickerPlace() {
+  const targets = currentTargets();
+  $("#picker-title").textContent = PLACES[selected] || "Choose a field";
+  $("#picker-count").textContent = `Position ${targets.indexOf(selected) + 1} of ${targets.length}`;
+  const mini = $("#picker-mini");
+  mini.innerHTML = `<div class="watch${device.shape === "rectangle" ? " rectangle" : ""}">${renderWatch({
+    catalogue, width: device.width, height: device.height, shape: device.shape, metric: metric(), iconBase,
+    settings, interactive: true, selected, graph: device.premium ? settings.graph : 0,
+  })}</div>`;
+  mini.querySelectorAll(".hit").forEach((hit) => hit.setAttribute("tabindex", "-1"));
+}
+
+function choose(target, keepSearch = false) {
+  selected = target;
+  if (!keepSearch) search.value = "";
+  showPickerPlace();
+  fillPicker(search.value);
+  render();
+  const current = picker.querySelector(".option.current");
+  if (current) current.scrollIntoView({ block: "center" });
+  else $("#picker-groups").scrollTop = 0;
+}
+
+function openPicker(target) {
+  if (!picker.open) picker.showModal();
+  choose(target);
+  if (matchMedia("(pointer: fine)").matches) search.focus();
+}
+
+function step(by) {
+  const targets = currentTargets();
+  const i = targets.indexOf(selected);
+  choose(targets[(i + by + targets.length) % targets.length]);
+}
+$("#picker-prev").addEventListener("click", () => step(-1));
+$("#picker-next").addEventListener("click", () => step(1));
 
 function closePicker() {
   picker.close();
@@ -268,6 +305,8 @@ picker.addEventListener("close", () => {
 $("#picker-close").addEventListener("click", closePicker);
 picker.addEventListener("click", (event) => {
   if (event.target === picker) closePicker();
+  const spot = event.target.closest("#picker-mini .hit");
+  if (spot) choose(spot.dataset.target);
   const option = event.target.closest(".option");
   if (option) {
     settings[selected] = Number(option.dataset.id);
@@ -334,10 +373,10 @@ function renderSlots(layout) {
   $("#slots").innerHTML = slotTargets(layout)
     .map((target) => {
       const f = fieldsById.get(settings[target]);
-      return `<div class="field-row"><label>${PLACES[target] || target}</label>
-        <button type="button" class="slot-button${selected === target ? " selected" : ""}" data-target="${target}">
-          ${f ? `<img src="${iconBase}${iconFile(f)}" alt="" width="22" height="22">` : ""}
-          <span>${f ? f.name : "Nothing"}</span><span class="chev">›</span></button></div>`;
+      return `<button type="button" class="slot-button${selected === target ? " selected" : ""}" data-target="${target}">
+          ${f ? `<img src="${iconBase}${iconFile(f)}" alt="" width="26" height="26">` : `<span class="blank"></span>`}
+          <span class="text"><span class="place">${PLACES[target] || target}</span><span class="name">${f ? f.name : "Nothing"}</span></span>
+          <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>`;
     })
     .join("");
 }
@@ -496,8 +535,9 @@ $("#load").addEventListener("click", () => {
   syncBars();
   syncTargets();
   syncExtras();
-  $("#import-result").textContent = "Loaded. Your screen is shown on the left.";
+  $("#import-result").textContent = "Loaded. The watch now shows that screen.";
   render();
+  if (matchMedia("(max-width: 900px)").matches) watch.scrollIntoView({ behavior: "smooth", block: "center" });
 });
 
 // ---------- Everything ----------
@@ -513,6 +553,11 @@ function render() {
   $("#device-note").textContent = layout.id !== chosen.id
     ? `${chosen.name} needs a screen at least ${chosen.minWidth} pixels wide, so this watch shows ${layout.name}.`
     : `${device.width} × ${device.height} pixels${device.amoled ? ", AMOLED" : ""}.`;
+  // Name each position for screen readers: where it is and what it shows
+  watch.querySelectorAll(".hit").forEach((hit) => {
+    const f = fieldsById.get(settings[hit.dataset.target]);
+    hit.setAttribute("aria-label", `${PLACES[hit.dataset.target] || hit.dataset.target}: ${f ? f.name : "Nothing"}`);
+  });
   renderLayouts();
   renderSlots(layout);
   requestAnimationFrame(renderMap);
@@ -520,6 +565,9 @@ function render() {
   $("#quick-code").textContent = code();
   localStorage.setItem(STATE_KEY, JSON.stringify(settings));
 }
+
+// The longer panels start folded on phones, so the watch, its layouts and its fields come first
+if (matchMedia("(max-width: 900px)").matches) document.querySelectorAll("details.fold").forEach((d) => d.removeAttribute("open"));
 
 syncBars();
 syncTargets();
