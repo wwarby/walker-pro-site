@@ -5,7 +5,7 @@ import { formatValue, unitSuffix, iconFile } from "./fields.js";
 
 const TOP_SHARE = 0.128;
 const BOTTOM_SHARE = 0.138;
-const SHARES = { row: 0.17, large: 0.314, small: 0.25 };
+const SHARES = { row: 0.17, large: 0.314, small: 0.25, graph: 0.2 };
 const FONT = '"Roboto Condensed", "Roboto", "Arial Narrow", "Helvetica Neue", Arial, sans-serif';
 // Font size per pixel of cap height, roughly, for the stack above
 const EM_PER_CAP = 1.4;
@@ -43,6 +43,16 @@ const STEPPED_SAMPLE = {
 };
 const RING_TRACK = "#555555";
 
+// Graph band (source-premium/Graphs.mc): a made-up walk for each kind, with a gap where the reading dropped out
+const GRAPH_SAMPLES = {
+  1: [212, 218, 226, 240, 255, 262, 270, 288, 301, 315, 322, 336, 350, 371, 390, 402, 418, 431, 446, 458, 470, 482, 495, 510, 524, 536, 549, 560, 571, 582, null, 597, 604, 611, 620, 626, 631, 628, 622, 615, 606, 596, 588, 579, 571, 560, 552, 547, 541, 538, 532, 526, 521, 510, 498, 486, 471, 455, 441, 426],
+  2: [92, 98, 104, 110, 116, 121, 125, 128, 131, 134, 137, 140, 142, 145, 147, 149, 152, 155, 158, 160, 162, 159, 156, 152, 148, 145, 141, 138, 136, 134, null, 133, 135, 138, 141, 145, 149, 153, 157, 161, 165, 168, 171, 168, 163, 158, 152, 147, 142, 137, 133, 130, 127, 124, 121, 118, 116, 114, 112, 110],
+  3: [1016.2, 1016.1, 1016.1, 1016.0, 1015.9, 1015.9, 1015.8, 1015.6, 1015.5, 1015.4, 1015.2, 1015.1, 1014.9, 1014.8, 1014.6, 1014.5, 1014.3, 1014.1, 1013.9, 1013.8, 1013.6, 1013.5, 1013.3, 1013.1, 1012.9, 1012.8, 1012.6, 1012.5, 1012.3, 1012.2, null, 1011.9, 1011.8, 1011.6, 1011.5, 1011.4, 1011.2, 1011.1, 1011.0, 1010.9, 1010.8, 1010.6, 1010.5, 1010.4, 1010.3, 1010.2, 1010.1, 1010.0, 1009.9, 1009.8, 1009.7, 1009.6, 1009.5, 1009.5, 1009.4, 1009.3, 1009.2, 1009.2, 1009.1, 1009.0],
+};
+// Heart rate zone colours, as on the watch, for the zones of a typical walker's heart rate
+const ZONE_COLOURS = ["#555555", "#aaaaaa", "#00aaff", "#00aa00", "#ffaa00", "#ff0000"];
+const ZONE_LIMITS = [98, 117, 137, 156, 176];
+
 let measureContext = null;
 function textWidth(text, size, weight = 400) {
   if (!measureContext) measureContext = document.createElement("canvas").getContext("2d");
@@ -75,6 +85,7 @@ export function effectiveLayout(catalogue, layoutId, width) {
  *   iconBase    URL of the icon folder, ending in /
  *   interactive add hit areas with data-slot and data-target attributes
  *   selected    the target to highlight, e.g. "s3" or "t6"
+ *   graph       the graph shown above the bottom line (settings.graph), or 0 for none, as on watches without graphs
  */
 export function renderWatch(o) {
   const W = o.width;
@@ -125,12 +136,14 @@ export function renderWatch(o) {
   const topShare = many ? 0.11 : TOP_SHARE;
   const bottomShare = many ? 0.115 : BOTTOM_SHARE;
   const body = 1 - topShare - bottomShare;
-  const weights = layout.bands.reduce((sum, b) => sum + SHARES[b.kind], 0);
+  const graph = o.graph | 0;
+  const layoutBands = graph ? [...layout.bands, { kind: "graph", slots: [] }] : layout.bands;
+  const weights = layoutBands.reduce((sum, b) => sum + SHARES[b.kind], 0);
   // With an edge ring, everything is laid out inside it, as on a slightly smaller screen
   const top0 = edgeInset;
   const inner = H - edgeInset * 2;
   let y = top0 + inner * topShare;
-  const bands = layout.bands.map((b) => {
+  const bands = layoutBands.map((b) => {
     const top = Math.round(y);
     y += (inner * body * SHARES[b.kind]) / weights;
     return { ...b, top, bottom: Math.round(y) };
@@ -144,7 +157,7 @@ export function renderWatch(o) {
     parts.push(`<line x1="${cx - half}" y1="${ly}" x2="${cx + half}" y2="${ly}" stroke="${COLORS.divider}" stroke-width="${Math.max(1, W / 260)}"/>`);
   }
   for (const b of bands) {
-    if (b.kind !== "large") parts.push(`<line x1="${cx}" y1="${b.top}" x2="${cx}" y2="${b.bottom}" stroke="${COLORS.divider}" stroke-width="${Math.max(1, W / 260)}"/>`);
+    if (b.kind === "row" || b.kind === "small") parts.push(`<line x1="${cx}" y1="${b.top}" x2="${cx}" y2="${b.bottom}" stroke="${COLORS.divider}" stroke-width="${Math.max(1, W / 260)}"/>`);
   }
 
   // Progress bars along the top of the first small band and the top of the large band
@@ -256,6 +269,50 @@ export function renderWatch(o) {
     text(left + iconSpace, yc, size, str, "start");
   };
 
+  // The graph: a filled area under a bright line, ending in a dot, spanning the band's lower edge less a margin
+  const drawGraph = (b) => {
+    const values = GRAPH_SAMPLES[graph];
+    if (!values) return;
+    const h = b.bottom - b.top;
+    const pad = Math.max(2, Math.round(h * 0.12));
+    const half = halfChord(b.bottom - pad) - margin;
+    const left = cx - half;
+    const top = b.top + pad;
+    const bottom = b.bottom - pad;
+    const known = values.filter((v) => v != null);
+    let low = Math.min(...known);
+    let high = Math.max(...known);
+    const span = graph === 3 ? 3 : 30;
+    if (high - low < span) {
+      const middle = (high + low) / 2;
+      low = middle - span / 2;
+      high = middle + span / 2;
+    }
+    const step = (half * 2 - 1) / (values.length - 1);
+    const point = (v, i) => [left + i * step, bottom - ((v - low) * (bottom - top)) / (high - low)];
+    // On the watch the pressure line turns orange after a fall of 4 hPa in 3 hours; the preview shows it calm
+    const line = graph === 3 ? "#55aaff" : "#00ff00";
+    const fill = graph === 1 ? "#005500" : graph === 2 ? "#550000" : "#000055";
+    const pen = bottom - top > 60 ? 3 : 2;
+    // Each unbroken run of readings is one area and one line
+    const runs = [[]];
+    values.forEach((v, i) => (v == null ? runs.push([]) : runs[runs.length - 1].push([...point(v, i), v])));
+    let last = null;
+    for (const run of runs.filter((r) => r.length > 1)) {
+      const path = run.map(([x, y]) => `${x.toFixed(1)} ${y.toFixed(1)}`).join(" L");
+      parts.push(`<path d="M${run[0][0].toFixed(1)} ${bottom} L${path} L${run[run.length - 1][0].toFixed(1)} ${bottom}Z" fill="${fill}"/>`);
+      for (let i = 1; i < run.length; i++) {
+        const colour = graph === 2 ? ZONE_COLOURS[ZONE_LIMITS.filter((z) => run[i][2] >= z).length] : line;
+        parts.push(`<line x1="${run[i - 1][0].toFixed(1)}" y1="${run[i - 1][1].toFixed(1)}" x2="${run[i][0].toFixed(1)}" y2="${run[i][1].toFixed(1)}" stroke="${colour}" stroke-width="${pen}" stroke-linecap="round"/>`);
+      }
+      last = run[run.length - 1];
+    }
+    if (last) {
+      const colour = graph === 2 ? ZONE_COLOURS[ZONE_LIMITS.filter((z) => last[2] >= z).length] : line;
+      parts.push(`<circle cx="${last[0].toFixed(1)}" cy="${last[1].toFixed(1)}" r="${pen + 1}" fill="${colour}"/>`);
+    }
+  };
+
   // Top and bottom lines
   const topBand = inner * topShare;
   const topY = top0 + topBand / 2;
@@ -343,6 +400,8 @@ export function renderWatch(o) {
       hit(`s${b.slots[0]}`, outer, b.top, inner - outer, h);
       hit(`s${b.slots[1]}`, inner, b.top, W - inner * 2, h);
       hit(`s${b.slots[2]}`, W - inner, b.top, inner - outer, h);
+    } else if (b.kind === "graph") {
+      drawGraph(b);
     } else {
       const valueY = b.top + h * 0.27;
       const lowerY = b.top + h * 0.7;

@@ -61,6 +61,7 @@ deviceSelect.addEventListener("change", () => {
   device = devices.find((d) => d.id === deviceSelect.value);
   localStorage.setItem(DEVICE_KEY, device.id);
   syncBars();
+  syncExtras();
   render();
 });
 
@@ -73,6 +74,42 @@ for (const id of ["icons", "units", "paceAveraging", "hrAveraging", "showHrZone"
     settings[id] = id === "showHrZone" ? el.value === "1" : Number(el.value);
     render();
   });
+}
+
+// ---------- Graph and interval walking ----------
+
+const graphSelect = $("#graph");
+graphSelect.innerHTML = catalogue.graphs.map((g) => `<option value="${g.id}">${esc(g.name)}</option>`).join("");
+graphSelect.addEventListener("change", () => {
+  settings.graph = Number(graphSelect.value);
+  render();
+});
+
+$("#intervals").innerHTML = catalogue.intervals
+  .map(
+    (t) => `<div class="field-row"><label for="interval-${t.property}">${esc(t.name.replace(/^Interval walking: /, ""))}</label>
+      <input type="number" id="interval-${t.property}" min="${t.property === "intervalRounds" ? 0 : 1}" max="${t.max}" step="1" inputmode="numeric"></div>`,
+  )
+  .join("");
+
+for (const t of catalogue.intervals) {
+  $(`#interval-${t.property}`).addEventListener("input", (e) => {
+    const value = Math.round(Number(e.target.value));
+    const low = t.property === "intervalRounds" ? 0 : 1;
+    settings[t.property] = e.target.value !== "" && value >= low && value <= t.max ? value : t.default;
+    render();
+  });
+}
+
+// Shows the graph and interval settings, and says when the chosen watch can't use them
+function syncExtras() {
+  graphSelect.value = String(settings.graph | 0);
+  graphSelect.disabled = !device.premium;
+  $("#graph-note").textContent = device.premium
+    ? "A graph of your whole walk so far, just above the bottom line. It takes a little room from the other rows."
+    : "Graphs need a watch with more memory for data fields, so this watch won't show one.";
+  for (const t of catalogue.intervals) $(`#interval-${t.property}`).value = String(settings[t.property] ?? t.default);
+  $("#intervals-note").hidden = !!device.workout;
 }
 
 // ---------- Progress bars ----------
@@ -181,6 +218,7 @@ function metric() {
 // Why a field shows "--" on the chosen watch, or null when it works there
 function unavailable(f) {
   if (f?.needs === "weather" && !device.weather) return "Not on this watch: it's too old for phone weather";
+  if (f?.group === "Workout" && !device.weather) return "Not on this watch: it's too old to read workout steps";
   return null;
 }
 
@@ -442,6 +480,7 @@ $("#reset").addEventListener("click", () => {
   $("#showHrZone").value = settings.showHrZone ? "1" : "0";
   syncBars();
   syncTargets();
+  syncExtras();
   render();
   toast("Back to Walker's screen");
 });
@@ -456,6 +495,7 @@ $("#load").addEventListener("click", () => {
   $("#showHrZone").value = settings.showHrZone ? "1" : "0";
   syncBars();
   syncTargets();
+  syncExtras();
   $("#import-result").textContent = "Loaded. Your screen is shown on the left.";
   render();
 });
@@ -467,7 +507,7 @@ function render() {
   watch.className = `watch${device.shape === "rectangle" ? " rectangle" : ""}`;
   watch.innerHTML = renderWatch({
     catalogue, width: device.width, height: device.height, shape: device.shape, metric: metric(), iconBase,
-    settings, interactive: true, selected,
+    settings, interactive: true, selected, graph: device.premium ? settings.graph : 0,
   });
   const chosen = catalogue.layouts[settings.layout];
   $("#device-note").textContent = layout.id !== chosen.id
@@ -483,5 +523,6 @@ function render() {
 
 syncBars();
 syncTargets();
+syncExtras();
 render();
 if (linked) toast("Screen loaded from your link");

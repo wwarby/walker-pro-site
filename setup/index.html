@@ -101,6 +101,9 @@
               <option value="0" data-i18n="setup.off">Off</option>
               <option value="1" data-i18n="setup.on">On</option>
             </select></div>
+          <div class="field-row"><label for="graph" data-i18n="setup.graph">Graph</label>
+            <select id="graph"></select></div>
+          <p class="muted" style="margin:6px 0 0;font-size:.9rem" id="graph-note">A graph of your whole walk so far, just above the bottom line. It takes a little room from the other rows.</p>
         </section>
 
         <section class="panel" aria-labelledby="bars-title">
@@ -116,8 +119,15 @@
           <div id="targets"></div>
         </section>
 
+        <section class="panel" aria-labelledby="intervals-title">
+          <h2 id="intervals-title"><span class="num">7</span><span data-i18n="setup.intervals">Interval walking</span></h2>
+          <p class="muted" style="margin:0 0 6px;font-size:.9rem" data-i18n="setup.intervalsIntro">Alternate brisk and easy walking. When you start the timer, Walker Pro loads the workout and your watch tells you when to change pace. Use the workout step fields to see where you are.</p>
+          <div id="intervals"></div>
+          <p class="muted" style="margin:10px 0 0;font-size:.9rem" id="intervals-note" hidden data-i18n="setup.intervalsNote">This watch is too old to load workouts from a data field, so it won't use these.</p>
+        </section>
+
         <section class="panel" aria-labelledby="code-title" id="code-panel">
-          <h2 id="code-title"><span class="num">7</span><span data-i18n="setup.code">Your setup code</span></h2>
+          <h2 id="code-title"><span class="num">8</span><span data-i18n="setup.code">Your setup code</span></h2>
           <div class="code-box" id="code" aria-live="polite"></div>
           <div class="code-actions">
             <button class="button primary small" id="copy" type="button" data-i18n="setup.copy">Copy code</button>

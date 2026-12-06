@@ -28,7 +28,10 @@ if (!reduceMotion) {
 }
 
 // Field gallery, grouped. Phone weather is starred: a few of the oldest watches can't show it.
-const NEEDS = { weather: "Not on the oldest watches (fēnix 5X, D2 Delta, Descent Mk1)" };
+const NEEDS = {
+  weather: "Not on the oldest watches (fēnix 5X, D2 Delta, Descent Mk1)",
+  solar: "Only on watches with a solar lens",
+};
 const groups = new Map();
 for (const field of catalogue.fields) {
   if (!groups.has(field.group)) groups.set(field.group, []);
@@ -38,7 +41,7 @@ document.querySelector("#field-groups").innerHTML = [...groups]
   .map(([group, fields]) => `<div class="field-group"><h3>${group}</h3><div class="field-grid">${fields
     .map((f) => `<div class="field-chip"><img src="${iconBase}${iconFile(f)}" alt="" width="26" height="26" loading="lazy">${f.name}${NEEDS[f.needs] ? `<sup title="${NEEDS[f.needs]}">*</sup>` : ""}</div>`)
     .join("")}</div></div>`)
-  .join("") + `<p class="muted field-note">* Phone weather isn't available on the fēnix 5X, D2 Delta and Descent Mk1.</p>`;
+  .join("") + `<p class="muted field-note">* Phone weather isn't available on the fēnix 5X, D2 Delta and Descent Mk1. Solar intensity needs a watch with a solar lens.</p>`;
 document.querySelector("#fact-fields").textContent = catalogue.fields.length;
 
 // Layout gallery, each on the smallest screen that shows it in full
