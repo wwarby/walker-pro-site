@@ -439,7 +439,7 @@ $("#share").addEventListener("click", () => copy(`${location.origin}${location.p
 $("#reset").addEventListener("click", () => {
   settings = defaultSettings(catalogue);
   for (const id of ["icons", "units", "paceAveraging", "hrAveraging"]) $(`#${id}`).value = String(settings[id]);
-  $("#showHrZone").value = "0";
+  $("#showHrZone").value = settings.showHrZone ? "1" : "0";
   syncBars();
   syncTargets();
   render();
