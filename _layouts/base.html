@@ -18,7 +18,8 @@ layout: null
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  {% include lang-detect.html %}
+  {%- comment -%} Not on the 404 page: GitHub Pages serves the English one for every missing path, so a redirect would loop {%- endcomment %}
+  {% unless page.key == "404" %}{% include lang-detect.html %}{% endunless %}
   <title>{{ page_title }}</title>
   <meta name="description" content="{{ page_desc }}">
   <meta name="robots" content="{% if page.noindex %}noindex{% else %}index, follow, max-image-preview:large{% endif %}">

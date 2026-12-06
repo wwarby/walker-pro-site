@@ -769,7 +769,8 @@ button.link:hover { color: #fff; }
 /* Slot map: on wide screens the watch sits between two columns of fields, each joined to its position by a line.
    composer.js turns it on (.map-on) only when every label fits beside the watch at full width and the columns fit
    in the height; .map-tight packs the labels closer first. Otherwise the fields stay in the list on the right. */
-.slot-map { position: relative; }
+.slot-map { position: relative; direction: ltr; } /* composer.js places labels and lines by physical side */
+[dir="rtl"] .map-button .place { unicode-bidi: plaintext; }
 .map-side, .map-lines { display: none; }
 @media (min-width: 1240px) {
   .composer .preview { container-type: inline-size; --map-gap: clamp(24px, 2.6vw, 64px); --map-col: 220px; }
@@ -791,6 +792,7 @@ button.link:hover { color: #fff; }
     border: 1px solid transparent; background: var(--card-fill) padding-box, var(--card-edge) border-box;
     border-radius: 11px; padding: 5px 11px 6px; font: inherit; transition: border-color 0.12s ease, box-shadow 0.12s ease; }
   .map-side.left .map-button { text-align: right; }
+  .map-side.right .map-button { text-align: left; }
   .map-button .place { color: var(--muted); font-size: 0.66rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; }
   .map-button .name { display: flex; align-items: center; gap: 7px; font-size: 0.86rem; font-weight: 600; line-height: 1.25; }
   .map-button .name img { flex: none; }

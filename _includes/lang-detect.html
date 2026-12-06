@@ -14,7 +14,9 @@
     var langs = {{ codes | jsonify }}, slugs = {{ slugs | jsonify }};
     var here = "{{ lang.code }}", suffix = "{{ page.path_suffix }}";
     if (/bot|crawl|spider|slurp|preview|facebookexternalhit|embedly|lighthouse/i.test(navigator.userAgent)) return;
-    var saved = localStorage.getItem('lang');
+    // Storage can be blocked (some privacy settings): carry on without it
+    function stored(key) { try { return localStorage.getItem(key); } catch (e) { return null; } }
+    var saved = stored('lang');
     if (saved && saved === here) return;
     function go(target) {
       if (!target || target === here || langs.indexOf(target) < 0) return false;
@@ -24,7 +26,7 @@
     }
     if (saved && langs.indexOf(saved) >= 0) { go(saved); return; }
     if (here !== "en") return;
-    var auto = localStorage.getItem('lang-auto');
+    var auto = stored('lang-auto');
     if (auto && langs.indexOf(auto) >= 0) { go(auto); return; }
     function pick(tag) {
       tag = String(tag || '').toLowerCase().replace('_', '-');
@@ -49,6 +51,7 @@
     }
     // Countries with several big languages (Switzerland, Belgium, Canada, India...) are left to the browser
     var country = {
+      US: 'en', GB: 'en', IE: 'en', AU: 'en', NZ: 'en',
       AE: 'ar', SA: 'ar', EG: 'ar', MA: 'ar', DZ: 'ar', JO: 'ar', KW: 'ar', QA: 'ar', OM: 'ar', BH: 'ar', IQ: 'ar', LB: 'ar', TN: 'ar', LY: 'ar',
       BG: 'bg', CZ: 'cs', DK: 'da', DE: 'de', AT: 'de', LI: 'de', NL: 'nl', EE: 'et', FI: 'fi', FR: 'fr', MC: 'fr', LU: 'fr',
       GR: 'el', CY: 'el', IL: 'he', HR: 'hr', HU: 'hu', ID: 'id', IT: 'it', SM: 'it', JP: 'ja', KR: 'ko', LV: 'lv', LT: 'lt',
