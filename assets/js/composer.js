@@ -2,6 +2,7 @@ import { loadCatalogue, loadDevices, defaultSettings, iconBase, ready } from "./
 import { renderWatch, effectiveLayout } from "./watch.js";
 import { formatValue, iconFile } from "./fields.js";
 import { encode, decode } from "./setupcode.js";
+import { codeLink, qrSvg } from "./handoff.js";
 
 const [catalogue, devices] = await Promise.all([loadCatalogue(), loadDevices(), ready]);
 const fieldsById = new Map(catalogue.fields.map((f) => [f.id, f]));
@@ -598,7 +599,33 @@ async function copy(text, message) {
 
 $("#copy").addEventListener("click", () => copy(code(), "Code copied"));
 $("#quick-copy").addEventListener("click", () => copy(code(), "Code copied"));
-$("#share").addEventListener("click", () => copy(`${location.origin}${location.pathname}?code=${code()}`, "Link copied"));
+$("#copy-link").addEventListener("click", () => copy(codeLink(code(), device.id), "Link copied"));
+// The phone's own share sheet, where there is one (send the link by message or email, or AirDrop it)
+if (navigator.share) {
+  $("#share").hidden = false;
+  $("#share").addEventListener("click", () => {
+    navigator.share({ title: "My Walker Pro setup code", text: "Open this on your phone to put my Walker Pro screen on my watch.", url: codeLink(code(), device.id) }).catch(() => {});
+  });
+}
+
+// On a computer, the bar under the watch jumps to the QR code
+$("#quick-send").addEventListener("click", () => {
+  const box = $("#send-phone");
+  box.scrollIntoView({ block: "center", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  box.classList.remove("flash");
+  void box.offsetWidth;
+  box.classList.add("flash");
+});
+
+// The QR code and the phone button follow the code; the QR is only redrawn when the code changes
+let qrFor = "";
+function renderHandoff(current) {
+  const link = codeLink(current, device.id);
+  $("#quick-next").href = link;
+  if (qrFor === link) return;
+  qrFor = link;
+  $("#qr").innerHTML = qrSvg(link, "QR code: opens your setup code on your phone");
+}
 $("#reset").addEventListener("click", () => {
   settings = defaultSettings(catalogue);
   for (const id of ["icons", "units", "paceAveraging", "hrAveraging"]) $(`#${id}`).value = String(settings[id]);
@@ -653,8 +680,10 @@ function render() {
   renderLooks();
   renderSlots(layout);
   requestAnimationFrame(renderMap);
-  $("#code").textContent = code();
-  $("#quick-code").textContent = code();
+  const current = code();
+  $("#code").textContent = current;
+  $("#quick-code").textContent = current;
+  renderHandoff(current);
   localStorage.setItem(STATE_KEY, JSON.stringify(settings));
 }
 

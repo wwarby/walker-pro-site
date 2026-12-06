@@ -342,6 +342,7 @@ section .eyebrow::before, .page-head .eyebrow::before { content: ""; width: 6px;
 }
 .steps strong { display: block; line-height: 1.35; margin-top: 5px; }
 .steps span { color: var(--muted); }
+.steps span strong { display: inline; margin: 0; color: var(--soft); }
 @media (max-width: 900px) { .pitch-watch { max-width: 340px; } }
 
 /* Price */
@@ -485,10 +486,24 @@ details.panel:not([open]) > summary:hover { background: rgba(255, 255, 255, 0.02
 .toast { position: fixed; left: 50%; bottom: calc(28px + env(safe-area-inset-bottom)); transform: translateX(-50%) translateY(30px); opacity: 0; background: #fff; color: #000; padding: 11px 20px; border-radius: 999px; font-weight: 700; transition: 0.2s ease; pointer-events: none; z-index: 99; box-shadow: 0 20px 40px -10px #000; }
 .toast.show { opacity: 1; transform: translateX(-50%); }
 
-.quick-code { display: flex; gap: 10px; align-items: center; margin: 20px auto 0; max-width: 440px; background: #050608; border: 1px solid var(--line-2); border-radius: 999px; padding: 6px 6px 6px 18px; }
+.quick-code { display: flex; gap: 10px; align-items: center; margin: 20px auto 0; max-width: 520px; background: #050608; border: 1px solid var(--line-2); border-radius: 999px; padding: 6px 6px 6px 18px; }
 .quick-code code { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--accent-2); font: 600 0.9rem ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
 .quick-code .text { flex: 1; min-width: 0; display: grid; }
 .quick-code .label { display: none; }
+#quick-next { display: none; }
+@media (max-width: 899px) { #quick-copy, #quick-send { display: none; } #quick-next { display: inline-flex; } }
+.quick-code #quick-send { flex: none; }
+.send-phone.flash { animation: flash 1.2s ease; }
+@keyframes flash { 0%, 100% { box-shadow: none; } 30% { box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 55%, transparent); } }
+
+/* Send the code to a phone: a QR code beside a few words */
+.send-phone { display: grid; grid-template-columns: 148px minmax(0, 1fr); gap: 18px; align-items: center; margin-top: 18px; padding: 16px; border-radius: 16px; border: 1px solid var(--line-2); background: rgba(255, 255, 255, 0.03); }
+.send-phone .qr svg { display: block; width: 100%; height: auto; border-radius: 10px; }
+.send-phone h3 { margin: 0 0 6px; font-size: 1rem; }
+.send-phone p { margin: 0 0 6px; color: var(--soft); font-size: 0.9rem; }
+.send-phone p.muted { color: var(--muted); margin: 0; }
+.apply-steps { margin-top: 24px; }
+@media (max-width: 899px) and (pointer: coarse) { .send-phone { display: none; } }
 
 /* Progress bars: one block per bar, a measure and a goal */
 .bar-block { padding: 6px 0; border-top: 1px solid rgba(255, 255, 255, 0.06); }
@@ -724,3 +739,30 @@ dialog.picker[open] { display: flex; flex-direction: column; animation: pop 0.18
 .watch-pick .pick-result { margin: 10px 0 0; color: var(--muted); font-size: 0.92rem; }
 .watch-pick .pick-result:empty { display: none; }
 .watch-pick[hidden], .faq.menus details[hidden] { display: none; }
+
+/* Code page: opened on a phone from the setup page's QR code or link */
+.code-page { max-width: 760px; padding-bottom: 80px; }
+.code-hero { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 32px; align-items: center; padding: 48px 0 24px; }
+.code-hero h1 { font-size: clamp(1.9rem, 5vw, 2.6rem); margin: 0 0 10px; }
+.code-hero .lede { color: var(--soft); font-size: 1.08rem; margin: 0; }
+.code-hero .eyebrow { padding: 6px 12px 6px 10px; border-radius: 999px; font-size: 0.76rem; letter-spacing: 0.12em; margin-bottom: 14px;
+  background: color-mix(in srgb, var(--accent) 10%, transparent); border: 1px solid color-mix(in srgb, var(--accent) 28%, transparent); }
+.code-watch-wrap .watch { width: 100%; }
+.code-card { padding: 18px; border-radius: 20px; border: 1px solid var(--line-2); background: linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.02)); box-shadow: var(--glow); }
+.code-card[hidden], .code-missing[hidden] { display: none; }
+.copy-big { width: 100%; justify-content: center; gap: 10px; margin-top: 14px; min-height: 56px; font-size: 1.1rem; }
+.copy-big svg { width: 22px; height: 22px; }
+.copy-big.done { background: linear-gradient(135deg, #7ee2a0, #2fbf4a); }
+.copied { margin: 10px 0 0; text-align: center; font-weight: 700; color: var(--soft); }
+.copied:empty { display: none; }
+.code-next { font-size: 1.3rem; margin: 40px 0 18px; }
+.code-steps { gap: 22px; }
+.code-steps span { display: block; margin-top: 3px; }
+.code-steps .get-app { font-size: 0.9rem; margin-top: 6px; }
+.code-other { margin-top: 8px; }
+.code-edit { margin: 28px 0 0; }
+@media (max-width: 620px) {
+  .code-hero { grid-template-columns: 1fr; gap: 20px; padding: 28px 0 18px; text-align: center; }
+  .code-watch-wrap { width: min(200px, 60vw); margin: 0 auto; }
+  .code-edit .button { width: 100%; justify-content: center; }
+}

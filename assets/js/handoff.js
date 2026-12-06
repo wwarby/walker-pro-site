@@ -1,0 +1,38 @@
+// Getting a setup code from the computer it was made on to the phone that applies it: a link to the code page,
+// which carries the code in the part of the address after "#" (never sent to any server), and a QR code of it.
+import qrcode from "./vendor/qrcode.mjs";
+
+const codePage = new URL("../../code/", import.meta.url);
+
+// The code page's address for a code, with the watch it was made for so the page can draw the same screen
+export function codeLink(code, deviceId) {
+  const params = new URLSearchParams({ c: code });
+  if (deviceId) params.set("w", deviceId);
+  return `${codePage.href}#${params}`;
+}
+
+// Reads a code page address: { code, deviceId }, from "#c=...&w=..." or a bare "#CODE"
+export function readLink(hash = location.hash) {
+  const raw = hash.replace(/^#/, "");
+  if (!raw) return { code: "", deviceId: "" };
+  if (!raw.includes("=")) return { code: decodeURIComponent(raw), deviceId: "" };
+  const params = new URLSearchParams(raw);
+  return { code: params.get("c") || "", deviceId: params.get("w") || "" };
+}
+
+// An SVG QR code: dark modules on white with the standard quiet zone, so any phone camera reads it
+export function qrSvg(text, label) {
+  const qr = qrcode(0, "M");
+  qr.addData(text);
+  qr.make();
+  const n = qr.getModuleCount();
+  const quiet = 4;
+  let path = "";
+  for (let y = 0; y < n; y++) {
+    for (let x = 0; x < n; x++) {
+      if (qr.isDark(y, x)) path += `M${x + quiet} ${y + quiet}h1v1h-1z`;
+    }
+  }
+  const size = n + quiet * 2;
+  return `<svg viewBox="0 0 ${size} ${size}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${label}" shape-rendering="crispEdges"><rect width="${size}" height="${size}" fill="#fff"/><path d="${path}" fill="#000"/></svg>`;
+}

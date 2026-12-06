@@ -9,11 +9,13 @@ Plain HTML, CSS and JavaScript modules, served by GitHub Pages from `main`. No b
 | --- | --- |
 | `index.html` | Home page |
 | `setup/` | Setup page (the composer): pick a watch, a layout and every field, then copy the code |
-| `help/` | Installing, adding the field to an activity, applying a code |
+| `help/` | Installing, adding the field to an activity (menu steps for every watch, from Garmin's manuals), applying a code |
+| `code/` | Opened on a phone from the setup page's QR code or link: the code after `#c=`, a Copy button and the steps to apply it. The code never leaves the browser |
 | `assets/js/watch.js` | Draws a Walker Pro screen as SVG, following the app's layout rules |
 | `assets/js/setupcode.js` | Setup code encoder and decoder. Must match `scripts/setup_code.py` in the app repo |
 | `assets/data/`, `assets/icons/` | Field catalogue, watch list and field icons, exported from the app repo |
 | `assets/i18n/` | Translations. `en.json` is generated; other languages are added once English is final |
+| `assets/js/vendor/qrcode.mjs` | QR code generator by Kazuhiko Arase, MIT licence, unchanged from npm `qrcode-generator` 2.0.4 |
 | `assets/fonts/` | Plus Jakarta Sans (variable, Latin and Latin Extended), self-hosted, SIL Open Font License |
 
 ## Updating from the app
