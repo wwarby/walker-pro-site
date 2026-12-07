@@ -106,7 +106,7 @@ function renderGraphs() {
   $("#graphs").innerHTML = catalogue.graphs
     .map((g) => {
       const svg = renderWatch({
-        catalogue, width: device.width, height: device.height, shape: device.shape, metric: metric(), iconBase,
+        catalogue, width: device.width, height: device.height, shape: device.shape, scaledLabels: device.scaledLabels, metric: metric(), iconBase,
         settings, graph: g.id,
       });
       const name = GRAPH_NAMES[g.id] ?? catalogueName("graph", g);
@@ -218,7 +218,7 @@ function renderLooks() {
   $("#looks").innerHTML = LOOKS.map((look, i) => {
     if (look.round && !round) return "";
     const svg = renderWatch({
-      catalogue, width: device.width, height: device.height, shape: device.shape, metric: metric(), iconBase,
+      catalogue, width: device.width, height: device.height, shape: device.shape, scaledLabels: device.scaledLabels, metric: metric(), iconBase,
       settings: { ...settings, ...look.set }, graph: device.premium ? settings.graph : 0,
     });
     const on = Object.entries(look.set).every(([k, v]) => (settings[k] | 0) === v || (k.startsWith("ring") && !round && v === 0));
@@ -507,7 +507,7 @@ function renderLayouts() {
       // A layout this watch can't show is drawn on the smallest round screen that can
       const size = fits ? device : { width: l.minWidth, height: l.minWidth, shape: "round" };
       const svg = renderWatch({
-        catalogue, width: size.width, height: size.height, shape: size.shape, metric: metric(), iconBase,
+        catalogue, width: size.width, height: size.height, shape: size.shape, scaledLabels: fits ? device.scaledLabels : undefined, metric: metric(), iconBase,
         settings: { ...settings, layout: l.id },
       });
       const count = l.bands.reduce((n, b) => n + b.slots.length, 0);
@@ -786,7 +786,7 @@ function render() {
   watch.className = `watch${device.shape === "rectangle" ? " rectangle" : ""}`;
   shownNow = {};
   watch.innerHTML = renderWatch({
-    catalogue, width: device.width, height: device.height, shape: device.shape, metric: metric(), iconBase,
+    catalogue, width: device.width, height: device.height, shape: device.shape, scaledLabels: device.scaledLabels, metric: metric(), iconBase,
     settings, interactive: true, selected, graph: device.premium ? settings.graph : 0, shown: shownNow,
   });
   const chosen = catalogue.layouts[settings.layout];

@@ -123,6 +123,7 @@ function pick(tries, strict, width, smaller, room, iconSpace, labelSpace, bothSp
  *   battery     the battery charge to show on the bottom line, 75 if left out
  *   graph       the graph shown above the bottom line (settings.graph), or 0 for none, as on watches without graphs
  *   shown       an object to fill with what each slot shows beside its value on this screen: { 3: 2, ... } by slot
+ *   scaledLabels  whether the watch draws labels below its smallest font (devices.json); by screen width if left out
  */
 export function renderWatch(o) {
   const W = o.width;
@@ -141,9 +142,11 @@ export function renderWatch(o) {
   const strict = cat.showStrict ?? 4;
   const shown = o.shown || {};
   const spacing = margin / 2 + 1;
-  // Every label is in the watch's smallest font (Theme.LABEL_FONT, FONT_XTINY), which the watches size at about 4.6%
-  // of the screen and never below 13 pixels
-  const labelSize = Math.max(13, W * 0.046);
+  // Every label is in the watch's smallest font (FONT_XTINY, about 4.6% of the screen and never below 13 pixels), scaled
+  // to 75% on watches that can (o.scaledLabels: 360 pixels and wider, Connect IQ 5.1), but no smaller than 15 pixels
+  // (Theme.labelFont)
+  const xtiny = Math.max(13, W * 0.046);
+  const labelSize = (o.scaledLabels ?? W >= 360) ? Math.min(xtiny, Math.max(15, xtiny * 0.75)) : xtiny;
   // An icon beside a large-band label is scaled down to the label's size (WalkerProView.labelIconHeight)
   const labelIcon = Math.round(Math.min(W * (round ? 0.065 : 0.055), labelSize * 1.05));
   const layout = effectiveLayout(cat, st.layout, W);
