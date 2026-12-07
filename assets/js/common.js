@@ -40,6 +40,7 @@ export function defaultSettings(catalogue) {
     showHrZone: true,
     units: 0,
     icons: 0,
+    labels: 0,
     ...Object.fromEntries((catalogue.targets || []).map((t) => [t.property, t.default])),
     graph: 0,
     ...Object.fromEntries((catalogue.intervals || []).map((t) => [t.property, t.default])),

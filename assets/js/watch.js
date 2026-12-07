@@ -21,7 +21,8 @@ function textOn(hex) {
   const l = 0.2126 * r + 0.7152 * g + 0.0722 * b;
   return (l + 0.05) / 0.05 >= 1.05 / (l + 0.05) ? "#000000" : "#ffffff";
 }
-const COLORS = { text: "#ffffff", grey: "#8a8a8a", divider: "#9a9a9a", progress: "#29d65f", label: "#ffffff" };
+// label: the large band's labels; faint: the labels beside values in the rows and lower bands (Theme.LABEL)
+const COLORS = { text: "#ffffff", grey: "#8a8a8a", divider: "#9a9a9a", progress: "#29d65f", label: "#ffffff", faint: "#aaaaaa" };
 
 // Progress measures: a sample fill for the preview, and the watch's colour for each (source/Progress.mc)
 const PROGRESS_SAMPLE = {
@@ -87,10 +88,33 @@ export function effectiveLayout(catalogue, layoutId, width) {
   return catalogue.layouts[id];
 }
 
+// What a slot shows beside its value (catalogue.show ids: 0 Auto, 1 icon, 2 label, 3 both). The "labels" setting
+// holds 2 bits per slot, slot 1 lowest, as on the watch (SettingsManager.show)
+export function slotChoice(settings, slot) {
+  return ((settings.labels | 0) >>> (2 * (slot - 1))) & 3;
+}
+
+export function withSlotChoice(settings, slot, choice) {
+  const shift = 2 * (slot - 1);
+  return (((settings.labels | 0) & ~(3 << shift)) | ((choice & 3) << shift)) >>> 0;
+}
+
+// The first of tries (catalogue.showTries) that leaves the value room, as the watch's WalkerProView.pick: 1 icon,
+// 2 label, 3 both, 0 neither. width is the value at its own size and smaller one font size down (about 20%): a try
+// marked strict keeps the value's size, any other may drop it to make room.
+function pick(tries, strict, width, smaller, room, iconSpace, labelSpace, bothSpace) {
+  for (const t of tries) {
+    const want = t & 3;
+    const space = want === 3 ? bothSpace : want === 1 ? iconSpace : want === 2 ? labelSpace : 0;
+    if ((t & strict ? width : smaller) <= room - space) return want;
+  }
+  return 0;
+}
+
 /**
  * options:
  *   catalogue   the catalogue JSON
- *   settings    { layout, top, bottom, progress, progress2, ring, ring2, icons, units, showHrZone, s1..s13, t6..t9 }
+ *   settings    { layout, top, bottom, progress, progress2, ring, ring2, labels, units, showHrZone, s1..s13, t6..t9 }
  *   width, height, shape ("round" or "rectangle")
  *   metric      true for km/m
  *   iconBase    URL of the icon folder, ending in /
@@ -98,6 +122,7 @@ export function effectiveLayout(catalogue, layoutId, width) {
  *   selected    the target to highlight, e.g. "s3" or "t6"
  *   battery     the battery charge to show on the bottom line, 75 if left out
  *   graph       the graph shown above the bottom line (settings.graph), or 0 for none, as on watches without graphs
+ *   shown       an object to fill with what each slot shows beside its value on this screen: { 3: 2, ... } by slot
  */
 export function renderWatch(o) {
   const W = o.width;
@@ -111,7 +136,13 @@ export function renderWatch(o) {
   const byId = new Map(cat.fields.map((f) => [f.id, f]));
   const st = o.settings;
   const metric = o.metric !== false;
-  const iconMode = st.icons | 0;
+  // What to try beside each slot's value, for its choice and its kind of place (row, large, small, badge)
+  const tries = (place, slot) => (cat.showTries ? cat.showTries[place][slotChoice(st, slot)] : []);
+  const strict = cat.showStrict ?? 4;
+  const shown = o.shown || {};
+  const spacing = margin / 2 + 1;
+  // Labels beside values are in the watch's smallest font
+  const labelSize = Math.max(10, W * 0.05);
   const layout = effectiveLayout(cat, st.layout, W);
   const iconSize = Math.round(W * (round ? 0.11 : 0.085));
   const smallIcon = Math.round(W * (round ? 0.065 : 0.055));
@@ -261,24 +292,33 @@ export function renderWatch(o) {
     }
   }
 
-  // One line of value + units, with an optional small icon, centred or either side of the centre line
-  const inline = (id, x, yc, cap, maxWidth, anchor, allowIcon) => {
+  // One line of value + units, with an optional small icon and faint label on its outer side, centred or either side
+  // of the centre line. Returns what it showed beside the value (0 for nothing).
+  const inline = (id, x, yc, cap, maxWidth, anchor, tryList = []) => {
     const f = field(id);
-    if (!f) return;
+    if (!f) return 0;
     const str = value(f) + suffix(f);
     let size = cap * EM_PER_CAP;
-    let icon = allowIcon && iconMode !== 3 && f.key !== "CLOCK" ? iconFile(f) : null;
-    let iconSpace = icon ? smallIcon + margin / 2 : 0;
-    // "Where there's room": the value may shrink by about one font size (20%) to make room for its icon
-    if (icon && iconMode !== 2 && fit(str, size, maxWidth - iconSpace) < 0.8 * fit(str, size, maxWidth)) {
-      icon = null;
-      iconSpace = 0;
-    }
-    size = fit(str, size, maxWidth - iconSpace);
+    const own = fit(str, size, maxWidth);
+    const width = textWidth(str, own);
+    const icon = iconFile(f);
+    const iconSpace = icon ? smallIcon + spacing : Infinity;
+    const labelSpace = f.label ? textWidth(f.label, labelSize, 500) + spacing : Infinity;
+    const want = pick(tryList, strict, width, width * 0.8, maxWidth, iconSpace, labelSpace, iconSpace + labelSpace);
+    const space = (want & 1 ? iconSpace : 0) + (want & 2 ? labelSpace : 0);
+    size = fit(str, size, maxWidth - space);
     const w = textWidth(str, size);
-    const left = anchor === "end" ? x - w - iconSpace : anchor === "start" ? x : x - (w + iconSpace) / 2;
-    if (icon) image(icon, left, yc - smallIcon / 2, smallIcon);
-    text(left + iconSpace, yc, size, str, "start");
+    const left = anchor === "end" ? x - w : anchor === "start" ? x : x - w / 2;
+    text(left, yc, size, str, "start");
+    // Outwards from the value: the icon, then the label
+    const out = anchor === "end" ? -1 : 1;
+    let edge = anchor === "end" ? left : left + w;
+    if (want & 1) {
+      image(icon, out < 0 ? edge - iconSpace : edge + spacing, yc - smallIcon / 2, smallIcon);
+      edge += out * iconSpace;
+    }
+    if (want & 2) text(edge + out * labelSpace, yc, labelSize, f.label, out < 0 ? "start" : "end", COLORS.faint, 500);
+    return want;
   };
 
   // The graph: a filled area under a bright line, ending in a dot, spanning the band's lower edge less a margin
@@ -328,7 +368,7 @@ export function renderWatch(o) {
   // Top and bottom lines
   const topBand = inner * topShare;
   const topY = top0 + topBand / 2;
-  inline(st.top, cx, topY, topBand * 0.42, halfChord(topY - topBand * 0.2) * 2 - margin * 2, "middle", false);
+  inline(st.top, cx, topY, topBand * 0.42, halfChord(topY - topBand * 0.2) * 2 - margin * 2, "middle");
   hit("top", cx - W * 0.22, 0, W * 0.44, topBand, "Top line");
 
   for (const b of bands) {
@@ -337,8 +377,8 @@ export function renderWatch(o) {
       const yc = (b.top + b.bottom) / 2;
       const cap = h * 0.4;
       const width = halfChord(farEdge(yc, cap)) - (gap + margin) / 2 - gap / 2;
-      inline(st[`s${b.slots[0]}`], cx - gap, yc, cap, width, "end", iconMode !== 0);
-      inline(st[`s${b.slots[1]}`], cx + gap, yc, cap, width, "start", iconMode !== 0);
+      shown[b.slots[0]] = inline(st[`s${b.slots[0]}`], cx - gap, yc, cap, width, "end", tries("row", b.slots[0]));
+      shown[b.slots[1]] = inline(st[`s${b.slots[1]}`], cx + gap, yc, cap, width, "start", tries("row", b.slots[1]));
       hit(`s${b.slots[0]}`, cx - width - gap, b.top, width + gap, h);
       hit(`s${b.slots[1]}`, cx, b.top, width + gap, h);
     } else if (b.kind === "large") {
@@ -371,32 +411,46 @@ export function renderWatch(o) {
       const labelLeft = cx - halfChord(farEdge(labelY, labelCap)) + margin / 2;
       const labelRight = cx - margin / 2 - (centre ? W * 0.0625 : 0);
       const labelIcon = Math.round(W * (round ? 0.065 : 0.055));
-      // With icons on everywhere, the icon sits beside the label; the label shrinks to make room, then the
-      // icon goes, and a label too long for any room is left out (as on the watch)
+      // The label, its icon, or both (the first of the slot's tries that fits): the label shrinks to make room for the
+      // icon, then the icon goes, and a label too long for any room is left out (as on the watch)
       outerFields.forEach((f, i) => {
         if (!f) return;
+        const slot = b.slots[i === 0 ? 0 : 2];
         const x = i === 0 ? columnX : W - columnX;
         const room = labelRight - labelLeft;
-        let icon = (iconMode === 1 || iconMode === 2) && iconFile(f);
-        if (icon && !(labelY - labelIcon / 2 >= b.top && labelY + labelIcon / 2 <= valueY - valueCap * 0.55)) icon = null;
-        let iconSpace = icon ? labelIcon + margin / 2 : 0;
-        let sizeNow = fit(f.label, labelSize, room - iconSpace, 500);
-        if (icon && sizeNow < labelSize * 0.6) {
-          icon = null;
-          iconSpace = 0;
-          sizeNow = fit(f.label, labelSize, room, 500);
+        const icon = iconFile(f) && labelY - labelIcon / 2 >= b.top && labelY + labelIcon / 2 <= valueY - valueCap * 0.55 ? iconFile(f) : null;
+        const iconSpace = icon ? labelIcon + margin / 2 : Infinity;
+        const labelSpace = textWidth(f.label, fit(f.label, labelSize, room, 500), 500);
+        const want = pick(tries("large", slot), strict, 0, 0, room, iconSpace, labelSpace, iconSpace + labelSpace);
+        shown[slot] = want;
+        let useIcon = want & 1 ? icon : null;
+        let iconRoom = useIcon ? iconSpace : 0;
+        const label = want & 2 ? f.label : "";
+        let sizeNow = fit(label, labelSize, room - iconRoom, 500);
+        if (useIcon && label && sizeNow < labelSize * 0.6) {
+          useIcon = null;
+          iconRoom = 0;
+          sizeNow = fit(label, labelSize, room, 500);
         }
-        const width = textWidth(f.label, sizeNow, 500);
-        if (iconSpace + width <= room) {
-          const total = iconSpace + width;
+        const width = label ? textWidth(label, sizeNow, 500) : 0;
+        if (iconRoom + width <= room && (useIcon || width)) {
+          const total = width ? iconRoom + width : labelIcon;
           let left = Math.min(Math.max(columnX - total / 2, labelLeft), labelRight - total);
           if (i === 1) left = W - left - total;
-          if (icon) image(icon, left, labelY - labelIcon / 2, labelIcon);
-          text(left + iconSpace, labelY, sizeNow, f.label, "start", COLORS.label, 500);
+          if (useIcon) image(useIcon, left, labelY - labelIcon / 2, labelIcon);
+          if (width) text(left + iconRoom, labelY, sizeNow, label, "start", COLORS.label, 500);
         }
         text(x, valueY, size, value(f), "middle");
       });
-      if (centre) {
+      // The centre badge shows its icon, or its label in the icon's place if that's the choice and it fits the
+      // eighth of the screen the outer labels leave it
+      const badgeWant = centre ? pick(tries("badge", b.slots[1]), strict, 0, 0, Math.min(W / 8 - margin, badgeHalf * 2 + margin),
+        0, textWidth(centre.label, labelSize, 500), Infinity) : 0;
+      if (centre) shown[b.slots[1]] = badgeWant;
+      if (centre && badgeWant === 2) {
+        text(cx, labelY, labelSize, centre.label, "middle", COLORS.faint, 500);
+        text(cx, valueY, fit(badgeText, badgeSize, badgeHalf * 2 + margin), badgeText, "middle");
+      } else if (centre) {
         if (centre.key === "HEART_RATE") {
           // The watch draws a red heart here, with the zone inside when that option is on
           // Smaller than the field icons, as on the watch (7.5% of the screen, 10.5% with the zone inside)
@@ -440,11 +494,26 @@ export function renderWatch(o) {
         const upper = value(f);
         const lower = second ? value(second) : "";
         let size = (single ? h * 0.4 : h * 0.31) * EM_PER_CAP;
-        let width = narrow;
-        let icon = iconMode !== 3 ? iconFile(f) : null;
-        if (icon && iconMode === 1 && (fit(upper, size, narrow) < 0.8 * fit(upper, size, wide) || (lower && fit(lower, size, narrow) < 0.8 * fit(lower, size, wide)))) icon = null;
-        if (!icon) width = wide;
-        if (icon) image(icon, left ? iconX : W - iconX - iconSize, iconY - iconSize / 2, iconSize);
+        // The values' own size is the one that fits beside the big icon; what goes at the outer edge is the first of
+        // the slot's tries that leaves them room
+        const longest = textWidth(upper, size) >= textWidth(lower, size) ? upper : lower;
+        const own = textWidth(longest, fit(longest, size, narrow));
+        const icon = iconFile(f);
+        const labelWidth = f.label ? textWidth(f.label, labelSize, 500) : Infinity;
+        const iconSpace = icon ? iconSize + margin / 2 : Infinity;
+        const labelSpace = labelWidth + margin / 2;
+        const bothSpace = icon ? smallIcon + spacing + labelSpace : Infinity;
+        const want = pick(tries("small", slot), strict, own, own * 0.8, wide, iconSpace, labelSpace, bothSpace);
+        shown[slot] = want;
+        const width = wide - (want === 1 ? iconSpace : want === 2 ? labelSpace : want === 3 ? bothSpace : 0);
+        let edge = left ? iconX : W - iconX;
+        const inward = left ? 1 : -1;
+        if (want === 1) image(icon, left ? iconX : W - iconX - iconSize, iconY - iconSize / 2, iconSize);
+        if (want === 3) {
+          image(icon, left ? edge : edge - smallIcon, iconY - smallIcon / 2, smallIcon);
+          edge += inward * (smallIcon + spacing);
+        }
+        if (want >= 2) text(edge, iconY, labelSize, f.label, left ? "start" : "end", COLORS.faint, 500);
         if (single) {
           text(x, iconY, fit(upper, size, width), upper, anchor);
         } else {
@@ -471,7 +540,7 @@ export function renderWatch(o) {
     const label = `${Math.round(level)}%`;
     text(bx + bw * 0.46, bottomY + 0.5, fit("100%", bh * 0.86, bw * 0.8, 600), label, "middle", textOn(fill), 600);
   } else {
-    inline(st.bottom, cx, bottomY, bottomBand * 0.36, halfChord(bottomY + bottomBand * 0.2) * 2 - margin * 2, "middle", false);
+    inline(st.bottom, cx, bottomY, bottomBand * 0.36, halfChord(bottomY + bottomBand * 0.2) * 2 - margin * 2, "middle");
   }
   hit("bottom", cx - W * 0.22, bottomTop, W * 0.44, bottomBand, "Bottom line");
 

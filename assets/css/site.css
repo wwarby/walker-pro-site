@@ -697,6 +697,20 @@ dialog.picker[open] { display: flex; flex-direction: column; animation: pop 0.18
   background: rgba(255, 255, 255, 0.05); border: 1px solid var(--line); color: var(--text); -webkit-tap-highlight-color: transparent; }
 .icon-button:hover { border-color: var(--line-2); background: rgba(255, 255, 255, 0.09); }
 .icon-button svg { width: 18px; height: 18px; }
+/* What shows beside the value at this position: a small segmented switch under the picker's title */
+.show-switch { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.show-switch[hidden], .show-note[hidden], .show-switch button[hidden] { display: none; }
+.show-label { color: var(--muted); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
+.show-switch .segments { display: inline-flex; gap: 2px; padding: 2px; border: 1px solid var(--line); border-radius: 999px; background: rgba(255, 255, 255, 0.03); }
+.show-switch button {
+  font: inherit; font-size: 0.8rem; font-weight: 650; color: var(--muted); background: none; border: 0; border-radius: 999px;
+  padding: 4px 11px; min-height: 28px; cursor: pointer; transition: background 0.15s ease, color 0.15s ease; -webkit-tap-highlight-color: transparent;
+}
+@media (hover: hover) { .show-switch button:hover { color: var(--text); } }
+.show-switch button:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.show-switch button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }
+.show-switch button.auto-pick { color: var(--text); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 55%, transparent); }
+.show-note { margin: -4px 0 0; color: var(--muted); font-size: 0.8rem; line-height: 1.4; }
 .picker .groups { padding: 4px 16px 20px; overflow: auto; flex: 1; min-height: 0; overscroll-behavior: contain; }
 .picker h3 { color: var(--muted); font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase; margin: 18px 0 8px; }
 .picker .options { display: grid; grid-template-columns: 1fr; gap: 6px; }

@@ -1,5 +1,5 @@
 import { loadCatalogue, loadDevices, defaultSettings, iconBase, ready } from "./common.js";
-import { renderWatch, effectiveLayout } from "./watch.js";
+import { renderWatch, effectiveLayout, slotChoice, withSlotChoice } from "./watch.js";
 import { formatValue, iconFile } from "./fields.js";
 import { encode, decode } from "./setupcode.js";
 import { codeLink, qrSvg } from "./handoff.js";
@@ -75,7 +75,7 @@ deviceSelect.addEventListener("change", () => {
 
 // ---------- Options ----------
 
-for (const id of ["icons", "units", "paceAveraging", "hrAveraging", "showHrZone"]) {
+for (const id of ["units", "paceAveraging", "hrAveraging", "showHrZone"]) {
   const el = $(`#${id}`);
   el.value = String(id === "showHrZone" ? (settings.showHrZone ? 1 : 0) : settings[id]);
   el.addEventListener("change", () => {
@@ -410,6 +410,58 @@ function step(by) {
 $("#picker-prev").addEventListener("click", () => step(-1));
 $("#picker-next").addEventListener("click", () => step(1));
 
+// ---------- What shows beside the value: Auto, icon, label or both, for the position the picker is on ----------
+
+const showSwitch = $("#show-switch");
+const showNote = $("#show-note");
+const SHOW_NOTES = {
+  0: t("setup.showFits0", "There isn't room here for an icon or a name."),
+  1: t("setup.showFits1", "There isn't room here for that, so the watch shows the icon."),
+  2: t("setup.showFits2", "There isn't room here for that, so the watch shows the name."),
+  3: t("setup.showFits3", "There isn't room here for that, so the watch shows both."),
+};
+let shownNow = {};
+
+// The body slot a picker position belongs to (the second line of a lower row shares its slot), or 0 for the top
+// and bottom lines, which show no icon or label
+function slotOf(target) {
+  const match = /^[st](\d+)$/.exec(target || "");
+  return match ? Number(match[1]) : 0;
+}
+
+// The centre of a large band shows its icon or its label in the icon's place, never both
+function isBadge(layout, slot) {
+  return layout.bands.some((b) => b.kind === "large" && b.slots.length === 3 && b.slots[1] === slot);
+}
+
+function renderShowSwitch(layout) {
+  const slot = picker.open ? slotOf(selected) : 0;
+  showSwitch.hidden = !slot;
+  showNote.hidden = true;
+  if (!slot) return;
+  const choice = slotChoice(settings, slot);
+  const shown = shownNow[slot];
+  for (const button of showSwitch.querySelectorAll("button")) {
+    const value = Number(button.dataset.choice);
+    button.setAttribute("aria-pressed", String(value === choice));
+    // In Auto, what Auto picked on this screen is marked softly
+    button.classList.toggle("auto-pick", choice === 0 && value !== 0 && value === shown);
+    button.hidden = value === 3 && isBadge(layout, slot);
+  }
+  if (choice !== 0 && shown !== undefined && shown !== choice) {
+    showNote.textContent = SHOW_NOTES[shown];
+    showNote.hidden = false;
+  }
+}
+
+showSwitch.addEventListener("click", (event) => {
+  const button = event.target.closest("button[data-choice]");
+  const slot = slotOf(selected);
+  if (!button || !slot) return;
+  settings.labels = withSlotChoice(settings, slot, Number(button.dataset.choice));
+  render();
+});
+
 function closePicker() {
   picker.close();
 }
@@ -695,7 +747,7 @@ function renderHandoff(current) {
 }
 $("#reset").addEventListener("click", () => {
   settings = defaultSettings(catalogue);
-  for (const id of ["icons", "units", "paceAveraging", "hrAveraging"]) $(`#${id}`).value = String(settings[id]);
+  for (const id of ["units", "paceAveraging", "hrAveraging"]) $(`#${id}`).value = String(settings[id]);
   $("#showHrZone").value = settings.showHrZone ? "1" : "0";
   syncBars();
   syncTargets();
@@ -710,7 +762,7 @@ $("#load").addEventListener("click", () => {
     return;
   }
   settings = { ...defaultSettings(catalogue), ...loaded };
-  for (const id of ["icons", "units", "paceAveraging", "hrAveraging"]) $(`#${id}`).value = String(settings[id]);
+  for (const id of ["units", "paceAveraging", "hrAveraging"]) $(`#${id}`).value = String(settings[id]);
   $("#showHrZone").value = settings.showHrZone ? "1" : "0";
   syncBars();
   syncTargets();
@@ -730,9 +782,10 @@ function graphName() {
 function render() {
   const layout = effectiveLayout(catalogue, settings.layout, device.width);
   watch.className = `watch${device.shape === "rectangle" ? " rectangle" : ""}`;
+  shownNow = {};
   watch.innerHTML = renderWatch({
     catalogue, width: device.width, height: device.height, shape: device.shape, metric: metric(), iconBase,
-    settings, interactive: true, selected, graph: device.premium ? settings.graph : 0,
+    settings, interactive: true, selected, graph: device.premium ? settings.graph : 0, shown: shownNow,
   });
   const chosen = catalogue.layouts[settings.layout];
   $("#device-note").textContent = layout.id !== chosen.id
@@ -752,6 +805,7 @@ function render() {
   renderGraphs();
   renderLooks();
   renderSlots(layout);
+  renderShowSwitch(layout);
   requestAnimationFrame(renderMap);
   const current = code();
   $("#code").textContent = current;
