@@ -92,9 +92,13 @@ Then redeploy the Worker (see Usage analytics), which bundles the field catalogu
 
 ## Languages
 
-The site is in every language the watch app is: English at `/`, the others under `/de/`, `/fr/`, `/zh-hans/` and so
+The site is in the Connect IQ Store's languages (one Portuguese, Brazilian): English at `/`, the others under `/de/`, `/fr/`, `/zh-hans/` and so
 on. Each page carries a canonical link, `hreflang` links to every language plus `x-default`, and a translated title
 and description; `sitemap.xml` lists every page in every language.
+The watch app also speaks Arabic, Bulgarian, Estonian, Latvian, Lithuanian, Romanian, Turkish, Ukrainian and
+Vietnamese, which the site left out in December 2026 (William's decision: those languages bring almost no buyers, and
+the store can't show a listing in them). `404.html` sends their old addresses to the English page. Don't add a
+language without sales data that shows it earns.
 
 - **Changing English text:** edit `_data/i18n/en.yml` (page text) or the `t("key", "English")` call in the script,
   then run `python3 scripts/i18n.py`. It copies script and catalogue text into `en.yml`, makes any missing language

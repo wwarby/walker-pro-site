@@ -7,6 +7,13 @@ noindex: true
 permalink: /404.html
 ---
 {%- include i18n.html -%}
+<script>
+  // The site dropped these languages in December 2026: send their old addresses to the English page
+  (function () {
+    var m = /^\/(ar|bg|et|lv|lt|ro|tr|uk|vi)(\/.*)?$/.exec(location.pathname);
+    if (m) location.replace((m[2] || '/') + location.search + location.hash);
+  })();
+</script>
   <main id="main" class="wrap page-head">
     <h1>{% include t.html k="404.title" %}</h1>
     <p>{% include t.html k="404.text" %}</p>
