@@ -1,0 +1,2 @@
+{%- comment -%} The same, escaped for an HTML attribute: alt="{% include ta.html k="home.photoAlt" %}" {%- endcomment -%}
+{{- t[include.k] | default: en[include.k] | escape -}}

@@ -1,0 +1,221 @@
+---
+layout: base
+---
+{%- include i18n.html -%}
+  <main id="main">
+    <section class="hero">
+      <div class="wrap">
+        <div>
+          <div class="eyebrow">{% include t.html k="hero.eyebrow" %}</div>
+          <h1>{% include t.html k="hero.title" %}</h1>
+          <p class="lede">{% include t.html k="hero.lede" %}</p>
+          <div class="cta-row">
+            <a class="button primary" href="setup/">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+              <span>{% include t.html k="hero.setup" %}</span>
+            </a>
+            <a class="button ghost" href="#price">{% include t.html k="hero.get" %}</a>
+          </div>
+          <ul class="facts">
+            <li><strong id="fact-fields">103</strong><span>{% include t.html k="facts.fields" %}</span></li>
+            <li><strong>5</strong><span>{% include t.html k="facts.layouts" %}</span></li>
+            <li><strong id="fact-watches">98</strong><span>{% include t.html k="facts.watches" %}</span></li>
+            <li><strong>$1.99</strong><span>{% include t.html k="facts.price" %}</span></li>
+          </ul>
+        </div>
+        <div class="hero-visual">
+          <picture>
+            <source type="image/webp" srcset="/assets/img/hero-ridge-700.webp 700w, /assets/img/hero-ridge-1200.webp 1200w" sizes="(max-width: 900px) 92vw, 540px">
+            <img src="/assets/img/hero-ridge-1200.jpg" alt="{% include ta.html k="home.photoAlt" %}" width="1200" height="1500" fetchpriority="high">
+          </picture>
+          <div class="watch-case" aria-hidden="true">
+            <div class="watch" id="hero-watch"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <aside class="wrap launch-note" data-until="2027-02-28" hidden aria-labelledby="launch-title">
+      <div class="launch-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 4 6v6c0 5 3.4 8.6 8 10 4.6-1.4 8-5 8-10V6l-8-4Z"/><path d="m9 12 2 2 4-4"/></svg></div>
+      <div>
+        <h2 id="launch-title">{% include t.html k="launch.title" %}</h2>
+        <p>{% include t.html k="launch.text" %}</p>
+        <a class="launch-link" href="help/#contact">{% include t.html k="launch.link" %}</a>
+      </div>
+    </aside>
+
+    <section class="band" id="setup">
+      <div class="wrap split">
+        <div>
+          <div class="eyebrow">{% include t.html k="pitch.eyebrow" %}</div>
+          <h2>{% include t.html k="pitch.title" %}</h2>
+          <p class="muted">{% include t.html k="pitch.text" %}</p>
+          <ol class="steps">
+            <li><div><strong>{% include t.html k="pitch.step1" %}</strong><span>{% include t.html k="pitch.step1b" %}</span></div></li>
+            <li><div><strong>{% include t.html k="pitch.step2" %}</strong><span>{% include t.html k="pitch.step2b" %}</span></div></li>
+            <li><div><strong>{% include t.html k="pitch.step3" %}</strong><span>{% include t.html k="pitch.step3b" %}</span></div></li>
+          </ol>
+          <a class="button primary" href="setup/">{% include t.html k="pitch.cta" %}</a>
+        </div>
+        <div class="pitch-watch"><div class="watch" id="pitch-watch" aria-hidden="true"></div></div>
+      </div>
+    </section>
+
+    <section id="more">
+      <div class="wrap">
+        <div class="section-head" data-reveal>
+          <div class="eyebrow">{% include t.html k="show.eyebrow" %}</div>
+          <h2>{% include t.html k="show.title" %}</h2>
+          <p>{% include t.html k="show.text" %}</p>
+        </div>
+        <div class="showcase">
+          <article class="show-card" style="--hue: #ff3b3b" data-reveal>
+            <div class="watch" data-show="zones" aria-hidden="true"></div>
+            <div>
+              <h3>{% include t.html k="show.zones.title" %}</h3>
+              <p>{% include t.html k="show.zones.text" %}</p>
+            </div>
+          </article>
+          <article class="show-card" style="--hue: #2fd665" data-reveal>
+            <div class="watch" data-show="rings" aria-hidden="true"></div>
+            <div>
+              <h3>{% include t.html k="show.rings.title" %}</h3>
+              <p>{% include t.html k="show.rings.text" %}</p>
+            </div>
+          </article>
+          <article class="show-card" style="--hue: #00aaff" data-reveal>
+            <div class="watch" data-show="graph" aria-hidden="true"></div>
+            <div>
+              <h3>{% include t.html k="show.graph.title" %}</h3>
+              <p>{% include t.html k="show.graph.text" %}</p>
+              <span class="tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M10 3v4M14 3v4M10 17v4M14 17v4M3 10h4M3 14h4M17 10h4M17 14h4"/></svg><span>{% include t.html k="show.graph.tag" %}</span></span>
+            </div>
+          </article>
+          <article class="show-card" style="--hue: #ffaa00" data-reveal>
+            <div class="watch" data-show="intervals" aria-hidden="true"></div>
+            <div>
+              <h3>{% include t.html k="show.intervals.title" %}</h3>
+              <p>{% include t.html k="show.intervals.text" %}</p>
+            </div>
+          </article>
+        </div>
+        <p class="showcase-cta" data-reveal><a class="button" href="setup/#extras-panel">{% include t.html k="show.cta" %}</a></p>
+      </div>
+    </section>
+
+    <section id="fields">
+      <div class="wrap">
+        <div class="section-head" data-reveal>
+          <div class="eyebrow">{% include t.html k="fields.eyebrow" %}</div>
+          <h2>{% include t.html k="fields.title" %}</h2>
+          <p>{% include t.html k="fields.text" %}</p>
+        </div>
+        <div class="field-groups" id="field-groups"></div>
+      </div>
+    </section>
+
+    <section class="band" id="layouts">
+      <div class="wrap">
+        <div class="section-head" data-reveal>
+          <div class="eyebrow">{% include t.html k="layouts.eyebrow" %}</div>
+          <h2>{% include t.html k="layouts.title" %}</h2>
+          <p>{% include t.html k="layouts.text" %}</p>
+        </div>
+        <div class="layout-gallery" id="layout-gallery" tabindex="0" role="region" aria-label="{% include ta.html k="nav.layouts" %}"></div>
+        <p class="swipe-hint">{% include t.html k="layouts.swipe" %}</p>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <div class="section-head" data-reveal>
+          <div class="eyebrow">{% include t.html k="features.eyebrow" %}</div>
+          <h2>{% include t.html k="features.title" %}</h2>
+        </div>
+        <div class="cards">
+          <div class="card" style="--hue: #ffc061" data-reveal>
+            <div class="glyph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h10M4 17h6"/></svg></div>
+            <h3>{% include t.html k="features.fit.title" %}</h3>
+            <p>{% include t.html k="features.fit.text" %}</p>
+          </div>
+          <div class="card" style="--hue: #00aaff" data-reveal>
+            <div class="glyph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></div>
+            <h3>{% include t.html k="features.smooth.title" %}</h3>
+            <p>{% include t.html k="features.smooth.text" %}</p>
+          </div>
+          <div class="card" style="--hue: #ff3b3b" data-reveal>
+            <div class="glyph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 21s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.6-7 10-7 10z"/></svg></div>
+            <h3>{% include t.html k="features.zones.title" %}</h3>
+            <p>{% include t.html k="features.zones.text" %}</p>
+          </div>
+          <div class="card" style="--hue: #2fd665" data-reveal>
+            <div class="glyph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20l6-10 4 6 3-4 5 8z"/></svg></div>
+            <h3>{% include t.html k="features.climb.title" %}</h3>
+            <p>{% include t.html k="features.climb.text" %}</p>
+          </div>
+          <div class="card" style="--hue: #5b8cff" data-reveal>
+            <div class="glyph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 14l3 3 5-7"/></svg></div>
+            <h3>{% include t.html k="features.connect.title" %}</h3>
+            <p>{% include t.html k="features.connect.text" %}</p>
+          </div>
+          <div class="card" style="--hue: #ff8a2a" data-reveal>
+            <div class="glyph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="8"/><path d="M12 8v4M12 16h.01"/></svg></div>
+            <h3>{% include t.html k="features.icons.title" %}</h3>
+            <p>{% include t.html k="features.icons.text" %}</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="price" class="tight">
+      <div class="wrap">
+        <div class="price" data-reveal>
+          <picture>
+            <source type="image/webp" srcset="/assets/img/summit-1000.webp 1000w, /assets/img/summit-2000.webp 2000w" sizes="100vw">
+            <img src="/assets/img/summit-2000.webp" alt="" loading="lazy">
+          </picture>
+          <div class="eyebrow">{% include t.html k="price.eyebrow" %}</div>
+          <h2>{% include t.html k="price.title" %}</h2>
+          <div class="amount">$1.99 <small>{% include t.html k="price.once" %}</small></div>
+          <ul>
+            <li>{% include t.html k="price.p1" %}</li>
+            <li>{% include t.html k="price.p2" %}</li>
+            <li>{% include t.html k="price.p3" %}</li>
+          </ul>
+          <a class="button primary" id="store-link" href="https://apps.garmin.com/">{% include t.html k="price.cta" %}</a>
+          <p class="muted" style="margin-top:18px">{% include t.html k="price.walker" %}</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="wrap">
+        <div class="section-head" data-reveal>
+          <div class="eyebrow">{% include t.html k="faq.eyebrow" %}</div>
+          <h2>{% include t.html k="faq.title" %}</h2>
+        </div>
+        <div class="faq">
+          <details>
+            <summary>{% include t.html k="faq.q1" %}</summary>
+            <p>{% include t.html k="faq.a1" %}</p>
+          </details>
+          <details>
+            <summary>{% include t.html k="faq.q2" %}</summary>
+            <p>{% include t.html k="faq.a2" %}</p>
+          </details>
+          <details>
+            <summary>{% include t.html k="faq.q3" %}</summary>
+            <p>{% include t.html k="faq.a3" %}</p>
+          </details>
+          <details>
+            <summary>{% include t.html k="faq.q4" %}</summary>
+            <p>{% include t.html k="faq.a4" %}</p>
+          </details>
+          <details>
+            <summary>{% include t.html k="faq.q5" %}</summary>
+            <p>{% include t.html k="faq.a5" %}</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>

@@ -1,0 +1,84 @@
+{%- comment -%}
+  Sends a visitor to their language. A language picked in the menu is kept (localStorage "lang") and always
+  wins. Otherwise, on the English pages only: the language of the country Cloudflare places the visitor in (by IP
+  address), else the first of their browser's languages the site has (an English one first means stay), else
+  English. That first guess is kept too ("lang-auto"), so the lookup happens once. Search engines and link
+  previews are never redirected: they find every language through the hreflang links.
+{%- endcomment -%}
+{%- assign codes = langs | map: "code" -%}
+{%- assign slugs = langs | map: "slug" -%}
+<script>
+(function () {
+  var html = document.documentElement;
+  try {
+    var langs = {{ codes | jsonify }}, slugs = {{ slugs | jsonify }};
+    var here = "{{ lang.code }}", suffix = "{{ page.path_suffix }}";
+    if (/bot|crawl|spider|slurp|preview|facebookexternalhit|embedly|lighthouse/i.test(navigator.userAgent)) return;
+    // Storage can be blocked (some privacy settings): carry on without it
+    function stored(key) { try { return localStorage.getItem(key); } catch (e) { return null; } }
+    var saved = stored('lang');
+    if (saved && saved === here) return;
+    function go(target) {
+      if (!target || target === here || langs.indexOf(target) < 0) return false;
+      var slug = slugs[langs.indexOf(target)];
+      location.replace((slug ? '/' + slug : '') + '/' + suffix + location.search + location.hash);
+      return true;
+    }
+    if (saved && langs.indexOf(saved) >= 0) { go(saved); return; }
+    if (here !== "en") return;
+    var auto = stored('lang-auto');
+    if (auto && langs.indexOf(auto) >= 0) { go(auto); return; }
+    function pick(tag) {
+      tag = String(tag || '').toLowerCase().replace('_', '-');
+      var p = tag.split('-'), base = p[0];
+      var alias = {
+        'zh-cn': 'zh-Hans', 'zh-sg': 'zh-Hans', 'zh-hans': 'zh-Hans', 'zh-my': 'zh-Hans',
+        'zh-tw': 'zh-Hant', 'zh-hant': 'zh-Hant', 'zh-hk': 'zh-Hant', 'zh-mo': 'zh-Hant',
+        'nb': 'no', 'nn': 'no', 'no': 'no', 'iw': 'he', 'in': 'id'
+      };
+      var want = alias[tag] || alias[base];
+      if (!want) want = base === 'zh' ? (/hant|tw|hk|mo/.test(tag) ? 'zh-Hant' : 'zh-Hans') : base;
+      return langs.indexOf(want) >= 0 ? want : null;
+    }
+    function fromBrowser() {
+      var prefs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language];
+      for (var i = 0; i < prefs.length; i++) {
+        if (/^en\b/i.test(prefs[i])) return null;
+        var found = pick(prefs[i]);
+        if (found) return found;
+      }
+      return null;
+    }
+    // Countries with several big languages (Switzerland, Belgium, Canada, India...) are left to the browser
+    var country = {
+      US: 'en', GB: 'en', IE: 'en', AU: 'en', NZ: 'en',
+      AE: 'ar', SA: 'ar', EG: 'ar', MA: 'ar', DZ: 'ar', JO: 'ar', KW: 'ar', QA: 'ar', OM: 'ar', BH: 'ar', IQ: 'ar', LB: 'ar', TN: 'ar', LY: 'ar',
+      BG: 'bg', CZ: 'cs', DK: 'da', DE: 'de', AT: 'de', LI: 'de', NL: 'nl', EE: 'et', FI: 'fi', FR: 'fr', MC: 'fr', LU: 'fr',
+      GR: 'el', CY: 'el', IL: 'he', HR: 'hr', HU: 'hu', ID: 'id', IT: 'it', SM: 'it', JP: 'ja', KR: 'ko', LV: 'lv', LT: 'lt',
+      NO: 'no', PL: 'pl', PT: 'pt', BR: 'pt', AO: 'pt', MZ: 'pt', RO: 'ro', MD: 'ro', RU: 'ru', BY: 'ru', KZ: 'ru', SK: 'sk',
+      SI: 'sl', ES: 'es', MX: 'es', AR: 'es', CO: 'es', CL: 'es', PE: 'es', VE: 'es', EC: 'es', GT: 'es', CU: 'es', BO: 'es',
+      DO: 'es', HN: 'es', PY: 'es', SV: 'es', NI: 'es', CR: 'es', PA: 'es', UY: 'es', SE: 'sv', TH: 'th', TR: 'tr', UA: 'uk',
+      VN: 'vi', CN: 'zh-Hans', SG: 'zh-Hans', TW: 'zh-Hant', HK: 'zh-Hant', MO: 'zh-Hant', MY: 'ms', BN: 'ms'
+    };
+    // Hidden for a moment rather than flashing English, never for more than 1.5 seconds
+    html.classList.add('lang-wait');
+    var settled = false;
+    function settle(target) {
+      if (settled) return;
+      settled = true;
+      try { localStorage.setItem('lang-auto', target || 'en'); } catch (e) { /* private mode */ }
+      if (!go(target)) html.classList.remove('lang-wait');
+    }
+    setTimeout(function () { settle(fromBrowser()); }, 1500);
+    // Cloudflare's trace answers any site with the visitor's country as loc=XX
+    fetch('https://www.cloudflare.com/cdn-cgi/trace', { cache: 'no-store' })
+      .then(function (r) { return r.text(); })
+      .then(function (text) {
+        var m = /^loc=([A-Z]{2})$/m.exec(text);
+        var c = m && country[m[1]];
+        settle(c && langs.indexOf(c) >= 0 ? c : fromBrowser());
+      })
+      .catch(function () { settle(fromBrowser()); });
+  } catch (e) { html.classList.remove('lang-wait'); }
+})();
+</script>

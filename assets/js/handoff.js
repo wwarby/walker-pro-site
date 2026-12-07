@@ -1,8 +1,10 @@
 // Getting a setup code from the computer it was made on to the phone that applies it: a link to the code page,
 // which carries the code in the part of the address after "#" (never sent to any server), and a QR code of it.
 import qrcode from "./vendor/qrcode.mjs";
+import { base } from "./i18n.js";
 
-const codePage = new URL("../../code/", import.meta.url);
+// In the page's own language: /code/ for English, /de/code/ for German
+const codePage = new URL(`${base}/code/`, location.origin);
 
 // The code page's address for a code, with the watch it was made for so the page can draw the same screen
 export function codeLink(code, deviceId) {

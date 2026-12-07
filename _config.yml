@@ -1,0 +1,21 @@
+# Walker Pro website, served by GitHub Pages at walker-pro.wwarby.com. GitHub Pages builds it with Jekyll on every
+# push to main: one copy of each page per language in _data/languages.yml, with the text from _data/i18n/<code>.yml.
+# Local preview:  bundle install && bundle exec jekyll serve   (or plain `jekyll serve`)
+
+url: https://walker-pro.wwarby.com
+default_lang: en
+
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - scripts
+  - scratch
+  - pr-screenshots
+  - contact-worker
+  - node_modules
+  - vendor
+
+defaults:
+  - scope: { path: "" }
+    values: { lang: en }

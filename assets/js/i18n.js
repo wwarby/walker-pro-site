@@ -1,105 +1,45 @@
-// Language for the site. English is written in the pages themselves; other languages live in
-// assets/i18n/<code>.json, keyed by the data-i18n attributes (generate the English file with
-// scripts/extract_strings.py). The language is, in order: the visitor's own choice, the language of the
-// country their IP address is in (from Cloudflare's trace endpoint), their browser's language, English.
+// Text for the scripts, in the page's language. Jekyll builds each page once per language (see
+// _layouts/base.html) and puts that language's strings in the page as JSON (#i18n); English pages carry none, and
+// the English written in each t(key, English) call is used. scripts/i18n.py copies those English strings into
+// _data/i18n/en.yml for translating, so write each one as a single double-quoted string.
 
-// Add a language here once its file exists in assets/i18n. Codes are BCP 47.
-export const LANGUAGES = [
-  { code: "en", name: "English" },
-];
+const root = document.documentElement;
+const data = document.getElementById("i18n");
+const strings = data ? JSON.parse(data.textContent) : {};
 
-// Countries to the app's languages (the Walker Pro watch app is translated into all of these)
-const COUNTRY_LANGUAGE = {
-  AE: "ar", SA: "ar", EG: "ar", MA: "ar", DZ: "ar", JO: "ar", KW: "ar", QA: "ar", OM: "ar", BH: "ar", IQ: "ar", LB: "ar", TN: "ar",
-  BG: "bg", CZ: "cs", DK: "da", DE: "de", AT: "de", LI: "de", NL: "nl", EE: "et", FI: "fi", FR: "fr", MC: "fr", LU: "fr",
-  GR: "el", CY: "el", IL: "he", HR: "hr", HU: "hu", ID: "id", IT: "it", SM: "it", JP: "ja", KR: "ko", LV: "lv", LT: "lt",
-  NO: "nb", PL: "pl", PT: "pt", BR: "pt", AO: "pt", MZ: "pt", RO: "ro", MD: "ro", RU: "ru", BY: "ru", KZ: "ru", SK: "sk",
-  SI: "sl", ES: "es", MX: "es", AR: "es", CO: "es", CL: "es", PE: "es", VE: "es", EC: "es", GT: "es", CU: "es", BO: "es",
-  DO: "es", HN: "es", PY: "es", SV: "es", NI: "es", CR: "es", PA: "es", UY: "es", SE: "sv", TH: "th", TR: "tr", UA: "uk",
-  VN: "vi", CN: "zh-Hans", SG: "zh-Hans", TW: "zh-Hant", HK: "zh-Hant", MO: "zh-Hant", MY: "ms",
-};
+// The page's language code (as in _data/languages.yml) and its address prefix: "" for English, "/de" for German
+export const language = root.dataset.lang || "en";
+export const base = root.dataset.base || "";
 
-const STORAGE_KEY = "walkerpro.lang";
-
-function available(code) {
-  if (!code) return null;
-  const exact = LANGUAGES.find((l) => l.code.toLowerCase() === code.toLowerCase());
-  if (exact) return exact.code;
-  const base = code.split("-")[0].toLowerCase();
-  const match = LANGUAGES.find((l) => l.code.split("-")[0].toLowerCase() === base);
-  return match ? match.code : null;
+// t(key, English, vars): {name} in the text is filled from vars
+export function t(key, english, vars) {
+  const text = strings[key] ?? english;
+  return vars ? text.replace(/\{(\w+)\}/g, (all, name) => (name in vars ? String(vars[name]) : all)) : text;
 }
 
-async function countryLanguage() {
-  try {
-    const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), 1500);
-    const response = await fetch("https://www.cloudflare.com/cdn-cgi/trace", { signal: controller.signal });
-    clearTimeout(timer);
-    const country = /^loc=(\w+)/m.exec(await response.text())?.[1];
-    return available(COUNTRY_LANGUAGE[country]);
-  } catch {
-    return null;
-  }
+// Names from the field catalogue (assets/data/catalogue.json)
+export function slug(text) {
+  return text.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+}
+export const fieldName = (f) => strings[`field.${f.key}`] ?? f.name;
+export const groupName = (group) => strings[`group.${slug(group)}`] ?? group;
+export const catalogueName = (kind, item) => strings[`${kind}.${item.key ?? item.property}`] ?? item.name;
+
+// Numbers written the local way (1.234,5 in German)
+export function number(value) {
+  return new Intl.NumberFormat(root.lang || "en").format(value);
 }
 
-export async function chooseLanguage() {
-  const saved = available(localStorage.getItem(STORAGE_KEY));
-  if (saved) return saved;
-  if (LANGUAGES.length > 1) {
-    const byCountry = await countryLanguage();
-    if (byCountry) return byCountry;
-  }
-  for (const code of navigator.languages || [navigator.language]) {
-    const match = available(code);
-    if (match) return match;
-  }
-  return "en";
-}
-
-let strings = {};
-
-export function t(key, fallback) {
-  return strings[key] ?? fallback;
-}
-
-export async function applyLanguage(code) {
-  document.documentElement.lang = code;
-  if (code === "en") {
-    strings = {};
-    return;
-  }
-  try {
-    strings = await (await fetch(new URL(`../i18n/${code}.json`, import.meta.url))).json();
-  } catch {
-    strings = {};
-    return;
-  }
-  document.querySelectorAll("[data-i18n]").forEach((el) => {
-    const value = strings[el.dataset.i18n];
-    if (value != null) el.innerHTML = value;
-  });
-  document.querySelectorAll("[data-i18n-attr]").forEach((el) => {
-    for (const pair of el.dataset.i18nAttr.split(";")) {
-      const [attr, key] = pair.split(":");
-      if (strings[key] != null) el.setAttribute(attr, strings[key]);
+// Language menus (header and footer): the choice is kept, so automatic detection never overrides it. The rest of
+// the address after the language (a code in #c=..., say) goes along.
+for (const menu of document.querySelectorAll("[data-lang-menu]")) {
+  menu.addEventListener("change", () => {
+    const option = menu.options[menu.selectedIndex];
+    try {
+      localStorage.setItem("lang", option.dataset.code);
+    } catch {
+      // Private mode: the choice lasts for this visit only
     }
+    location.href = menu.value + location.search + location.hash;
   });
-  if (["ar", "he"].includes(code.split("-")[0])) document.documentElement.dir = "rtl";
-}
-
-export async function initLanguage() {
-  const code = await chooseLanguage();
-  await applyLanguage(code);
-  const select = document.querySelector("#language");
-  if (select) {
-    select.innerHTML = LANGUAGES.map((l) => `<option value="${l.code}">${l.name}</option>`).join("");
-    select.value = code;
-    select.closest(".language")?.toggleAttribute("hidden", LANGUAGES.length < 2);
-    select.addEventListener("change", () => {
-      localStorage.setItem(STORAGE_KEY, select.value);
-      location.reload();
-    });
-  }
-  return code;
 }
