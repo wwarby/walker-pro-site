@@ -36,6 +36,11 @@ const fromLink = new URLSearchParams(location.search).get("code");
 const linked = fromLink ? decode(fromLink, catalogue.setupKeys) : null;
 if (linked) {
   settings = { ...settings, ...linked };
+  // The link's code is used once: from here on the saved state is the screen, so a reload, bookmark or restored tab
+  // keeps later edits instead of going back to the link's code
+  const address = new URL(location.href);
+  address.searchParams.delete("code");
+  history.replaceState(history.state, "", address);
 } else {
   try {
     const saved = JSON.parse(localStorage.getItem(STATE_KEY) || "null");

@@ -276,6 +276,9 @@ html:not([lang="en"]) .nav .button { white-space: nowrap; }
 .watch .watch-screen { position: relative; width: 100%; height: auto; border-radius: 50%; }
 .watch.rectangle, .watch.rectangle::before, .watch.rectangle .watch-screen { border-radius: 16%; }
 .watch.rectangle::before { border-radius: 14%; }
+/* Until a script draws the screen in, an empty bezel is only its padding: a flat ellipse. Keep its square space so
+   nothing moves, and show nothing until it is drawn */
+.watch:empty { aspect-ratio: 1; visibility: hidden; }
 
 /* Sections */
 section { padding: 112px 0; position: relative; }
@@ -560,6 +563,7 @@ details.panel:not([open]) > summary:hover { background: rgba(255, 255, 255, 0.02
 #quick-next { display: none; }
 @media (max-width: 899px) { #quick-copy, #quick-send { display: none; } #quick-next { display: inline-flex; } }
 .quick-code #quick-send { flex: none; }
+.quick-code:has(#quick-code:empty) { visibility: hidden; } /* no half-built code bar before the script fills it */
 .send-phone.flash { animation: flash 1.2s ease; }
 @keyframes flash { 0%, 100% { box-shadow: none; } 30% { box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 55%, transparent); } }
 
