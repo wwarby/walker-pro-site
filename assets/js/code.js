@@ -5,6 +5,7 @@ import { renderWatch } from "./watch.js";
 import { decode } from "./setupcode.js";
 import { readLink } from "./handoff.js";
 import { t } from "./i18n.js";
+import { logUse } from "./usage.js";
 
 const [catalogue, devices] = await Promise.all([loadCatalogue(), loadDevices(), ready]);
 const $ = (selector) => document.querySelector(selector);
@@ -30,10 +31,12 @@ function show() {
   $("#code").textContent = code;
   $("#edit").href = `../setup/?code=${encodeURIComponent(code)}`;
   if (deviceId && devices.some((d) => d.id === deviceId)) localStorage.setItem("walkerpro.device", deviceId);
+  logUse("open", code, deviceId);
 }
 
 $("#copy").addEventListener("click", async () => {
   const code = $("#code").textContent;
+  logUse("phone-copy", code, readLink().deviceId);
   try {
     await navigator.clipboard.writeText(code);
   } catch {

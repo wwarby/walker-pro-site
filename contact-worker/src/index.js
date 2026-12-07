@@ -1,8 +1,12 @@
-// Walker Pro contact form: POST /contact with multipart form data from help/index.html.
+// The Walker Pro website's Worker, at walker-pro-api.wwarby.com. Two routes: POST /contact (below) and POST /event,
+// the anonymous usage events of the setup and code pages (src/event.js).
+//
+// Contact form: POST /contact with multipart form data from help/index.html.
 // Fields: name, email, watch, message, attachment (0 to 5 files), cf-turnstile-response, and "website", a honeypot
 // that people never see. Replies are JSON: { ok: true } or { ok: false, error } where error is one of the codes
 // the page knows (captcha, invalid, too_big, rate, failed).
 import { Buffer } from "node:buffer";
+import { handleEvent } from "./event.js";
 
 export const LIMITS = {
   name: 100,
@@ -189,15 +193,19 @@ export async function handleContact(request, env, fetcher = fetch) {
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
-    if (url.pathname !== "/contact") return new Response("Not found", { status: 404 });
+    const route = url.pathname === "/contact" ? "contact" : url.pathname === "/event" ? "event" : "";
+    if (!route) return new Response("Not found", { status: 404 });
     if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: corsHeaders(request, env) });
     if (request.method !== "POST") return fail(request, env, 405, "invalid");
     const origin = request.headers.get("Origin") || "";
     if (!list(env.ALLOWED_ORIGINS).includes(origin)) return fail(request, env, 403, "invalid");
     try {
+      if (route === "event") {
+        return await handleEvent(request, env, (status) => new Response(null, { status, headers: corsHeaders(request, env) }));
+      }
       return await handleContact(request, env);
     } catch (error) {
-      console.error("Contact form error", error?.stack || error);
+      console.error(route === "event" ? "Usage event error" : "Contact form error", error?.stack || error);
       return fail(request, env, 500, "failed");
     }
   },

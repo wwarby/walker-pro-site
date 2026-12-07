@@ -1,5 +1,5 @@
-// The contact form's back end: a Cloudflare Worker at walker-pro-api.wwarby.com. It checks the Turnstile token,
-// then emails the message and its attachments to William through Resend. Deploy with `npx wrangler deploy` from
+// The website's back end: a Cloudflare Worker at walker-pro-api.wwarby.com. /contact checks the Turnstile token, then
+// emails the message and its attachments to William through Resend. /event stores anonymous usage events in D1. Deploy with `npx wrangler deploy` from
 // this folder; set the two secrets once with `npx wrangler secret put TURNSTILE_SECRET` and `... RESEND_API_KEY`.
 {
   "$schema": "https://unpkg.com/wrangler/config-schema.json",
@@ -18,7 +18,16 @@
     "ALLOWED_ORIGINS": "https://walker-pro.wwarby.com",
     "TURNSTILE_HOSTNAMES": "walker-pro.wwarby.com"
   },
-  // At most 5 messages a minute from one IP address, on top of Turnstile
-  "ratelimits": [{ "name": "LIMITER", "namespace_id": "1001", "simple": { "limit": 5, "period": 60 } }],
+  "ratelimits": [
+    // At most 5 messages a minute from one IP address, on top of Turnstile
+    { "name": "LIMITER", "namespace_id": "1001", "simple": { "limit": 5, "period": 60 } },
+    // At most 30 usage events a minute from one IP address (the page sends each action once per code)
+    { "name": "EVENT_LIMITER", "namespace_id": "1002", "simple": { "limit": 30, "period": 60 } }
+  ],
+  // Usage events (src/event.js). Schema changes: add a file to migrations/, then
+  // `npx wrangler d1 migrations apply walker-pro-usage --remote`
+  "d1_databases": [
+    { "binding": "DB", "database_name": "walker-pro-usage", "database_id": "3fa201b4-374f-49fe-a415-8d838e45f62c" }
+  ],
   "observability": { "enabled": true }
 }

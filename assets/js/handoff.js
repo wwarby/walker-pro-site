@@ -1,5 +1,6 @@
 // Getting a setup code from the computer it was made on to the phone that applies it: a link to the code page,
-// which carries the code in the part of the address after "#" (never sent to any server), and a QR code of it.
+// which carries the code in the part of the address after "#" (browsers never send that part with the request), and a
+// QR code of it. The code page does count its own opening, without anything personal (usage.js).
 import qrcode from "./vendor/qrcode.mjs";
 import { base } from "./i18n.js";
 
