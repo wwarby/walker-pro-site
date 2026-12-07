@@ -308,19 +308,11 @@ function metric() {
   return settings.units === 2 ? false : settings.units === 1 ? true : !/^en-US$/i.test(navigator.language);
 }
 
-// Why a field shows "--" on the chosen watch, or null when it works there
-function unavailable(f) {
-  if (f?.needs === "weather" && !device.weather) return t("setup.noWeather", "Not on this watch: it's too old for phone weather");
-  if (f?.group === "Workout" && !device.weather) return t("setup.noWorkout", "Not on this watch: it's too old to read workout steps");
-  return null;
-}
-
 function fieldOption(f, current) {
   const sample = f ? formatValue(f.key, metric()) : "";
-  const why = unavailable(f);
-  return `<button type="button" class="option${current ? " current" : ""}${why ? " unavailable" : ""}" data-id="${f ? f.id : 0}"${why ? ` title="${esc(why)}"` : ""}>
+  return `<button type="button" class="option${current ? " current" : ""}" data-id="${f ? f.id : 0}">
     ${f ? `<img src="${iconBase}${iconFile(f)}" alt="" width="24" height="24">` : `<span style="width:24px"></span>`}
-    <span>${f ? esc(fieldName(f)) : NOTHING}${why ? `<small>${esc(why)}</small>` : ""}</span><span class="sample">${why ? "--" : sample}</span></button>`;
+    <span>${f ? esc(fieldName(f)) : NOTHING}</span><span class="sample">${sample}</span></button>`;
 }
 
 function fillPicker(filter = "") {

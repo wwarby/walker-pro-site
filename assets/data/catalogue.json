@@ -1066,8 +1066,7 @@
    "icon": "thermo",
    "badge": "cloud",
    "units": 0,
-   "template": "-88\u00b0",
-   "needs": "weather"
+   "template": "-88\u00b0"
   },
   {
    "id": 98,
@@ -1078,8 +1077,7 @@
    "icon": "cloud",
    "badge": "",
    "units": 0,
-   "template": "Cloudy",
-   "needs": "weather"
+   "template": "Cloudy"
   },
   {
    "id": 99,
@@ -1090,8 +1088,7 @@
    "icon": "wind",
    "badge": "",
    "units": 0,
-   "template": "88 NNW",
-   "needs": "weather"
+   "template": "88 NNW"
   },
   {
    "id": 100,
@@ -1102,8 +1099,7 @@
    "icon": "rain",
    "badge": "",
    "units": 6,
-   "template": "888",
-   "needs": "weather"
+   "template": "888"
   },
   {
    "id": 101,
@@ -1147,8 +1143,7 @@
    "icon": "rain",
    "badge": "next",
    "units": 0,
-   "template": "Now 88%",
-   "needs": "weather"
+   "template": "Now 88%"
   },
   {
    "id": 105,
