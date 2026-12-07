@@ -104,7 +104,8 @@ test("reads a share link the way the watch does, and drops a bad language", () =
   const event = parseEvent(JSON.stringify({ action: "open", code: `https://x/code/#c=${code()}&w=fenix7`, lang: "x-evil" }));
   assert.equal(event.layout, "CLASSIC");
   assert.equal(event.lang, "");
-  assert.equal(parseEvent(JSON.stringify({ action: "open", code: code(), lang: "zh-hans" })).lang, "zh-hans");
+  assert.equal(parseEvent(JSON.stringify({ action: "open", code: code(), lang: "zh-Hans" })).lang, "zh-Hans");
+  assert.equal(parseEvent(JSON.stringify({ action: "open", code: code(), lang: "pt" })).lang, "pt");
 });
 
 test("turns down anything that isn't a usage event", async () => {

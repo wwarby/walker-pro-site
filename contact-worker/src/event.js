@@ -18,7 +18,8 @@ export const ACTIONS = new Set(["copy", "link", "share", "send", "open", "phone-
 
 export const MAX_BODY = 2048;
 const DEVICE = /^[a-z0-9_]{1,40}$/;
-const LANG = /^[a-z]{2,3}(-[a-z]{2,4})?$/;
+// Language codes as in _data/languages.yml, which has mixed case ones (zh-Hans, zh-Hant)
+const LANG = /^[a-z]{2,3}(-[a-z]{2,4})?$/i;
 
 const fieldKeys = new Map(catalogue.fields.map((f) => [f.id, f.key]));
 const settingProperties = new Set(catalogue.setupKeys.map((k) => k.property));
