@@ -11,13 +11,14 @@ styles and scripts are plain HTML, CSS and JavaScript modules; Jekyll only build
 | `_layouts/home.html` | Home page |
 | `_layouts/setup.html` | Setup page (the composer): pick a watch, a layout and every field, then copy the code |
 | `_layouts/help.html` | Installing, adding the field to an activity (menu steps for every watch, from Garmin's manuals), applying a code |
-| `_layouts/code.html` | Opened on a phone from the setup page's QR code or link: the code after `#c=`, a Copy button and the steps to apply it. The code never leaves the browser |
+| `_layouts/code.html` | Opened on a phone from the setup page's QR code or link: the code after `#c=`, a Copy button and the steps to apply it |
 | `_layouts/base.html` | Every page's head (SEO and language tags), header, language menu and footer |
 | `_data/i18n/<code>.yml` | Every word on the site, one file per language. `en.yml` is the master copy |
 | `_data/languages.yml` | The languages, their address folders and which are switched on |
 | `index.html`, `setup/`, `help/`, `code/`, `<lang>/...` | Stubs that build each page in each language (made by `scripts/i18n.py`) |
 | `assets/js/watch.js` | Draws a Walker Pro screen as SVG, following the app's layout rules |
 | `assets/js/setupcode.js` | Setup code encoder and decoder. Must match `scripts/setup_code.py` in the app repo |
+| `assets/js/usage.js` | Anonymous usage events (see Usage analytics below) |
 | `assets/data/`, `assets/icons/` | Field catalogue, watch list and field icons, exported from the app repo |
 | `assets/js/vendor/qrcode.mjs` | QR code generator by Kazuhiko Arase, MIT licence, unchanged from npm `qrcode-generator` 2.0.4 |
 | `assets/fonts/` | Plus Jakarta Sans (variable, Latin and Latin Extended), self-hosted, SIL Open Font License |
@@ -36,8 +37,47 @@ To change it, run `npx wrangler deploy` in `contact-worker/`. Its two secrets st
 `npx wrangler secret put TURNSTILE_SECRET` (the widget's secret key) or `npx wrangler secret put RESEND_API_KEY` (a Resend
 key with sending access for wwarby.com).
 
-Tests, with Turnstile and Resend faked: `node --test contact-worker/test.mjs`. On `localhost` the page uses Turnstile's
-always-pass test key.
+Tests for the whole Worker and `assets/js/usage.js`, with Turnstile, Resend, D1 and the browser faked:
+`cd contact-worker && node --test`. On `localhost` the page uses Turnstile's always-pass test key.
+
+`npx wrangler deploy` needs `npx wrangler login` first (or a `CLOUDFLARE_API_TOKEN`). Without either, an agent can deploy
+through the Cloudflare API connector: bundle with `npx wrangler deploy --dry-run --minify --outdir scratch/worker`, then
+`PUT /accounts/{id}/workers/scripts/walker-pro-contact` with the bundle as `index.js` and metadata listing every binding
+in `wrangler.jsonc` plus `"keep_bindings": ["secret_text"]`, so the two secrets survive.
+
+## Usage analytics
+
+Which watches, layouts and fields people choose, learnt from the setup codes they take. The watch app can't send
+anything, but every setup code holds the whole screen, so the site counts the codes people copy or send.
+
+- **What sends.** `assets/js/usage.js` `logUse(action, code, watch)`, called by the setup page (`composer.js`) and the
+  code page (`code.js`). Actions: `copy` (either Copy code button), `link` (Copy link), `share` (phone share sheet),
+  `send` (Send to phone, which shows the QR code) on the setup page; `open` (code page opened with a valid code) and
+  `phone-copy` (its Copy button) on the code page. Each action is sent once per setup per page visit, with
+  `navigator.sendBeacon` as `text/plain` (no CORS preflight), fire and forget, and only from the live host, so local
+  previews and tests never count.
+- **What receives.** `POST https://walker-pro-api.wwarby.com/event`, the `/event` route of the same Worker as the
+  contact form (`contact-worker/src/event.js`). It accepts only the site's Origin, at most 30 events a minute per IP
+  address (rate limiter `EVENT_LIMITER`; the address is only the limiter's key), bodies up to 2 KB and real setup codes.
+  It decodes the code with the site's own `setupcode.js`, catalogue and watch list (bundled into the Worker), works out
+  the layout as that watch draws it, and stores one row.
+- **Where it lands.** D1 database `walker-pro-usage` (id `3fa201b4-374f-49fe-a415-8d838e45f62c`, western Europe),
+  table `events`: time (UTC), action, page language, country (from Cloudflare), watch id, layout key, the code, the
+  field key in each place the layout shows (JSON) and every decoded setting (JSON). The waypoint is never sent or stored:
+  the pages send `anonymousCode()` (`setupcode.js`: waypoint set to 0, 0, written the one canonical way) and the Worker
+  redacts and re-encodes it again, so a code, a share link and a code with stray spaces count as one setup. Schema: `contact-worker/migrations/`.
+  No cookies, IP addresses, IDs or waypoints are stored, so the site needs no cookie banner.
+- **Reading it.** Saved queries in `contact-worker/queries/`: `fields.sql` (most-picked fields), `fields-by-place.sql`,
+  `layouts.sql`, `watches.sql`, `actions-by-day.sql`, `settings.sql` (progress bars, rings, graph, units, and icon or label per place) and
+  `languages-countries.sql`. Run one with `npx wrangler d1 execute walker-pro-usage --remote --file
+  contact-worker/queries/fields.sql`, paste it into the database's Console in the Cloudflare dashboard, or ask Claude,
+  which can query D1 through the Cloudflare connector. Queries count `DISTINCT code`, so a setup copied many times
+  counts once. Copies and sends show intent, not that the setup was kept on a watch.
+- **Limits.** D1's free plan allows 100,000 row writes and 5 million row reads a day and 5 GB in all; each event is three
+  row writes (the row and its two indexes) of well under 1 KB, so about 33,000 events a day fit.
+- **Keep it in step.** The Worker bundles `assets/data/catalogue.json` and `devices.json`, so after an export from the
+  app repo that adds fields, layouts or watches, redeploy the Worker. Until then a new watch is stored as `''` and a new
+  field is left out of `fields` (it stays in `settings`).
 
 ## Updating from the app
 
@@ -47,6 +87,8 @@ app repo and commit the result here:
 ```
 python3 scripts/export_site.py ../walker-pro-site
 ```
+
+Then redeploy the Worker (see Usage analytics), which bundles the field catalogue and watch list.
 
 ## Languages
 

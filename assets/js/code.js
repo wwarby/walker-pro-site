@@ -2,16 +2,20 @@
 // Copy button, and what to do next.
 import { loadCatalogue, loadDevices, defaultSettings, iconBase, ready } from "./common.js";
 import { renderWatch } from "./watch.js";
-import { decode } from "./setupcode.js";
+import { decode, anonymousCode } from "./setupcode.js";
 import { readLink } from "./handoff.js";
 import { t } from "./i18n.js";
+import { logUse } from "./usage.js";
 
 const [catalogue, devices] = await Promise.all([loadCatalogue(), loadDevices(), ready]);
 const $ = (selector) => document.querySelector(selector);
+// What usage counting gets for the code on show: the setup without its waypoint (usage.js)
+let usage = null;
 
 function show() {
   const { code, deviceId } = readLink();
   const settings = code ? decode(code, catalogue.setupKeys) : null;
+  usage = settings ? { code: anonymousCode(settings, catalogue.setupKeys), deviceId } : null;
   $("#code-missing").hidden = !!settings;
   $("#code-card").hidden = !settings;
   if (!settings) {
@@ -30,10 +34,12 @@ function show() {
   $("#code").textContent = code;
   $("#edit").href = `../setup/?code=${encodeURIComponent(code)}`;
   if (deviceId && devices.some((d) => d.id === deviceId)) localStorage.setItem("walkerpro.device", deviceId);
+  logUse("open", usage.code, deviceId);
 }
 
 $("#copy").addEventListener("click", async () => {
   const code = $("#code").textContent;
+  if (usage) logUse("phone-copy", usage.code, usage.deviceId);
   try {
     await navigator.clipboard.writeText(code);
   } catch {
