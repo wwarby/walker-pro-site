@@ -716,9 +716,6 @@ dialog.picker[open] { display: flex; flex-direction: column; animation: pop 0.18
 .picker .options { display: grid; grid-template-columns: 1fr; gap: 6px; }
 .picker .option { display: flex; align-items: center; gap: 11px; text-align: start; cursor: pointer; min-height: 50px; background: rgba(255, 255, 255, 0.03); color: var(--text);
   border: 1px solid var(--line); border-radius: 12px; padding: 8px 12px; font: inherit; font-size: 0.94rem; line-height: 1.3; -webkit-tap-highlight-color: transparent; }
-.picker .option.unavailable { color: var(--soft); }
-.picker .option.unavailable img { opacity: 0.45; }
-.picker .option small { display: block; color: var(--muted); font-size: 0.78rem; margin-top: 2px; }
 .picker .option:focus-visible { border-color: var(--accent); outline: none; background: rgba(255, 255, 255, 0.05); }
 @media (hover: hover) { .picker .option:hover { border-color: var(--accent); background: rgba(255, 255, 255, 0.05); } }
 .picker .option.current { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 13%, var(--surface-2)); }

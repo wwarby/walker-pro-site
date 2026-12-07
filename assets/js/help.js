@@ -15,7 +15,7 @@ const FAMILIES = {
     "descentmk2", "descentmk2s", "descentmk343mm", "descentmk351mm", "instinct3amoled45mm", "instinct3amoled50mm",
   ],
   menuSettings: [
-    "fenix5plus", "fenix5splus", "fenix5x", "fenix5xplus", "d2delta", "d2deltapx", "d2deltas", "descentmk1", "fr945",
+    "fenix5plus", "fenix5splus", "fenix5xplus", "fr945",
     "instinctcrossoveramoled",
   ],
   up: ["fr165", "fr165m", "fr245m", "fr255", "fr255m", "fr255s", "fr255sm", "fr265", "fr265s"],

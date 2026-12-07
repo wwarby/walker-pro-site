@@ -42,9 +42,8 @@ document.querySelectorAll("[data-show]").forEach((el) => {
   draw(el, width, layout, extra, graph);
 });
 
-// Field gallery: a tab for each group, phone weather and solar starred (not every watch has them)
+// Field gallery: a tab for each group, solar intensity starred (not every watch has a solar lens)
 const NEEDS = {
-  weather: t("home.needsWeather", "Not on the oldest watches (fēnix 5X, D2 Delta, Descent Mk1)"),
   solar: t("home.needsSolar", "Only on watches with a solar lens"),
 };
 const groups = new Map();
@@ -62,7 +61,7 @@ gallery.innerHTML = `<div class="field-tabs" role="tablist" aria-label="${t("hom
     <div class="field-grid">${fields
       .map((f) => `<div class="field-chip"><img src="${iconBase}${iconFile(f)}" alt="" width="26" height="26">${fieldName(f)}${NEEDS[f.needs] ? `<sup title="${NEEDS[f.needs]}">*</sup>` : ""}</div>`)
       .join("")}</div></div>`)
-  .join("") + `<p class="muted field-note">${t("home.fieldNote", "* Phone weather isn't available on the fēnix 5X, D2 Delta and Descent Mk1. Solar intensity needs a watch with a solar lens.")}</p>`;
+  .join("") + `<p class="muted field-note">* ${NEEDS.solar}</p>`;
 
 const tabs = [...gallery.querySelectorAll(".field-tab")];
 function showGroup(tab, focus = false) {
