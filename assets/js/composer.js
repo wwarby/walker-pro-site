@@ -1,7 +1,7 @@
 import { loadCatalogue, loadDevices, defaultSettings, iconBase, ready } from "./common.js";
 import { renderWatch, effectiveLayout, slotChoice, withSlotChoice } from "./watch.js";
 import { formatValue, iconFile } from "./fields.js";
-import { encode, decode } from "./setupcode.js";
+import { encode, decode, anonymousCode } from "./setupcode.js";
 import { codeLink, qrSvg } from "./handoff.js";
 import { logUse } from "./usage.js";
 import { t, fieldName, groupName, catalogueName, number } from "./i18n.js";
@@ -715,23 +715,24 @@ async function copy(text, message) {
   }
 }
 
+// What usage counting gets: the setup without its waypoint (usage.js)
+const usageCode = () => anonymousCode(settings, catalogue.setupKeys);
+
 function copyCode() {
-  const current = code();
-  copy(current, t("setup.codeCopied", "Code copied"));
-  logUse("copy", current, device.id);
+  copy(code(), t("setup.codeCopied", "Code copied"));
+  logUse("copy", usageCode(), device.id);
 }
 $("#copy").addEventListener("click", copyCode);
 $("#quick-copy").addEventListener("click", copyCode);
 $("#copy-link").addEventListener("click", () => {
-  const current = code();
-  copy(codeLink(current, device.id), t("setup.linkCopied", "Link copied"));
-  logUse("link", current, device.id);
+  copy(codeLink(code(), device.id), t("setup.linkCopied", "Link copied"));
+  logUse("link", usageCode(), device.id);
 });
 // The phone's own share sheet, where there is one (send the link by message or email, or AirDrop it)
 if (navigator.share) {
   $("#share").hidden = false;
   $("#share").addEventListener("click", () => {
-    logUse("share", code(), device.id);
+    logUse("share", usageCode(), device.id);
     navigator.share({
       title: t("setup.shareTitle", "My Walker Pro setup code"),
       text: t("setup.shareText", "Open this on your phone to put my Walker Pro screen on my watch."),
@@ -742,7 +743,7 @@ if (navigator.share) {
 
 // On a computer, the bar under the watch jumps to the QR code
 $("#quick-send").addEventListener("click", () => {
-  logUse("send", code(), device.id);
+  logUse("send", usageCode(), device.id);
   const box = $("#send-phone");
   box.scrollIntoView({ block: "center", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
   box.classList.remove("flash");

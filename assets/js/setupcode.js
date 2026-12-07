@@ -104,3 +104,14 @@ export function decode(code, setupKeys) {
   }
   return Object.keys(settings).length >= LAUNCH_KEYS ? settings : null;
 }
+
+// Settings that can say where someone lives or goes: the waypoint a walk is heading for
+export const PRIVATE_PROPERTIES = ["waypointLat", "waypointLon"];
+
+// The code for counting usage (assets/js/usage.js and the site's Worker): the same setup with the waypoint set to 0, 0,
+// written the one canonical way, so a code, a share link and a code with stray spaces count as the same setup
+export function anonymousCode(settings, setupKeys) {
+  const redacted = { ...settings };
+  for (const property of PRIVATE_PROPERTIES) if (property in redacted) redacted[property] = 0;
+  return encode(redacted, setupKeys);
+}

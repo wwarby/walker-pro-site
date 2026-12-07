@@ -53,7 +53,7 @@ anything, but every setup code holds the whole screen, so the site counts the co
 - **What sends.** `assets/js/usage.js` `logUse(action, code, watch)`, called by the setup page (`composer.js`) and the
   code page (`code.js`). Actions: `copy` (either Copy code button), `link` (Copy link), `share` (phone share sheet),
   `send` (Send to phone, which shows the QR code) on the setup page; `open` (code page opened with a valid code) and
-  `phone-copy` (its Copy button) on the code page. Each action is sent once per code per page visit, with
+  `phone-copy` (its Copy button) on the code page. Each action is sent once per setup per page visit, with
   `navigator.sendBeacon` as `text/plain` (no CORS preflight), fire and forget, and only from the live host, so local
   previews and tests never count.
 - **What receives.** `POST https://walker-pro-api.wwarby.com/event`, the `/event` route of the same Worker as the
@@ -63,10 +63,12 @@ anything, but every setup code holds the whole screen, so the site counts the co
   the layout as that watch draws it, and stores one row.
 - **Where it lands.** D1 database `walker-pro-usage` (id `3fa201b4-374f-49fe-a415-8d838e45f62c`, western Europe),
   table `events`: time (UTC), action, page language, country (from Cloudflare), watch id, layout key, the code, the
-  field key in each place the layout shows (JSON) and every decoded setting (JSON). Schema: `contact-worker/migrations/`.
-  No cookies, IP addresses or IDs are stored, so the site needs no cookie banner.
+  field key in each place the layout shows (JSON) and every decoded setting (JSON). The waypoint is never sent or stored:
+  the pages send `anonymousCode()` (`setupcode.js`: waypoint set to 0, 0, written the one canonical way) and the Worker
+  redacts and re-encodes it again, so a code, a share link and a code with stray spaces count as one setup. Schema: `contact-worker/migrations/`.
+  No cookies, IP addresses, IDs or waypoints are stored, so the site needs no cookie banner.
 - **Reading it.** Saved queries in `contact-worker/queries/`: `fields.sql` (most-picked fields), `fields-by-place.sql`,
-  `layouts.sql`, `watches.sql`, `actions-by-day.sql`, `settings.sql` (progress bars, rings, graph, units, icons) and
+  `layouts.sql`, `watches.sql`, `actions-by-day.sql`, `settings.sql` (progress bars, rings, graph, units, and icon or label per place) and
   `languages-countries.sql`. Run one with `npx wrangler d1 execute walker-pro-usage --remote --file
   contact-worker/queries/fields.sql`, paste it into the database's Console in the Cloudflare dashboard, or ask Claude,
   which can query D1 through the Cloudflare connector. Queries count `DISTINCT code`, so a setup copied many times

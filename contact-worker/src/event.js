@@ -3,11 +3,13 @@
 // Body: { action, code, device, lang }. The Worker checks the setup code is a real one, decodes it with the site's
 // own decoder and catalogue, and stores one row in the D1 table "events" (migrations/0001_events.sql): the action,
 // the watch, the layout as that watch draws it, the field in each place the layout shows, and the decoded settings.
-// Nothing that identifies a person is stored: no IP address, cookie or ID. The IP address is only the key of the
+// Nothing that identifies a person is stored: no IP address, cookie or ID, and no waypoint. The page already sends
+// the code without its waypoint; the Worker redacts it again and stores the code written the one canonical way
+// (anonymousCode), so the same setup is the same row value however it arrived. The IP address is only the key of the
 // rate limiter. Replies are 204 with no body, or 400, 403, 413 or 429; the page never reads them.
 import catalogue from "../../assets/data/catalogue.json" with { type: "json" };
 import devices from "../../assets/data/devices.json" with { type: "json" };
-import { decode } from "../../assets/js/setupcode.js";
+import { decode, anonymousCode, PRIVATE_PROPERTIES } from "../../assets/js/setupcode.js";
 import { effectiveLayout } from "../../assets/js/watch.js";
 
 // setup page: copy (either Copy code button), link (Copy link), share (the phone's share sheet), send (Send to
@@ -52,8 +54,10 @@ export function parseEvent(text) {
   const { action, code, device = "", lang = "" } = body;
   if (!ACTIONS.has(action) || typeof code !== "string" || code.length > 300) return null;
   if (typeof device !== "string" || typeof lang !== "string") return null;
-  const settings = decode(code, catalogue.setupKeys);
-  if (!settings) return null;
+  const decoded = decode(code, catalogue.setupKeys);
+  if (!decoded) return null;
+  const settings = { ...decoded };
+  for (const property of PRIVATE_PROPERTIES) delete settings[property];
   const watch = DEVICE.test(device) ? devices.find((d) => d.id === device) : undefined;
   // An unknown watch: the layout as chosen, since there is no screen width to make it give way
   const layout = effectiveLayout(catalogue, settings.layout, watch ? watch.width : Infinity);
@@ -62,10 +66,37 @@ export function parseEvent(text) {
     lang: LANG.test(lang) ? lang : "",
     device: watch ? watch.id : "",
     layout: layout.key,
-    code: code.trim(),
+    code: anonymousCode(decoded, catalogue.setupKeys),
     fields: visibleFields(layout, settings),
     settings,
   };
+}
+
+// The body as text, or null once it passes max bytes: read a chunk at a time, so a large body without a
+// Content-Length is never held in memory whole
+export async function readLimited(request, max) {
+  if (Number(request.headers.get("Content-Length") || 0) > max) return null;
+  if (!request.body) return "";
+  const reader = request.body.getReader();
+  const chunks = [];
+  let size = 0;
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    size += value.byteLength;
+    if (size > max) {
+      await reader.cancel();
+      return null;
+    }
+    chunks.push(value);
+  }
+  const bytes = new Uint8Array(size);
+  let offset = 0;
+  for (const chunk of chunks) {
+    bytes.set(chunk, offset);
+    offset += chunk.byteLength;
+  }
+  return new TextDecoder().decode(bytes);
 }
 
 export async function handleEvent(request, env, reply) {
@@ -74,9 +105,8 @@ export async function handleEvent(request, env, reply) {
     const { success } = await env.EVENT_LIMITER.limit({ key: ip || "unknown" });
     if (!success) return reply(429);
   }
-  if (Number(request.headers.get("Content-Length") || 0) > MAX_BODY) return reply(413);
-  const text = await request.text();
-  if (text.length > MAX_BODY) return reply(413);
+  const text = await readLimited(request, MAX_BODY);
+  if (text === null) return reply(413);
   const event = parseEvent(text);
   if (!event) return reply(400);
   await env.DB.prepare(
