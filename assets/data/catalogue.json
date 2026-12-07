@@ -1593,6 +1593,104 @@
    "max": 60
   }
  ],
+ "show": [
+  {
+   "id": 0,
+   "key": "SHOW_AUTO",
+   "name": "Auto"
+  },
+  {
+   "id": 1,
+   "key": "SHOW_ICON",
+   "name": "Icon"
+  },
+  {
+   "id": 2,
+   "key": "SHOW_LABEL",
+   "name": "Label"
+  },
+  {
+   "id": 3,
+   "key": "SHOW_BOTH",
+   "name": "Both"
+  }
+ ],
+ "showTries": {
+  "row": [
+   [
+    7,
+    5
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    2,
+    1
+   ],
+   [
+    3,
+    1,
+    2
+   ]
+  ],
+  "large": [
+   [
+    2
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    2,
+    1
+   ],
+   [
+    3,
+    2,
+    1
+   ]
+  ],
+  "small": [
+   [
+    7,
+    1
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    2,
+    1
+   ],
+   [
+    3,
+    1,
+    2
+   ]
+  ],
+  "badge": [
+   [
+    1
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    2,
+    1
+   ],
+   [
+    1,
+    2
+   ]
+  ]
+ },
+ "showStrict": 4,
  "setupKeys": [
   {
    "key": 0,
@@ -1812,6 +1910,11 @@
   {
    "key": 57,
    "property": "intervalEasy",
+   "type": "number"
+  },
+  {
+   "key": 58,
+   "property": "labels",
    "type": "number"
   }
  ],

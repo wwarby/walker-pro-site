@@ -58,13 +58,6 @@ layout: base
         <details class="panel fold">
           <summary><h2 id="options-title"><span class="num"></span><span><span>{% include t.html k="setup.options" %}</span><span class="sub">{% include t.html k="setup.optionsSub" %}</span></span></h2></summary>
           <div class="body">
-          <div class="field-row"><label for="icons">{% include t.html k="setup.icons" %}</label>
-            <select id="icons">
-              <option value="0">{% include t.html k="setup.icons0" %}</option>
-              <option value="1">{% include t.html k="setup.icons1" %}</option>
-              <option value="2">{% include t.html k="setup.icons2" %}</option>
-              <option value="3">{% include t.html k="setup.icons3" %}</option>
-            </select></div>
           <div class="field-row"><label for="units">{% include t.html k="setup.units" %}</label>
             <select id="units">
               <option value="0">{% include t.html k="setup.units0" %}</option>
@@ -161,6 +154,16 @@ layout: base
           <button class="icon-button" type="button" id="picker-close" aria-label="{% include ta.html k="setup.close" %}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
         </div>
       </div>
+      <div class="show-switch" id="show-switch" role="group" aria-labelledby="show-label" hidden>
+        <span class="show-label" id="show-label">{% include t.html k="setup.show" %}</span>
+        <span class="segments">
+          <button type="button" data-choice="0">{% include t.html k="setup.showAuto" %}</button>
+          <button type="button" data-choice="1">{% include t.html k="setup.showIcon" %}</button>
+          <button type="button" data-choice="2">{% include t.html k="setup.showLabel" %}</button>
+          <button type="button" data-choice="3">{% include t.html k="setup.showBoth" %}</button>
+        </span>
+      </div>
+      <p class="show-note" id="show-note" hidden></p>
       <input type="search" id="picker-search" placeholder="{% include ta.html k="setup.search" %}" autocomplete="off" enterkeyhint="search">
     </header>
     <div class="groups" id="picker-groups"></div>
