@@ -4,6 +4,7 @@ import { loadCatalogue, loadDevices, defaultSettings, iconBase, ready } from "./
 import { renderWatch } from "./watch.js";
 import { decode } from "./setupcode.js";
 import { readLink } from "./handoff.js";
+import { t } from "./i18n.js";
 
 const [catalogue, devices] = await Promise.all([loadCatalogue(), loadDevices(), ready]);
 const $ = (selector) => document.querySelector(selector);
@@ -41,11 +42,11 @@ $("#copy").addEventListener("click", async () => {
     range.selectNodeContents($("#code"));
     getSelection().removeAllRanges();
     getSelection().addRange(range);
-    $("#copied").textContent = "Your phone didn't let the page copy. The code is selected: tap Copy.";
+    $("#copied").textContent = t("code.selected", "Your phone didn't let the page copy. The code is selected: tap Copy.");
     return;
   }
   $("#copy").classList.add("done");
-  $("#copied").textContent = "Copied. Now open the Connect IQ Store app.";
+  $("#copied").textContent = t("code.copied", "Copied. Now open the Connect IQ Store app.");
 });
 
 addEventListener("hashchange", show);

@@ -1,5 +1,6 @@
 // Help page: pick your watch and see only the menu steps for it
 import { loadDevices, ready } from "./common.js";
+import { t } from "./i18n.js";
 
 const DEVICE_KEY = "walkerpro.device";
 
@@ -54,7 +55,6 @@ const menus = [...document.querySelectorAll("#menus details[data-family]")];
 const phoneRoute = document.querySelector("#phone-route");
 const phoneWho = document.querySelector("#phone-who");
 const watchRoute = document.querySelector("#watch-route");
-const sentence = (id, device) => document.querySelector(id).textContent.replace("{watch}", device.name);
 
 // Watches sorted by name, grouped by series ("fēnix 7 Pro" goes under fēnix)
 const series = (name) => name.split(" ")[0].replace(/[^\p{L}\p{N}]/gu, "") || name;
@@ -85,7 +85,9 @@ function show(id) {
     details.hidden = !!family && !mine;
     details.open = mine;
   }
-  result.textContent = device ? sentence(phone ? "#pick-phone" : "#pick-watch", device) : "";
+  result.textContent = !device ? ""
+    : phone ? t("help.pick.phone", "Your {watch} can do this from your phone, so start there.", { watch: device.name })
+    : t("help.pick.watch", "These are the steps for your {watch}, on the watch itself.", { watch: device.name });
   pick.classList.toggle("chosen", !!family);
 }
 show("");

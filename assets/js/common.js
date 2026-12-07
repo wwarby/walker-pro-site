@@ -1,5 +1,5 @@
 // Shared loading for every page
-import { initLanguage } from "./i18n.js";
+import "./i18n.js";
 
 const base = new URL("../", import.meta.url);
 
@@ -47,7 +47,8 @@ export function defaultSettings(catalogue) {
   };
 }
 
-export const ready = initLanguage();
+// Kept for the pages' scripts, which wait on it: the language is built into each page now
+export const ready = Promise.resolve();
 
 // Phone menu: the header's menu button shows and hides the links
 const header = document.querySelector(".site-header");

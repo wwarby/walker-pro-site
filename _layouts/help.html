@@ -1,0 +1,253 @@
+---
+layout: base
+---
+{%- include i18n.html -%}
+  <main id="main" class="wrap">
+    <div class="page-head">
+      <h1>{% include t.html k="help.title" %}</h1>
+      <p>{% include t.html k="help.lede" %}</p>
+    </div>
+
+    <aside class="launch-note" data-until="2027-02-28" hidden aria-labelledby="launch-title">
+      <div class="launch-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 4 6v6c0 5 3.4 8.6 8 10 4.6-1.4 8-5 8-10V6l-8-4Z"/><path d="m9 12 2 2 4-4"/></svg></div>
+      <div>
+        <h2 id="launch-title">{% include t.html k="launch.title" %}</h2>
+        <p>{% include t.html k="launch.text" %}</p>
+        <a class="launch-link" href="#contact">{% include t.html k="launch.link" %}</a>
+      </div>
+    </aside>
+
+    <div class="help-layout">
+    <nav class="toc" aria-label="{% include ta.html k="help.onPage" %}">
+      <a href="#install">{% include t.html k="help.toc.install" %}</a>
+      <a href="#add">{% include t.html k="help.toc.add" %}</a>
+      <a href="#code">{% include t.html k="help.toc.code" %}</a>
+      <a href="#settings">{% include t.html k="help.toc.settings" %}</a>
+      <a href="#layouts">{% include t.html k="help.toc.layouts" %}</a>
+      <a href="#fit">{% include t.html k="help.toc.fit" %}</a>
+      <a href="#contact">{% include t.html k="help.toc.contact" %}</a>
+    </nav>
+    <div class="prose">
+      <h2 id="install">{% include t.html k="help.install" %}</h2>
+      <ol>
+        <li>{% include t.html k="help.install1" %}</li>
+        <li>{% include t.html k="help.install2" %}</li>
+        <li>{% include t.html k="help.install3" %}</li>
+      </ol>
+
+      <h2 id="add">{% include t.html k="help.add" %}</h2>
+      <p>{% include t.html k="help.add0" %}</p>
+      <div class="watch-pick" id="watch-pick" hidden>
+        <label for="help-device">{% include t.html k="help.pick" %}</label>
+        <select id="help-device"><option value="">{% include t.html k="help.pick.prompt" %}</option></select>
+        <p class="pick-result" id="pick-result" aria-live="polite"></p>
+      </div>
+
+      <section class="route phone-route" id="phone-route" aria-labelledby="phone-title">
+        <h3 id="phone-title"><span>{% include t.html k="help.phone.title" %}</span> <span class="tag">{% include t.html k="help.phone.tag" %}</span></h3>
+        <p class="route-who" id="phone-who">{% include t.html k="help.phone.who" %}</p>
+        <ol>
+          <li>{% include t.html k="help.phone.1" %}</li>
+          <li>{% include t.html k="help.phone.2" %}</li>
+          <li>{% include t.html k="help.phone.3" %}</li>
+          <li>{% include t.html k="help.phone.4" %}</li>
+          <li>{% include t.html k="help.phone.5" %}</li>
+          <li>{% include t.html k="help.phone.6" %}</li>
+        </ol>
+        <p class="muted">{% include t.html k="help.phone.note" %}</p>
+      </section>
+
+      <details class="route watch-route" id="watch-route">
+        <summary><span class="when-phone">{% include t.html k="help.watch.or" %}</span><span class="when-watch">{% include t.html k="help.watch.on" %}</span></summary>
+      <div class="faq menus" id="menus">
+        <details data-family="menu">
+          <summary>{% include t.html k="help.f.menu" %}</summary>
+          <ol>
+            <li>{% include t.html k="help.f.menu.1" %}</li>
+            <li>{% include t.html k="help.f.menu.2" %}</li>
+            <li>{% include t.html k="help.f.menu.3" %}</li>
+            <li>{% include t.html k="help.f.menu.4" %}</li>
+            <li>{% include t.html k="help.f.menu.5" %}</li>
+            <li>{% include t.html k="help.f.menu.6" %}</li>
+            <li>{% include t.html k="help.f.reorder" %}</li>
+          </ol>
+        </details>
+        <details data-family="menuSettings">
+          <summary>{% include t.html k="help.f.menuSettings" %}</summary>
+          <ol>
+            <li>{% include t.html k="help.f.menu.1" %}</li>
+            <li>{% include t.html k="help.f.menuSettings.2" %}</li>
+            <li>{% include t.html k="help.f.menu.3" %}</li>
+            <li>{% include t.html k="help.f.menu.4" %}</li>
+            <li>{% include t.html k="help.f.menu.5" %}</li>
+            <li>{% include t.html k="help.f.menuSettings.6" %}</li>
+            <li>{% include t.html k="help.f.reorder" %}</li>
+          </ol>
+        </details>
+        <details data-family="up">
+          <summary>{% include t.html k="help.f.up" %}</summary>
+          <ol>
+            <li>{% include t.html k="help.f.up.1" %}</li>
+            <li>{% include t.html k="help.f.up.2" %}</li>
+            <li>{% include t.html k="help.f.menu.3" %}</li>
+            <li>{% include t.html k="help.f.menu.4" %}</li>
+            <li>{% include t.html k="help.f.menu.5" %}</li>
+            <li>{% include t.html k="help.f.menu.6" %}</li>
+            <li>{% include t.html k="help.f.reorder" %}</li>
+          </ol>
+        </details>
+        <details data-family="start">
+          <summary>{% include t.html k="help.f.start" %}</summary>
+          <ol>
+            <li>{% include t.html k="help.f.start.1" %}</li>
+            <li>{% include t.html k="help.f.start.2" %}</li>
+            <li>{% include t.html k="help.f.start.3" %}</li>
+            <li>{% include t.html k="help.f.start.4" %}</li>
+            <li>{% include t.html k="help.f.menu.5" %}</li>
+            <li>{% include t.html k="help.f.menu.6" %}</li>
+            <li>{% include t.html k="help.f.start.7" %}</li>
+          </ol>
+        </details>
+        <details data-family="swipe">
+          <summary>{% include t.html k="help.f.swipe" %}</summary>
+          <ol>
+            <li>{% include t.html k="help.f.swipe.1" %}</li>
+            <li>{% include t.html k="help.f.start.3" %}</li>
+            <li>{% include t.html k="help.f.swipe.3" %}</li>
+            <li>{% include t.html k="help.f.swipe.4" %}</li>
+            <li>{% include t.html k="help.f.swipe.5" %}</li>
+          </ol>
+        </details>
+        <details data-family="pressA">
+          <summary>{% include t.html k="help.f.pressA" %}</summary>
+          <ol>
+            <li>{% include t.html k="help.f.pressA.1" %}</li>
+            <li>{% include t.html k="help.f.pressA.2" %}</li>
+            <li>{% include t.html k="help.f.touch.3" %}</li>
+            <li>{% include t.html k="help.f.touch.4" %}</li>
+            <li>{% include t.html k="help.f.touch.5" %}</li>
+          </ol>
+        </details>
+        <details data-family="holdB">
+          <summary>{% include t.html k="help.f.holdB" %}</summary>
+          <ol>
+            <li>{% include t.html k="help.f.holdB.1" %}</li>
+            <li>{% include t.html k="help.f.holdB.2" %}</li>
+            <li>{% include t.html k="help.f.touch.3" %}</li>
+            <li>{% include t.html k="help.f.touch.4" %}</li>
+            <li>{% include t.html k="help.f.touch.5" %}</li>
+          </ol>
+        </details>
+        <details data-family="s50">
+          <summary>{% include t.html k="help.f.s50" %}</summary>
+          <ol>
+            <li>{% include t.html k="help.f.s50.1" %}</li>
+            <li>{% include t.html k="help.f.s50.2" %}</li>
+            <li>{% include t.html k="help.f.touch.3" %}</li>
+            <li>{% include t.html k="help.f.touch.4" %}</li>
+            <li>{% include t.html k="help.f.touch.5" %}</li>
+          </ol>
+        </details>
+        <details data-family="s70">
+          <summary>{% include t.html k="help.f.s70" %}</summary>
+          <ol>
+            <li>{% include t.html k="help.f.s70.1" %}</li>
+            <li>{% include t.html k="help.f.s50.2" %}</li>
+            <li>{% include t.html k="help.f.s70.3" %}</li>
+            <li>{% include t.html k="help.f.s70.4" %}</li>
+            <li>{% include t.html k="help.f.start.7" %}</li>
+          </ol>
+        </details>
+      </div>
+      </details>
+      <p class="muted">{% include t.html k="help.add.tip" %}</p>
+
+      <h2 id="code">{% include t.html k="help.code" %}</h2>
+      <p>{% include t.html k="help.code0" %}</p>
+      <p>{% include t.html k="help.code0b" %}</p>
+      <ol>
+        <li>{% include t.html k="help.code1" %}</li>
+        <li>{% include t.html k="help.code2" %}</li>
+        <li>{% include t.html k="help.code3" %}</li>
+        <li>{% include t.html k="help.code4" %}</li>
+      </ol>
+      <p>{% include t.html k="help.code6" %}</p>
+      <div class="callout">{% include t.html k="help.code5" %}</div>
+
+      <h2 id="settings">{% include t.html k="help.settings" %}</h2>
+      <p>{% include t.html k="help.settings0" %}</p>
+
+      <h2 id="layouts">{% include t.html k="help.layouts" %}</h2>
+      <p>{% include t.html k="help.layouts0" %}</p>
+
+      <h2 id="fit">{% include t.html k="help.fit" %}</h2>
+      <p>{% include t.html k="help.fit0" %}</p>
+
+      <h2 id="contact">{% include t.html k="help.contact" %}</h2>
+      <p>{% include t.html k="help.contact0" %}</p>
+      <form class="contact-form" id="contact-form" novalidate>
+        <div class="form-row">
+          <div class="form-field">
+            <label for="contact-name">{% include t.html k="help.form.name" %}</label>
+            <input type="text" id="contact-name" name="name" autocomplete="name" maxlength="100" required>
+          </div>
+          <div class="form-field">
+            <label for="contact-email">{% include t.html k="help.form.email" %}</label>
+            <input type="email" id="contact-email" name="email" autocomplete="email" inputmode="email" maxlength="254" required>
+          </div>
+        </div>
+        <div class="form-field">
+          <label for="contact-watch">{% include t.html k="help.form.watch" %}</label>
+          <select id="contact-watch" name="watch">
+            <option value="">{% include t.html k="help.form.watch.none" %}</option>
+            <option value="Other watch">{% include t.html k="help.form.watch.other" %}</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label for="contact-message">{% include t.html k="help.form.message" %}</label>
+          <textarea id="contact-message" name="message" rows="6" maxlength="10000" required placeholder="{% include ta.html k="help.form.message.hint" %}"></textarea>
+        </div>
+        <div class="form-field">
+          <span class="label" id="contact-files-label">{% include t.html k="help.form.files" %}</span>
+          <label class="drop" for="contact-files">
+            <input type="file" id="contact-files" multiple accept="image/*,video/mp4,video/quicktime,video/webm,.heic,.heif,.pdf,.txt,.log,.csv,.json,.fit,.gpx,.tcx,.zip" aria-describedby="contact-files-hint">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.4 11.1-8.5 8.5a5.5 5.5 0 0 1-7.8-7.8l8.5-8.5a3.7 3.7 0 0 1 5.2 5.2l-8.5 8.5a1.8 1.8 0 0 1-2.6-2.6l7.8-7.8"/></svg>
+            <span><strong>{% include t.html k="help.form.files.add" %}</strong> <span class="drop-or">{% include t.html k="help.form.files.drop" %}</span></span>
+          </label>
+          <p class="hint" id="contact-files-hint">{% include t.html k="help.form.files.hint" %}</p>
+          <ul class="file-list" id="contact-file-list" aria-labelledby="contact-files-label"></ul>
+        </div>
+        <div class="honeypot" aria-hidden="true">
+          <label for="contact-website">Website</label>
+          <input type="text" id="contact-website" name="website" tabindex="-1" autocomplete="off">
+        </div>
+        <div class="turnstile" id="contact-turnstile"></div>
+        <p class="form-error" id="contact-error" role="alert" hidden></p>
+        <div class="form-actions">
+          <button class="button primary" type="submit" id="contact-send"><span>{% include t.html k="help.form.send" %}</span></button>
+          <p class="hint">{% include t.html k="help.form.privacy" %}</p>
+        </div>
+      </form>
+      <div class="contact-sent" id="contact-sent" tabindex="-1" hidden>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+        <div>
+          <h3>{% include t.html k="help.form.sent" %}</h3>
+          <p>{% include t.html k="help.form.sent0" %}</p>
+          <button class="link" type="button" id="contact-again">{% include t.html k="help.form.again" %}</button>
+        </div>
+      </div>
+      <div hidden id="contact-messages">
+        <span data-error="required">{% include t.html k="help.form.err.required" %}</span>
+        <span data-error="email">{% include t.html k="help.form.err.email" %}</span>
+        <span data-error="too_big">{% include t.html k="help.form.err.big" %}</span>
+        <span data-error="type">{% include t.html k="help.form.err.type" %}</span>
+        <span data-error="captcha">{% include t.html k="help.form.err.captcha" %}</span>
+        <span data-error="rate">{% include t.html k="help.form.err.rate" %}</span>
+        <span data-error="failed">{% include t.html k="help.form.err.failed" %}</span>
+        <span data-error="offline">{% include t.html k="help.form.err.offline" %}</span>
+        <span data-msg="sending">{% include t.html k="help.form.sending" %}</span>
+        <span data-msg="remove">{% include t.html k="help.form.files.remove" %}</span>
+      </div>
+    </div>
+    </div>
+  </main>

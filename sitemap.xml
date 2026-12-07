@@ -1,0 +1,19 @@
+---
+layout: null
+---
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+{%- assign langs = site.data.languages | where: "enabled", true -%}
+{%- comment -%} Every page that search engines should list, in every language. The code page is left out (noindex). {%- endcomment -%}
+{%- assign suffixes = "" | split: "" | push: "" | push: "setup/" | push: "help/" -%}
+{%- for l in langs -%}{%- for s in suffixes %}
+  <url>
+    <loc>{{ site.url }}{% if l.slug != '' %}/{{ l.slug }}{% endif %}/{{ s }}</loc>
+    <lastmod>{{ site.time | date_to_xmlschema }}</lastmod>
+    {%- for a in langs %}
+    <xhtml:link rel="alternate" hreflang="{{ a.hreflang }}" href="{{ site.url }}{% if a.slug != '' %}/{{ a.slug }}{% endif %}/{{ s }}"/>
+    {%- endfor %}
+    <xhtml:link rel="alternate" hreflang="x-default" href="{{ site.url }}/{{ s }}"/>
+  </url>
+{%- endfor -%}{%- endfor %}
+</urlset>

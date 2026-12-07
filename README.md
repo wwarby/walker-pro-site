@@ -3,18 +3,22 @@
 The website for [Walker Pro](https://walker-pro.wwarby.com), a Garmin Connect IQ data field for walkers, hikers and
 climbers, with the setup page that turns a screen design into a setup code for the app's settings.
 
-Plain HTML, CSS and JavaScript modules, served by GitHub Pages from `main`. No build step.
+A plain Jekyll site that GitHub Pages builds on every push to `main`, the same setup as the Rainbow Yatzy site. Pages,
+styles and scripts are plain HTML, CSS and JavaScript modules; Jekyll only builds one copy of each page per language.
 
 | Path | What |
 | --- | --- |
-| `index.html` | Home page |
-| `setup/` | Setup page (the composer): pick a watch, a layout and every field, then copy the code |
-| `help/` | Installing, adding the field to an activity (menu steps for every watch, from Garmin's manuals), applying a code |
-| `code/` | Opened on a phone from the setup page's QR code or link: the code after `#c=`, a Copy button and the steps to apply it. The code never leaves the browser |
+| `_layouts/home.html` | Home page |
+| `_layouts/setup.html` | Setup page (the composer): pick a watch, a layout and every field, then copy the code |
+| `_layouts/help.html` | Installing, adding the field to an activity (menu steps for every watch, from Garmin's manuals), applying a code |
+| `_layouts/code.html` | Opened on a phone from the setup page's QR code or link: the code after `#c=`, a Copy button and the steps to apply it. The code never leaves the browser |
+| `_layouts/base.html` | Every page's head (SEO and language tags), header, language menu and footer |
+| `_data/i18n/<code>.yml` | Every word on the site, one file per language. `en.yml` is the master copy |
+| `_data/languages.yml` | The languages, their address folders and which are switched on |
+| `index.html`, `setup/`, `help/`, `code/`, `<lang>/...` | Stubs that build each page in each language (made by `scripts/i18n.py`) |
 | `assets/js/watch.js` | Draws a Walker Pro screen as SVG, following the app's layout rules |
 | `assets/js/setupcode.js` | Setup code encoder and decoder. Must match `scripts/setup_code.py` in the app repo |
 | `assets/data/`, `assets/icons/` | Field catalogue, watch list and field icons, exported from the app repo |
-| `assets/i18n/` | Translations. `en.json` is generated; other languages are added once English is final |
 | `assets/js/vendor/qrcode.mjs` | QR code generator by Kazuhiko Arase, MIT licence, unchanged from npm `qrcode-generator` 2.0.4 |
 | `assets/fonts/` | Plus Jakarta Sans (variable, Latin and Latin Extended), self-hosted, SIL Open Font License |
 
@@ -46,15 +50,31 @@ python3 scripts/export_site.py ../walker-pro-site
 
 ## Languages
 
-English is written in the pages, on elements with `data-i18n` keys. `python3 scripts/extract_strings.py` writes
-`assets/i18n/en.json`, the list to translate. Add a translated file as `assets/i18n/<code>.json` and its language to
-`LANGUAGES` in `assets/js/i18n.js`. Visitors get, in order: the language they picked, the language of the country
-their IP address is in (from Cloudflare's trace endpoint), their browser's language, or English.
+The site is in every language the watch app is: English at `/`, the others under `/de/`, `/fr/`, `/zh-hans/` and so
+on. Each page carries a canonical link, `hreflang` links to every language plus `x-default`, and a translated title
+and description; `sitemap.xml` lists every page in every language.
+
+- **Changing English text:** edit `_data/i18n/en.yml` (page text) or the `t("key", "English")` call in the script,
+  then run `python3 scripts/i18n.py`. It copies script and catalogue text into `en.yml`, makes any missing language
+  pages, and lists the keys each language is missing or whose English has changed. Translate those in every
+  `_data/i18n/<code>.yml`, then run `python3 scripts/i18n.py --mark-translated`. Until then, a missing key shows in
+  English.
+- **New text in a layout:** `{% include t.html k="section.name" %}`, or `ta.html` inside an HTML attribute, and add
+  the key to `en.yml`.
+- **Translations** keep the HTML tags, links and `{placeholders}` (the script checks). Garmin's own names (Connect IQ,
+  Garmin Connect, Body Battery, fēnix) and the layout names stay as they are. Garmin menu names on the help page
+  follow Garmin's localised manuals where possible.
+- **Adding a language:** add it to `_data/languages.yml`, add `_data/i18n/<code>.yml`, run `python3 scripts/i18n.py`.
+
+Which language a visitor sees: one they picked in the language menu (kept in the browser for good), else on the
+English pages the language of the country Cloudflare places their IP address in (from Cloudflare's public
+`cdn-cgi/trace`, so the site needs no Cloudflare setup), else the first of their browser's languages the site has,
+else English. The first guess is remembered, so the lookup happens once. Search engines are never redirected.
 
 ## Local preview
 
 ```
-python3 -m http.server 8000
+bundle install && bundle exec jekyll serve      # http://localhost:4000
 ```
 
 Photos: Adrià Sánchez Roqué and Grant Ritchie, on Unsplash (Unsplash License).
