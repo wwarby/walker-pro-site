@@ -94,7 +94,7 @@ p { margin: 0 0 1em; text-wrap: pretty; }
   .nav { gap: 2px; }
   .nav a:not(.button) { padding: 8px 9px; font-size: 0.92rem; }
   .nav .button { margin-inline-start: 4px; }
-  .lang--nav select { max-width: 6.5em; }
+  .site-header .lang--nav select { max-width: 6.5em; } /* outranks the default 9.5em rule below */
 }
 @media (max-width: 760px) {
   .site-header .wrap { gap: 10px; }
