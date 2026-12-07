@@ -82,7 +82,8 @@ function esc(text) {
 
 export function effectiveLayout(catalogue, layoutId, width) {
   let id = Math.min(Math.max(layoutId | 0, 0), catalogue.layouts.length - 1);
-  while (id > 0 && width < catalogue.layouts[id].minWidth) id--;
+  // A layout too wide for the screen gives way to its fallback, as on the watch (Catalogue.LAYOUT_FALLBACK)
+  while (id > 0 && width < catalogue.layouts[id].minWidth) id = catalogue.layouts[id].fallback ?? id - 1;
   return catalogue.layouts[id];
 }
 

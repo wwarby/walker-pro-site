@@ -1191,6 +1191,7 @@
    "key": "CLASSIC",
    "name": "Classic (Walker)",
    "minWidth": 0,
+   "fallback": 0,
    "bands": [
     {
      "kind": "row",
@@ -1221,6 +1222,7 @@
    "key": "COMPACT",
    "name": "Compact (bigger digits)",
    "minWidth": 0,
+   "fallback": 0,
    "bands": [
     {
      "kind": "large",
@@ -1244,6 +1246,7 @@
    "key": "CLASSIC_PLUS",
    "name": "Classic Plus",
    "minWidth": 240,
+   "fallback": 0,
    "bands": [
     {
      "kind": "row",
@@ -1281,6 +1284,7 @@
    "key": "DENSE",
    "name": "Dense",
    "minWidth": 360,
+   "fallback": 2,
    "bands": [
     {
      "kind": "row",
@@ -1325,6 +1329,7 @@
    "key": "BIG_SCREEN",
    "name": "Big screen",
    "minWidth": 416,
+   "fallback": 3,
    "bands": [
     {
      "kind": "row",
