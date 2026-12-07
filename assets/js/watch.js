@@ -21,8 +21,8 @@ function textOn(hex) {
   const l = 0.2126 * r + 0.7152 * g + 0.0722 * b;
   return (l + 0.05) / 0.05 >= 1.05 / (l + 0.05) ? "#000000" : "#ffffff";
 }
-// label: the large band's labels; faint: the labels beside values in the rows and lower bands (Theme.LABEL)
-const COLORS = { text: "#ffffff", grey: "#8a8a8a", divider: "#9a9a9a", progress: "#29d65f", label: "#ffffff", faint: "#aaaaaa" };
+// label: every label, white like the values (Theme.LABEL)
+const COLORS = { text: "#ffffff", grey: "#8a8a8a", divider: "#9a9a9a", progress: "#29d65f", label: "#ffffff" };
 
 // Progress measures: a sample fill for the preview, and the watch's colour for each (source/Progress.mc)
 const PROGRESS_SAMPLE = {
@@ -123,6 +123,7 @@ function pick(tries, strict, width, smaller, room, iconSpace, labelSpace, bothSp
  *   battery     the battery charge to show on the bottom line, 75 if left out
  *   graph       the graph shown above the bottom line (settings.graph), or 0 for none, as on watches without graphs
  *   shown       an object to fill with what each slot shows beside its value on this screen: { 3: 2, ... } by slot
+ *   scaledLabels  whether the watch draws labels below its smallest font (devices.json); by screen width if left out
  */
 export function renderWatch(o) {
   const W = o.width;
@@ -141,8 +142,13 @@ export function renderWatch(o) {
   const strict = cat.showStrict ?? 4;
   const shown = o.shown || {};
   const spacing = margin / 2 + 1;
-  // Labels beside values are in the watch's smallest font
-  const labelSize = Math.max(10, W * 0.05);
+  // Every label is in the watch's smallest font (FONT_XTINY, about 4.6% of the screen and never below 13 pixels), scaled
+  // to 75% on watches that can (o.scaledLabels: 360 pixels and wider, Connect IQ 5.1), but no smaller than 15 pixels
+  // (Theme.labelFont)
+  const xtiny = Math.max(13, W * 0.046);
+  const labelSize = (o.scaledLabels ?? W >= 360) ? Math.min(xtiny, Math.max(15, xtiny * 0.75)) : xtiny;
+  // An icon beside a large-band label is scaled down to the label's size (WalkerProView.labelIconHeight)
+  const labelIcon = Math.round(Math.min(W * (round ? 0.065 : 0.055), labelSize * 1.05));
   const layout = effectiveLayout(cat, st.layout, W);
   const iconSize = Math.round(W * (round ? 0.11 : 0.085));
   const smallIcon = Math.round(W * (round ? 0.065 : 0.055));
@@ -292,7 +298,7 @@ export function renderWatch(o) {
     }
   }
 
-  // One line of value + units, with an optional small icon and faint label on its outer side, centred or either side
+  // One line of value + units, with an optional small icon and small label on its outer side, centred or either side
   // of the centre line. Returns what it showed beside the value (0 for nothing).
   const inline = (id, x, yc, cap, maxWidth, anchor, tryList = []) => {
     const f = field(id);
@@ -317,7 +323,7 @@ export function renderWatch(o) {
       image(icon, out < 0 ? edge - iconSpace : edge + spacing, yc - smallIcon / 2, smallIcon);
       edge += out * iconSpace;
     }
-    if (want & 2) text(edge + out * labelSpace, yc, labelSize, f.label, out < 0 ? "start" : "end", COLORS.faint, 500);
+    if (want & 2) text(edge + out * labelSpace, yc, labelSize, f.label, out < 0 ? "start" : "end", COLORS.label, 500);
     return want;
   };
 
@@ -386,7 +392,6 @@ export function renderWatch(o) {
       const valueY = b.top + h * 0.64;
       const badgeY = b.top + h * 0.31;
       const valueCap = h * 0.33;
-      const labelCap = h * 0.13;
       const centre = field(st[`s${b.slots[1]}`]);
       const badgeText = centre ? value(centre) : "";
       // The centre value can be as tall as 0.22 of the band; it sits level with its neighbours, or lower to
@@ -405,14 +410,11 @@ export function renderWatch(o) {
       const outerFields = [field(st[`s${b.slots[0]}`]), field(st[`s${b.slots[2]}`])];
       let size = valueCap * EM_PER_CAP;
       for (const f of outerFields) if (f) size = fit(value(f), size, columnWidth);
-      let labelSize = labelCap * EM_PER_CAP;
-      for (const f of outerFields) if (f) labelSize = fit(f.label, labelSize, (cx - columnX) * 2 - margin * 2, 500);
       // Labels slide towards the centre to stay on screen, but not into the badge, and are left out if they can't fit
-      const labelLeft = cx - halfChord(farEdge(labelY, labelCap)) + margin / 2;
+      const labelLeft = cx - halfChord(farEdge(labelY, labelSize / EM_PER_CAP)) + margin / 2;
       const labelRight = cx - margin / 2 - (centre ? W * 0.0625 : 0);
-      const labelIcon = Math.round(W * (round ? 0.065 : 0.055));
-      // The label, its icon, or both (the first of the slot's tries that fits): the label shrinks to make room for the
-      // icon, then the icon goes, and a label too long for any room is left out (as on the watch)
+      // The label, its icon, or both (the first of the slot's tries that fits): the icon goes if the pair doesn't fit,
+      // and a label too long for the room is left out (as on the watch)
       outerFields.forEach((f, i) => {
         if (!f) return;
         const slot = b.slots[i === 0 ? 0 : 2];
@@ -420,25 +422,18 @@ export function renderWatch(o) {
         const room = labelRight - labelLeft;
         const icon = iconFile(f) && labelY - labelIcon / 2 >= b.top && labelY + labelIcon / 2 <= valueY - valueCap * 0.55 ? iconFile(f) : null;
         const iconSpace = icon ? labelIcon + margin / 2 : Infinity;
-        const labelSpace = textWidth(f.label, fit(f.label, labelSize, room, 500), 500);
-        const want = pick(tries("large", slot), strict, 0, 0, room, iconSpace, labelSpace, iconSpace + labelSpace);
+        const labelWidth = textWidth(f.label, labelSize, 500);
+        const want = pick(tries("large", slot), strict, 0, 0, room, iconSpace, labelWidth, iconSpace + labelWidth);
         shown[slot] = want;
-        let useIcon = want & 1 ? icon : null;
-        let iconRoom = useIcon ? iconSpace : 0;
-        const label = want & 2 ? f.label : "";
-        let sizeNow = fit(label, labelSize, room - iconRoom, 500);
-        if (useIcon && label && sizeNow < labelSize * 0.6) {
-          useIcon = null;
-          iconRoom = 0;
-          sizeNow = fit(label, labelSize, room, 500);
-        }
-        const width = label ? textWidth(label, sizeNow, 500) : 0;
-        if (iconRoom + width <= room && (useIcon || width)) {
+        const useIcon = want & 1 && !(want === 3 && iconSpace + labelWidth > room) ? icon : null;
+        const iconRoom = useIcon ? iconSpace : 0;
+        const width = want & 2 && labelWidth <= room ? labelWidth : 0;
+        if (useIcon || width) {
           const total = width ? iconRoom + width : labelIcon;
           let left = Math.min(Math.max(columnX - total / 2, labelLeft), labelRight - total);
           if (i === 1) left = W - left - total;
           if (useIcon) image(useIcon, left, labelY - labelIcon / 2, labelIcon);
-          if (width) text(left + iconRoom, labelY, sizeNow, label, "start", COLORS.label, 500);
+          if (width) text(left + iconRoom, labelY, labelSize, f.label, "start", COLORS.label, 500);
         }
         text(x, valueY, size, value(f), "middle");
       });
@@ -448,7 +443,7 @@ export function renderWatch(o) {
         0, textWidth(centre.label, labelSize, 500), Infinity) : 0;
       if (centre) shown[b.slots[1]] = badgeWant;
       if (centre && badgeWant === 2) {
-        text(cx, labelY, labelSize, centre.label, "middle", COLORS.faint, 500);
+        text(cx, labelY, labelSize, centre.label, "middle", COLORS.label, 500);
         text(cx, valueY, fit(badgeText, badgeSize, badgeHalf * 2 + margin), badgeText, "middle");
       } else if (centre) {
         if (centre.key === "HEART_RATE") {
@@ -513,7 +508,7 @@ export function renderWatch(o) {
           image(icon, left ? edge : edge - smallIcon, iconY - smallIcon / 2, smallIcon);
           edge += inward * (smallIcon + spacing);
         }
-        if (want >= 2) text(edge, iconY, labelSize, f.label, left ? "start" : "end", COLORS.faint, 500);
+        if (want >= 2) text(edge, iconY, labelSize, f.label, left ? "start" : "end", COLORS.label, 500);
         if (single) {
           text(x, iconY, fit(upper, size, width), upper, anchor);
         } else {

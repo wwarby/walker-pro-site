@@ -8,7 +8,8 @@
   "amoled": true,
   "premium": true,
   "weather": true,
-  "workout": false
+  "workout": false,
+  "scaledLabels": true
  },
  {
   "id": "approachs7042mm",
@@ -19,7 +20,8 @@
   "amoled": true,
   "premium": true,
   "weather": true,
-  "workout": false
+  "workout": false,
+  "scaledLabels": true
  },
  {
   "id": "approachs7047mm",
@@ -30,7 +32,8 @@
   "amoled": true,
   "premium": true,
   "weather": true,
-  "workout": false
+  "workout": false,
+  "scaledLabels": true
  },
  {
   "id": "approachs7243mm",
@@ -41,7 +44,8 @@
   "amoled": true,
   "premium": true,
   "weather": true,
-  "workout": true
+  "workout": true,
+  "scaledLabels": true
  },
  {
   "id": "approachs7247mm",
@@ -52,7 +56,8 @@
   "amoled": true,
   "premium": true,
   "weather": true,
-  "workout": true
+  "workout": true,
+  "scaledLabels": true
  },
  {
   "id": "d2airx10",
@@ -63,7 +68,8 @@
   "amoled": true,
   "premium": true,
   "weather": true,
-  "workout": false
+  "workout": false,
+  "scaledLabels": false
  },
  {
   "id": "d2delta",
@@ -74,7 +80,8 @@
   "amoled": false,
   "premium": false,
   "weather": false,
-  "workout": false
+  "workout": false,
+  "scaledLabels": false
  },
  {
   "id": "d2deltapx",
@@ -85,7 +92,8 @@
   "amoled": false,
   "premium": false,
   "weather": false,
-  "workout": false
+  "workout": false,
+  "scaledLabels": false
  },
  {
   "id": "d2deltas",
@@ -96,7 +104,8 @@
   "amoled": false,
   "premium": false,
   "weather": false,
-  "workout": false
+  "workout": false,
+  "scaledLabels": false
  },
  {
   "id": "d2mach1",
@@ -107,7 +116,8 @@
   "amoled": true,
   "premium": true,
   "weather": true,
-  "workout": true
+  "workout": true,
+  "scaledLabels": true
  },
  {
   "id": "d2mach2",
@@ -118,7 +128,8 @@
   "amoled": true,
   "premium": false,
   "weather": true,
-  "workout": true
+  "workout": true,
+  "scaledLabels": true
  },
  {
   "id": "d2mach2pro",
@@ -129,7 +140,8 @@
   "amoled": true,
   "premium": false,
   "weather": true,
-  "workout": true
+  "workout": true,
+  "scaledLabels": true
  },
  {
   "id": "descentg2",
@@ -140,7 +152,8 @@
   "amoled": true,
   "premium": true,
   "weather": true,
-  "workout": false
+  "workout": false,
+  "scaledLabels": true
  },
  {
   "id": "descentmk1",
@@ -151,7 +164,8 @@
   "amoled": false,
   "premium": false,
   "weather": false,
-  "workout": false
+  "workout": false,
+  "scaledLabels": false
  },
  {
   "id": "descentmk2",
@@ -162,7 +176,8 @@
   "amoled": false,
   "premium": false,
   "weather": true,
-  "workout": false
+  "workout": false,
+  "scaledLabels": false
  },
  {
   "id": "descentmk2s",
@@ -173,7 +188,8 @@
   "amoled": false,
   "premium": false,
   "weather": true,
-  "workout": false
+  "workout": false,
+  "scaledLabels": false
  },
  {
   "id": "descentmk343mm",
@@ -184,7 +200,8 @@
   "amoled": true,
   "premium": true,
   "weather": true,
-  "workout": false
+  "workout": false,
+  "scaledLabels": true
  },
  {
   "id": "descentmk351mm",
@@ -195,7 +212,8 @@
   "amoled": true,
   "premium": true,
   "weather": true,
-  "workout": false
+  "workout": false,
+  "scaledLabels": true
  },
  {
   "id": "enduro3",
@@ -206,7 +224,8 @@
   "amoled": false,
   "premium": false,
   "weather": true,
-  "workout": true
+  "workout": true,
+  "scaledLabels": false
  },
  {
   "id": "enduro4",
@@ -217,7 +236,8 @@
   "amoled": false,
   "premium": false,
   "weather": true,
-  "workout": true
+  "workout": true,
+  "scaledLabels": false
  },
  {
   "id": "epix2",
@@ -228,7 +248,8 @@
   "amoled": true,
   "premium": true,
   "weather": true,
-  "workout": true
+  "workout": true,
+  "scaledLabels": true
  },
  {
   "id": "epix2pro42mm",
@@ -239,7 +260,8 @@
   "amoled": true,
   "premium": true,
   "weather": true,
-  "workout": true
+  "workout": true,
+  "scaledLabels": true
  },
  {
   "id": "epix2pro47mm",
@@ -250,7 +272,8 @@
   "amoled": true,
   "premium": true,
   "weather": true,
-  "workout": true
+  "workout": true,
+  "scaledLabels": true
  },
  {
   "id": "epix2pro51mm",
@@ -261,7 +284,8 @@
   "amoled": true,
   "premium": true,
   "weather": true,
-  "workout": true
+  "workout": true,
+  "scaledLabels": true
  },
  {
   "id": "fr165",
@@ -272,7 +296,8 @@
   "amoled": true,
   "premium": true,
   "weather": true,
-  "workout": true
+  "workout": true,
+  "scaledLabels": true
  },
  {
   "id": "fr165m",
@@ -283,7 +308,8 @@
   "amoled": true,
   "premium": true,
   "weather": true,
-  "workout": true
+  "workout": true,
+  "scaledLabels": true
  },
  {
   "id": "fr170",
@@ -294,7 +320,8 @@
   "amoled": true,
   "premium": true,
   "weather": true,
-  "workout": true
+  "workout": true,
+  "scaledLabels": true
  },
  {
   "id": "fr170m",
@@ -305,7 +332,8 @@
   "amoled": true,
   "premium": true,
   "weather": true,
-  "workout": true
+  "workout": true,
+  "scaledLabels": true
  },
  {
   "id": "fr245m",
@@ -316,7 +344,8 @@
   "amoled": false,
   "premium": false,
   "weather": true,
-  "workout": false
+  "workout": false,
+  "scaledLabels": false
  },
  {
   "id": "fr255",
@@ -327,7 +356,8 @@
   "amoled": false,
   "premium": true,
   "weather": true,
-  "workout": true
+  "workout": true,
+  "scaledLabels": false
  },
  {
   "id": "fr255m",
@@ -338,7 +368,8 @@
   "amoled": false,
   "premium": true,
   "weather": true,
-  "workout": true
+  "workout": true,
+  "scaledLabels": false
  },
  {
   "id": "fr255s",
@@ -349,7 +380,8 @@
   "amoled": false,
   "premium": true,
   "weather": true,
-  "workout": true
+  "workout": true,
+  "scaledLabels": false
  },
  {
   "id": "fr255sm",
@@ -360,7 +392,8 @@
   "amoled": false,
   "premium": true,
   "weather": true,
-  "workout": true
+  "workout": true,
+  "scaledLabels": false
  },
  {
   "id": "fr265",
@@ -371,7 +404,8 @@
   "amoled": true,
   "premium": true,
   "weather": true,
-  "workout": true
+  "workout": true,
+  "scaledLabels": true
  },
  {
   "id": "fr265s",
@@ -382,7 +416,8 @@
   "amoled": true,
   "premium": true,
   "weather": true,
-  "workout": true
+  "workout": true,
+  "scaledLabels": true
  },
  {
   "id": "fr57042mm",
@@ -393,7 +428,8 @@
   "amoled": true,
   "premium": true,
   "weather": true,
-  "workout": true
+  "workout": true,
+  "scaledLabels": true
  },
  {
   "id": "fr57047mm",
@@ -404,7 +440,8 @@
   "amoled": true,
   "premium": true,
   "weather": true,
-  "workout": true
+  "workout": true,
+  "scaledLabels": true
  },
  {
   "id": "fr70",
@@ -415,7 +452,8 @@
   "amoled": true,
   "premium": true,
   "weather": true,
-  "workout": true
+  "workout": true,
+  "scaledLabels": true
  },
  {
   "id": "fr745",
@@ -426,7 +464,8 @@
   "amoled": false,
   "premium": false,
   "weather": true,
-  "workout": false
+  "workout": false,
+  "scaledLabels": false
  },
  {
   "id": "fr945",
@@ -437,7 +476,8 @@
   "amoled": false,
   "premium": false,
   "weather": true,
-  "workout": false
+  "workout": false,
+  "scaledLabels": false
  },
  {
   "id": "fr945lte",
@@ -448,7 +488,8 @@
   "amoled": false,
   "premium": false,
   "weather": true,
-  "workout": false
+  "workout": false,
+  "scaledLabels": false
  },
  {
   "id": "fr955",
@@ -459,7 +500,8 @@
   "amoled": false,
   "premium": true,
   "weather": true,
-  "workout": true
+  "workout": true,
+  "scaledLabels": false
  },
  {
   "id": "fr965",
@@ -470,7 +512,8 @@
   "amoled": true,
   "premium": true,
   "weather": true,
-  "workout": true
+  "workout": true,
+  "scaledLabels": true
  },
  {
   "id": "fr970",
@@ -481,7 +524,8 @@
   "amoled": true,
   "premium": false,
   "weather": true,
-  "workout": true
+  "workout": true,
+  "scaledLabels": true
  },
  {
   "id": "fenix5plus",
@@ -492,7 +536,8 @@
   "amoled": false,
   "premium": false,
   "weather": true,
-  "workout": false
+  "workout": false,
+  "scaledLabels": false
  },
  {
   "id": "fenix5splus",
@@ -503,7 +548,8 @@
   "amoled": false,
   "premium": false,
   "weather": true,
-  "workout": false
+  "workout": false,
+  "scaledLabels": false
  },
  {
   "id": "fenix5x",
@@ -514,7 +560,8 @@
   "amoled": false,
   "premium": false,
   "weather": false,
-  "workout": false
+  "workout": false,
+  "scaledLabels": false
  },
  {
   "id": "fenix5xplus",
@@ -525,7 +572,8 @@
   "amoled": false,
   "premium": false,
   "weather": true,
-  "workout": false
+  "workout": false,
+  "scaledLabels": false
  },
  {
   "id": "fenix6pro",
@@ -536,7 +584,8 @@
   "amoled": false,
   "premium": false,
   "weather": true,
-  "workout": false
+  "workout": false,
+  "scaledLabels": false
  },
  {
   "id": "fenix6spro",
@@ -547,7 +596,8 @@
   "amoled": false,
   "premium": false,
   "weather": true,
-  "workout": false
+  "workout": false,
+  "scaledLabels": false
  },
  {
   "id": "fenix6xpro",
@@ -558,7 +608,8 @@
   "amoled": false,
   "premium": false,
   "weather": true,
-  "workout": false
+  "workout": false,
+  "scaledLabels": false
  },
  {
   "id": "fenix7",
@@ -569,7 +620,8 @@
   "amoled": false,
   "premium": true,
   "weather": true,
-  "workout": true
+  "workout": true,
+  "scaledLabels": false
  },
  {
   "id": "fenix7pro",
@@ -580,7 +632,8 @@
   "amoled": false,
   "premium": true,
   "weather": true,
-  "workout": true
+  "workout": true,
+  "scaledLabels": false
  },
  {
   "id": "fenix7pronowifi",
@@ -591,7 +644,8 @@
   "amoled": false,
   "premium": true,
   "weather": true,
-  "workout": true
+  "workout": true,
+  "scaledLabels": false
  },
  {
   "id": "fenix7s",
@@ -602,7 +656,8 @@
   "amoled": false,
   "premium": true,
   "weather": true,
-  "workout": true
+  "workout": true,
+  "scaledLabels": false
  },
  {
   "id": "fenix7spro",
@@ -613,7 +668,8 @@
   "amoled": false,
   "premium": true,
   "weather": true,
-  "workout": true
+  "workout": true,
+  "scaledLabels": false
  },
  {
   "id": "fenix7x",
@@ -624,7 +680,8 @@
   "amoled": false,
   "premium": true,
   "weather": true,
-  "workout": true
+  "workout": true,
+  "scaledLabels": false
  },
  {
   "id": "fenix7xpro",
@@ -635,7 +692,8 @@
   "amoled": false,
   "premium": true,
   "weather": true,
-  "workout": true
+  "workout": true,
+  "scaledLabels": false
  },
  {
   "id": "fenix7xpronowifi",
@@ -646,7 +704,8 @@
   "amoled": false,
   "premium": true,
   "weather": true,
-  "workout": true
+  "workout": true,
+  "scaledLabels": false
  },
  {
   "id": "fenix843mm",
@@ -657,7 +716,8 @@
   "amoled": true,
   "premium": false,
   "weather": true,
-  "workout": true
+  "workout": true,
+  "scaledLabels": true
  },
  {
   "id": "fenix847mm",
@@ -668,7 +728,8 @@
   "amoled": true,
   "premium": false,
   "weather": true,
-  "workout": true
+  "workout": true,
+  "scaledLabels": true
  },
  {
   "id": "fenix8pro47mm",
@@ -679,7 +740,8 @@
   "amoled": true,
   "premium": false,
   "weather": true,
-  "workout": true
+  "workout": true,
+  "scaledLabels": true
  },
  {
   "id": "fenix8solar47mm",
@@ -690,7 +752,8 @@
   "amoled": false,
   "premium": false,
   "weather": true,
-  "workout": true
+  "workout": true,
+  "scaledLabels": false
  },
  {
   "id": "fenix8solar51mm",
@@ -701,7 +764,8 @@
   "amoled": false,
   "premium": false,
   "weather": true,
-  "workout": true
+  "workout": true,
+  "scaledLabels": false
  },
  {
   "id": "fenix943mm",
@@ -712,7 +776,8 @@
   "amoled": true,
   "premium": false,
   "weather": true,
-  "workout": true
+  "workout": true,
+  "scaledLabels": true
  },
  {
   "id": "fenix947mm",
@@ -723,7 +788,8 @@
   "amoled": true,
   "premium": false,
   "weather": true,
-  "workout": true
+  "workout": true,
+  "scaledLabels": true
  },
  {
   "id": "fenix9pro43mm",
@@ -734,7 +800,8 @@
   "amoled": true,
   "premium": false,
   "weather": true,
-  "workout": true
+  "workout": true,
+  "scaledLabels": true
  },
  {
   "id": "fenix9pro47mm",
@@ -745,7 +812,8 @@
   "amoled": true,
   "premium": false,
   "weather": true,
-  "workout": true
+  "workout": true,
+  "scaledLabels": true
  },
  {
   "id": "fenix9pro51mm",
@@ -756,7 +824,8 @@
   "amoled": true,
   "premium": false,
   "weather": true,
-  "workout": true
+  "workout": true,
+  "scaledLabels": true
  },
  {
   "id": "fenix9prosolar47mm",
@@ -767,7 +836,8 @@
   "amoled": false,
   "premium": false,
   "weather": true,
-  "workout": true
+  "workout": true,
+  "scaledLabels": false
  },
  {
   "id": "fenix9prosolar51mm",
@@ -778,7 +848,8 @@
   "amoled": false,
   "premium": false,
   "weather": true,
-  "workout": true
+  "workout": true,
+  "scaledLabels": false
  },
  {
   "id": "fenixe",
@@ -789,7 +860,8 @@
   "amoled": true,
   "premium": false,
   "weather": true,
-  "workout": true
+  "workout": true,
+  "scaledLabels": true
  },
  {
   "id": "instinct3amoled45mm",
@@ -800,7 +872,8 @@
   "amoled": true,
   "premium": false,
   "weather": true,
-  "workout": true
+  "workout": true,
+  "scaledLabels": true
  },
  {
   "id": "instinct3amoled50mm",
@@ -811,7 +884,8 @@
   "amoled": true,
   "premium": false,
   "weather": true,
-  "workout": true
+  "workout": true,
+  "scaledLabels": true
  },
  {
   "id": "instinctcrossoveramoled",
@@ -822,7 +896,8 @@
   "amoled": true,
   "premium": false,
   "weather": true,
-  "workout": true
+  "workout": true,
+  "scaledLabels": true
  },
  {
   "id": "marq2",
@@ -833,7 +908,8 @@
   "amoled": true,
   "premium": true,
   "weather": true,
-  "workout": true
+  "workout": true,
+  "scaledLabels": true
  },
  {
   "id": "marq2aviator",
@@ -844,7 +920,8 @@
   "amoled": true,
   "premium": true,
   "weather": true,
-  "workout": true
+  "workout": true,
+  "scaledLabels": true
  },
  {
   "id": "marq3",
@@ -855,7 +932,8 @@
   "amoled": true,
   "premium": false,
   "weather": true,
-  "workout": true
+  "workout": true,
+  "scaledLabels": true
  },
  {
   "id": "marqadventurer",
@@ -866,7 +944,8 @@
   "amoled": false,
   "premium": false,
   "weather": true,
-  "workout": false
+  "workout": false,
+  "scaledLabels": false
  },
  {
   "id": "marqathlete",
@@ -877,7 +956,8 @@
   "amoled": false,
   "premium": false,
   "weather": true,
-  "workout": false
+  "workout": false,
+  "scaledLabels": false
  },
  {
   "id": "marqaviator",
@@ -888,7 +968,8 @@
   "amoled": false,
   "premium": false,
   "weather": true,
-  "workout": false
+  "workout": false,
+  "scaledLabels": false
  },
  {
   "id": "marqcaptain",
@@ -899,7 +980,8 @@
   "amoled": false,
   "premium": false,
   "weather": true,
-  "workout": false
+  "workout": false,
+  "scaledLabels": false
  },
  {
   "id": "marqcommander",
@@ -910,7 +992,8 @@
   "amoled": false,
   "premium": false,
   "weather": true,
-  "workout": false
+  "workout": false,
+  "scaledLabels": false
  },
  {
   "id": "marqdriver",
@@ -921,7 +1004,8 @@
   "amoled": false,
   "premium": false,
   "weather": true,
-  "workout": false
+  "workout": false,
+  "scaledLabels": false
  },
  {
   "id": "marqexpedition",
@@ -932,7 +1016,8 @@
   "amoled": false,
   "premium": false,
   "weather": true,
-  "workout": false
+  "workout": false,
+  "scaledLabels": false
  },
  {
   "id": "marqgolfer",
@@ -943,7 +1028,8 @@
   "amoled": false,
   "premium": false,
   "weather": true,
-  "workout": false
+  "workout": false,
+  "scaledLabels": false
  },
  {
   "id": "venu2",
@@ -954,7 +1040,8 @@
   "amoled": true,
   "premium": true,
   "weather": true,
-  "workout": false
+  "workout": false,
+  "scaledLabels": false
  },
  {
   "id": "venu2plus",
@@ -965,7 +1052,8 @@
   "amoled": true,
   "premium": true,
   "weather": true,
-  "workout": false
+  "workout": false,
+  "scaledLabels": false
  },
  {
   "id": "venu2s",
@@ -976,7 +1064,8 @@
   "amoled": true,
   "premium": true,
   "weather": true,
-  "workout": false
+  "workout": false,
+  "scaledLabels": false
  },
  {
   "id": "venu3",
@@ -987,7 +1076,8 @@
   "amoled": true,
   "premium": true,
   "weather": true,
-  "workout": true
+  "workout": true,
+  "scaledLabels": true
  },
  {
   "id": "venu3s",
@@ -998,7 +1088,8 @@
   "amoled": true,
   "premium": true,
   "weather": true,
-  "workout": true
+  "workout": true,
+  "scaledLabels": true
  },
  {
   "id": "venu441mm",
@@ -1009,7 +1100,8 @@
   "amoled": true,
   "premium": true,
   "weather": true,
-  "workout": true
+  "workout": true,
+  "scaledLabels": true
  },
  {
   "id": "venu445mm",
@@ -1020,7 +1112,8 @@
   "amoled": true,
   "premium": true,
   "weather": true,
-  "workout": true
+  "workout": true,
+  "scaledLabels": true
  },
  {
   "id": "venusq2",
@@ -1031,7 +1124,8 @@
   "amoled": true,
   "premium": true,
   "weather": true,
-  "workout": false
+  "workout": false,
+  "scaledLabels": false
  },
  {
   "id": "venusq2m",
@@ -1042,7 +1136,8 @@
   "amoled": true,
   "premium": true,
   "weather": true,
-  "workout": false
+  "workout": false,
+  "scaledLabels": false
  },
  {
   "id": "venux1",
@@ -1053,7 +1148,8 @@
   "amoled": true,
   "premium": true,
   "weather": true,
-  "workout": true
+  "workout": true,
+  "scaledLabels": true
  },
  {
   "id": "vivoactive5",
@@ -1064,7 +1160,8 @@
   "amoled": true,
   "premium": true,
   "weather": true,
-  "workout": true
+  "workout": true,
+  "scaledLabels": true
  },
  {
   "id": "vivoactive6",
@@ -1075,6 +1172,7 @@
   "amoled": true,
   "premium": true,
   "weather": true,
-  "workout": true
+  "workout": true,
+  "scaledLabels": true
  }
 ]

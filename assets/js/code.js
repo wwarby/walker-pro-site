@@ -23,7 +23,7 @@ function show() {
   const watch = $("#code-watch");
   watch.className = `watch${device.shape === "rectangle" ? " rectangle" : ""}`;
   watch.innerHTML = renderWatch({
-    catalogue, width: device.width, height: device.height, shape: device.shape, iconBase,
+    catalogue, width: device.width, height: device.height, shape: device.shape, scaledLabels: device.scaledLabels, iconBase,
     metric: all.units === 2 ? false : all.units === 1 ? true : !/^en-US$/i.test(navigator.language),
     settings: all, graph: device.premium ? all.graph : 0,
   });
