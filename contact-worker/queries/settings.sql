@@ -16,12 +16,13 @@ ORDER BY setups DESC
 LIMIT 50;
 
 -- What each place shows beside its value, across setups: only places the setup's layout shows on its watch, each
--- setup once. A code from before the labels setting has none, which the watch reads as every place on auto.
+-- setup once (a small place counts when either of its two fields is set). A code from before the labels setting has
+-- none, which the watch reads as every place on auto.
 WITH shown AS (
   SELECT DISTINCT e.code, CAST(substr(f.key, 2) AS INTEGER) AS n,
     COALESCE(json_extract(e.settings, '$.labels'), 0) AS labels
   FROM events e, json_each(e.fields) f
-  WHERE e.action IN ('copy', 'link', 'share', 'phone-copy') AND f.key GLOB 's[0-9]*'
+  WHERE e.action IN ('copy', 'link', 'share', 'phone-copy') AND f.key GLOB '[st][0-9]*'
 )
 SELECT 's' || n AS place,
   CASE (labels >> (2 * (n - 1))) & 3 WHEN 0 THEN 'auto' WHEN 1 THEN 'icon' WHEN 2 THEN 'label' ELSE 'both' END AS shows,
