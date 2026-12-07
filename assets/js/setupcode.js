@@ -30,8 +30,10 @@ function toBase64Url(bytes) {
   return btoa(binary).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
 }
 
+// Anything that can't be part of a code is dropped, as the watch does: spaces before or after it, line breaks,
+// non-breaking and zero-width spaces, and quotes that copying from a chat or a web page can add
 function fromBase64Url(text) {
-  const clean = text.replace(/\s+/g, "").replace(/=+$/, "").replace(/-/g, "+").replace(/_/g, "/");
+  const clean = text.replace(/[^A-Za-z0-9+/_-]/g, "").replace(/-/g, "+").replace(/_/g, "/");
   const padded = clean + "=".repeat((4 - (clean.length % 4)) % 4);
   const binary = atob(padded);
   return Uint8Array.from(binary, (c) => c.charCodeAt(0));
