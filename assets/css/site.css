@@ -71,8 +71,8 @@ p { margin: 0 0 1em; text-wrap: pretty; }
 
 /* Header */
 .site-header {
-  position: sticky; top: 0; z-index: 50;
-  background: color-mix(in srgb, var(--bg) 72%, transparent);
+  position: sticky; top: 0; z-index: 50; padding-top: env(safe-area-inset-top);
+  background: color-mix(in srgb, var(--bg) 86%, transparent);
   backdrop-filter: saturate(170%) blur(16px);
   -webkit-backdrop-filter: saturate(170%) blur(16px);
   border-bottom: 1px solid rgba(255, 255, 255, 0.06);
@@ -96,11 +96,21 @@ p { margin: 0 0 1em; text-wrap: pretty; }
   .nav .button { margin-inline-start: 4px; }
   .site-header .lang--nav select { max-width: 6.5em; } /* outranks the default 9.5em rule below */
 }
+/* When the header row would overflow (the script after the header checks, in every language): the main button's
+   short label first, then on tablets the language menu shrinks to its globe, and on phones the main button leaves
+   the row (it is always in the menu) */
+.label-short { display: none; }
+.site-header.cta-short:not(.open) .label-short { display: inline; }
+.site-header.cta-short:not(.open) .nav .button { padding-inline: 14px; }
+.site-header.cta-short:not(.open) .label-full { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.site-header.lang-compact .lang--nav { width: 40px; padding: 0; justify-content: center; }
+.site-header.lang-compact .lang--nav select { position: absolute; inset: 0; width: 100%; max-width: none; opacity: 0; }
 @media (max-width: 760px) {
   .site-header .wrap { gap: 10px; }
   .nav { gap: 0; }
   .nav a:not(.button) { display: none; }
   .nav .button { margin-inline-start: 0; }
+  .site-header.open .menu-toggle { margin-inline-start: auto; }
   .menu-toggle {
     display: grid; place-items: center; width: 42px; height: 42px; flex: none; padding: 0; cursor: pointer;
     background: rgba(255, 255, 255, 0.05); border: 1px solid var(--line); border-radius: 12px; color: var(--text);
@@ -116,11 +126,8 @@ p { margin: 0 0 1em; text-wrap: pretty; }
   }
   .site-header.open .nav a:not(.button) { display: block; font-size: 1.08rem; padding: 13px 14px; color: var(--text); }
   .site-header.open .nav .button { margin-top: 10px; padding: 14px 22px; font-size: 1rem; }
-  .site-header:not(.open) .nav .button { display: none; }
-}
-@media (max-width: 760px) and (min-width: 440px) {
-  /* Room for the main button beside the menu button, except on the page it opens */
-  .site-header:not(.open) .nav .button:not([aria-current]) { display: inline-flex; }
+  /* Beside the menu button when it fits, except on the page it opens; always in the open menu */
+  .site-header:not(.open) .nav .button[aria-current], .site-header.cta-none:not(.open) .nav .button { display: none; }
 }
 
 /* Language menus (header and footer): a globe and the language's own name on a native select, so phones show
@@ -143,12 +150,15 @@ p { margin: 0 0 1em; text-wrap: pretty; }
 /* The watch and setup codes read left to right in every language (SVG text anchors flip in right-to-left pages) */
 svg, .watch, .code-box, .quick-code code { direction: ltr; }
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+/* Phones: the header's language menu moves to the foot of the open menu panel, full width */
+.lang--menu { display: none; }
 @media (max-width: 760px) {
-  .lang--nav { margin-inline-start: auto; min-height: 42px; border-radius: 12px; padding: 0 10px; }
-  .lang--nav select { font-size: 16px; max-width: 6.5em; } /* 16px: no zoom on iPhone */
-}
-@media (max-width: 440px) {
-  .lang--nav select { max-width: 4.6em; }
+  .site-header .lang--nav { display: none; }
+  .site-header.open .nav .lang--menu { display: flex; margin-top: 12px; min-height: 50px; padding: 0 16px; border-radius: 14px; gap: 10px; }
+  .lang--menu select { flex: 1; max-width: none; font-size: 16px; } /* 16px: no zoom on iPhone */
+  .lang--menu select, [dir="rtl"] .lang--menu select { padding-inline: 0 26px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffc061' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") right center / 16px no-repeat; }
+  [dir="rtl"] .lang--menu select { background-position: left center; }
 }
 
 /* Waiting on the visitor's country on a first visit: the page stays hidden for a moment rather than showing English
@@ -172,7 +182,7 @@ html:not([lang="en"]) .nav .button { white-space: nowrap; }
   position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 9px;
   min-height: 46px; padding: 13px 24px; border-radius: 999px; border: 1px solid transparent;
   font: 700 1rem/1 var(--font); letter-spacing: -0.005em; text-decoration: none; cursor: pointer;
-  transition: transform 0.15s ease, background 0.15s ease, box-shadow 0.2s ease, border-color 0.15s ease, color 0.15s ease;
+  transition: transform 0.15s ease, box-shadow 0.2s ease, border-color 0.15s ease, color 0.15s ease;
   white-space: nowrap; -webkit-tap-highlight-color: transparent;
 }
 .button:hover { transform: translateY(-1px); }
@@ -195,12 +205,13 @@ html:not([lang="en"]) .nav .button { white-space: nowrap; }
   background: radial-gradient(closest-side, color-mix(in srgb, var(--accent) 22%, transparent), transparent 70%);
   pointer-events: none;
 }
-/* Faint contour lines, like a map of the hills, fading out towards the text */
+/* Faint contour lines, like a map of the hills, fading out towards the text. Sized in pixels, not percentages of
+   the hero, so they keep the same shape on a tall phone as on a wide desktop. */
 .hero::after {
   content: ""; position: absolute; inset: 0; pointer-events: none;
   background:
-    repeating-radial-gradient(ellipse 60% 48% at 78% 38%, transparent 0 34px, rgba(255, 176, 90, 0.07) 34px 35px),
-    repeating-radial-gradient(ellipse 38% 30% at 18% 92%, transparent 0 30px, rgba(255, 176, 90, 0.045) 30px 31px);
+    repeating-radial-gradient(ellipse 860px 410px at 78% 38%, transparent 0 34px, rgba(255, 176, 90, 0.07) 34px 35px),
+    repeating-radial-gradient(ellipse 550px 260px at 18% 92%, transparent 0 30px, rgba(255, 176, 90, 0.045) 30px 31px);
   -webkit-mask-image: linear-gradient(100deg, transparent 15%, #000 60%);
           mask-image: linear-gradient(100deg, transparent 15%, #000 60%);
 }
@@ -282,7 +293,7 @@ section .eyebrow, .page-head .eyebrow {
 }
 section .eyebrow::before, .page-head .eyebrow::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 10px var(--accent); }
 @media (max-width: 760px) {
-  section { padding: 76px 0; }
+  section { padding: 64px 0; }
   section.tight { padding: 40px 0; }
   .section-head { margin-bottom: 36px; }
   .section-head p { font-size: 1.04rem; }
@@ -333,6 +344,11 @@ section .eyebrow::before, .page-head .eyebrow::before { content: ""; width: 6px;
   .show-card p { font-size: 0.94rem; }
 }
 @media (max-width: 400px) { .show-card { grid-template-columns: 1fr; text-align: center; justify-items: center; } .show-card .watch { max-width: 200px; } }
+@media (max-width: 1060px) {
+  .show-card .tag { display: block; margin-top: 12px; padding: 10px 0 0; border: 0; border-top: 1px solid var(--line); border-radius: 0; background: none;
+    color: var(--muted); font-size: 0.8rem; font-weight: 500; line-height: 1.45; }
+  .show-card .tag svg { display: inline-block; vertical-align: -2px; margin-inline-end: 5px; }
+}
 
 /* Field gallery: one group at a time, chosen from a row of tabs */
 .field-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
@@ -605,11 +621,22 @@ details.panel:not([open]) > summary:hover { background: rgba(255, 255, 255, 0.02
   .composer .panels::-webkit-scrollbar-thumb { background: var(--line-2); border-radius: 4px; }
   .quick-code { margin-top: 18px; }
   .composer .preview .hint { margin-top: 14px; }
+  /* Layouts, graphs and bar looks: a list, each choice a small watch with its name beside it, all in view */
+  .layout-options { grid-auto-flow: row; grid-template-columns: minmax(0, 1fr); grid-auto-columns: auto; overflow: visible;
+    margin-inline: 0; padding: 0; gap: 8px; scroll-snap-type: none; }
+  .layout-option { display: grid; grid-template-columns: 68px minmax(0, 1fr); grid-template-rows: 1fr auto auto 1fr; column-gap: 14px;
+    align-items: center; text-align: start; padding: 8px 14px 8px 8px; border-radius: 14px; }
+  .layout-option svg { grid-row: 1 / -1; width: 68px; }
+  .layout-option .name { grid-column: 2; grid-row: 2; margin: 0; font-size: 0.95rem; }
+  .layout-option .note { grid-column: 2; grid-row: 3; font-size: 0.82rem; }
 }
 
 /* Phones and small tablets: the watch pinned at the top while the settings scroll beneath it */
 @media (max-width: 899px) {
   .setup-page .site-header { position: relative; }
+  /* Not clipped at the page margins: the pinned watch reaches both edges of the screen, so the panels never show
+     beside it, and nothing in the main box can cut the code bar */
+  main.setup-main { overflow-x: visible; }
   .composer { display: flex; flex-direction: column; gap: 14px; padding: 0 0 120px; }
   .composer .panels { display: contents; }
   .composer .panel { min-width: 0; }
@@ -622,7 +649,7 @@ details.panel:not([open]) > summary:hover { background: rgba(255, 255, 255, 0.02
   .composer .preview .watch { width: min(60vw, 34svh, 300px); }
   .composer .preview .hint { margin-top: 8px; font-size: 0.84rem; }
   .composer .preview > .hint:last-child { display: none; }
-  .preview-glow::before { inset: -4%; }
+  .preview-glow::before { inset: -4% 0; } /* the glow box spans the screen here: no wider, or the page scrolls sideways */
   /* The code stays at hand: a bar fixed to the bottom of the screen */
   .quick-code {
     position: fixed; z-index: 40; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); margin: 0; max-width: 560px; margin-inline: auto;
@@ -811,6 +838,15 @@ button.link:hover { color: #fff; }
 .facts li + li { padding-inline-start: 28px; border-inline-start: 1px solid rgba(255, 255, 255, 0.09); }
 @media (max-width: 760px) {
   .hero { padding: 40px 0 64px; }
+  /* Phones get straight to the point: no label above the heading */
+  .hero .eyebrow { display: none; }
+  .hero::after {
+    background:
+      repeating-radial-gradient(ellipse 560px 340px at 82% 14%, transparent 0 32px, rgba(255, 176, 90, 0.08) 32px 33px),
+      repeating-radial-gradient(ellipse 460px 280px at 6% 64%, transparent 0 30px, rgba(255, 176, 90, 0.05) 30px 31px);
+    -webkit-mask-image: linear-gradient(180deg, #000, rgba(0, 0, 0, 0.55) 45%, #000 80%);
+            mask-image: linear-gradient(180deg, #000, rgba(0, 0, 0, 0.55) 45%, #000 80%);
+  }
   .hero .wrap { gap: 40px; }
   .hero .lede { font-size: 1.06rem; }
   .cta-row { margin: 26px 0 28px; }
@@ -903,5 +939,15 @@ button.link:hover { color: #fff; }
 .launch-icon svg { width: 24px; height: 24px; }
 .launch-link { font-weight: 700; color: var(--accent-2); }
 .page-head + .launch-note { margin-bottom: 28px; }
-.hero + .launch-note { margin-top: -24px; }
-@media (max-width: 620px) { .launch-note { flex-direction: column; gap: 12px; padding: 18px; } }
+.hero + .launch-note { margin-block: -24px 56px; }
+.launch-note h2 { line-height: 1.25; }
+@media (max-width: 760px) { .hero + .launch-note { margin-block: -16px 44px; } }
+@media (max-width: 620px) {
+  .launch-note { display: grid; grid-template-columns: 38px minmax(0, 1fr); gap: 10px 12px; align-items: center; padding: 18px; }
+  .launch-note > div:last-child { display: contents; }
+  .launch-icon { width: 38px; height: 38px; border-radius: 12px; }
+  .launch-icon svg { width: 21px; height: 21px; }
+  .launch-note h2 { margin: 0; }
+  .launch-note p, .launch-link { grid-column: 1 / -1; }
+  .launch-link { justify-self: start; }
+}

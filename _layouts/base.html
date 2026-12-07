@@ -76,12 +76,33 @@ layout: null
         <a href="{{ home }}#fields">{% include t.html k="nav.fields" %}</a>
         <a href="{{ home }}#layouts">{% include t.html k="nav.layouts" %}</a>
         <a href="{{ base }}/help/"{% if page.key == 'help' %} aria-current="page"{% endif %}>{% include t.html k="nav.help" %}</a>
-        <a class="button primary small" href="{{ base }}/setup/"{% if page.key == 'setup' %} aria-current="page"{% endif %}>{% include t.html k="nav.setup" %}</a>
+        <a class="button primary small" href="{{ base }}/setup/"{% if page.key == 'setup' %} aria-current="page"{% endif %}><span class="label-full">{% include t.html k="nav.setup" %}</span><span class="label-short" aria-hidden="true">{% include t.html k="nav.setupShort" %}</span></a>
+        {%- comment -%} Phones: the language menu sits at the foot of the menu panel instead of in the header row {%- endcomment %}
+        {% include lang-menu.html menu=true %}
       </nav>
       {% include lang-menu.html nav=true %}
       <button class="menu-toggle" type="button" aria-label="{% include ta.html k='nav.menu' %}" aria-expanded="false"><svg class="bars" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
     </div>
   </header>
+  {%- comment -%}
+    The header row stays on one line at every width and in every language. Before the first paint, and again when the
+    fonts or the width change, it steps down while it would overflow: the main button's short label, then on phones
+    the button leaves the row (it is still in the menu), on tablets the language menu shrinks to its globe.
+  {%- endcomment %}
+  <script>
+  (function () {
+    var header = document.querySelector('.site-header'), row = header.querySelector('.wrap');
+    var phone = matchMedia('(max-width: 760px)');
+    function fit() {
+      var steps = phone.matches ? ['cta-short', 'cta-none'] : ['cta-short', 'lang-compact'];
+      header.classList.remove('cta-short', 'cta-none', 'lang-compact');
+      for (var i = 0; i < steps.length && row.scrollWidth > row.clientWidth; i++) header.classList.add(steps[i]);
+    }
+    fit();
+    addEventListener('resize', fit);
+    if (document.fonts) document.fonts.ready.then(fit);
+  })();
+  </script>
 
 {{ content }}
 
