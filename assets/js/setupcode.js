@@ -54,11 +54,23 @@ export function encode(settings, setupKeys) {
   return toBase64Url(bytes);
 }
 
-// Returns the settings in a code, or null when it isn't a valid Walker Pro code. Unknown keys are skipped.
+// The watch only takes a code that sets at least the settings there were at launch, each once, so a code cut
+// short or two codes pasted together are turned down there and here alike (LAUNCH_KEYS in SetupCode.mc)
+export const LAUNCH_KEYS = 44;
+
+// Returns the settings in a code, or null when it isn't a valid Walker Pro code. Unknown keys are skipped. A
+// share link (…/code/#c=CODE&w=…) is read for its code, as the watch does.
 export function decode(code, setupKeys) {
+  let text = String(code);
+  const link = text.indexOf("c=");
+  if (link >= 0) {
+    text = text.slice(link + 2);
+    const end = text.indexOf("&");
+    if (end >= 0) text = text.slice(0, end);
+  }
   let data;
   try {
-    data = fromBase64Url(code.trim());
+    data = fromBase64Url(text.trim());
   } catch {
     return null;
   }
@@ -73,7 +85,7 @@ export function decode(code, setupKeys) {
     let value = 0;
     let shift = 0;
     for (;;) {
-      if (i >= data.length - 1) return null;
+      if (i >= data.length - 1 || shift > 21) return null;
       const byte = data[i++];
       value += (byte & 0x7f) * 2 ** shift;
       shift += 7;
@@ -81,11 +93,12 @@ export function decode(code, setupKeys) {
     }
     const known = byKey.get(key);
     if (known) {
+      if (known.property in settings) return null;
       settings[known.property] = known.type === "boolean" ? value !== 0
         : known.type === "tenths" ? value / 10
         : known.type === "coordinate" ? Math.round((value / 100000 - 180) * 100000) / 100000
         : value;
     }
   }
-  return settings;
+  return Object.keys(settings).length >= LAUNCH_KEYS ? settings : null;
 }
