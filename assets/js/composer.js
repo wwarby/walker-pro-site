@@ -560,13 +560,15 @@ const composerBox = $(".composer");
 const previewBox = $(".composer .preview");
 const pageHead = $(".setup-main .page-head");
 
-// The map only stays on when it fits: each field name on one line, the labels at least 190px wide, and both
-// columns inside the preview without spilling over the heading. Labels pack closer before giving up, and then
+// The map only stays on when it fits: each field name on at most two lines, the labels at least 190px wide, and
+// both columns inside the preview without spilling over the heading. Labels pack closer before giving up, and then
 // the fields go back to the list in the side panel.
+// Two lines of a name: long names (a grid reference, many translations) wrap rather than lose the map
+const MAP_NAME_MAX = 40;
 function mapFits() {
   const buttons = [...map.querySelectorAll(".map-button")];
   if (!buttons.length) return true;
-  if (buttons.some((b) => b.offsetWidth < 190 || b.querySelector(".name").offsetHeight > 24)) return false;
+  if (buttons.some((b) => b.offsetWidth < 190 || b.querySelector(".name").offsetHeight > MAP_NAME_MAX)) return false;
   const head = pageHead.getBoundingClientRect().bottom;
   const tops = [mapLeft, mapRight].map((side) => side.firstElementChild?.getBoundingClientRect().top ?? Infinity);
   return previewBox.scrollHeight <= previewBox.clientHeight + 1 && Math.min(...tops) >= head;

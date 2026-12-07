@@ -815,6 +815,9 @@ button.link:hover { color: #fff; }
    composer.js turns it on (.map-on) only when every label fits beside the watch at full width and the columns fit
    in the height; .map-tight packs the labels closer first. Otherwise the fields stay in the list on the right. */
 .slot-map { position: relative; direction: ltr; } /* composer.js places labels and lines by physical side */
+/* The watch always sits in its own grid column, map or not: a bezel's padding is a percentage of its containing
+   block, so in a plain block it would be measured against the whole preview's width and squeeze the screen */
+.slot-map { display: grid; grid-template-columns: auto; justify-content: center; }
 [dir="rtl"] .map-button .place { unicode-bidi: plaintext; }
 .map-side, .map-lines { display: none; }
 @media (min-width: 1240px) {
