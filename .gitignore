@@ -6,3 +6,7 @@ vendor/
 scratch/
 .DS_Store
 __pycache__/
+.worktrees/
+contact-worker/.wrangler/
+contact-worker/node_modules/
+.jekyll-metadata

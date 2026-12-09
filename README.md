@@ -123,4 +123,11 @@ else English. The first guess is remembered, so the lookup happens once. Search 
 bundle install && bundle exec jekyll serve      # http://localhost:4000
 ```
 
+## Disk hygiene
+
+`scripts/clean.sh` lists the regenerable output this repo leaves on the Mac (Jekyll's `_site/` and caches, wrangler's
+`.wrangler/`, `scratch/`); `--apply` deletes it and `--deep` adds `vendor/` and `node_modules`. It refuses while a
+preview server or wrangler run from the repo is going. Temporary files go in the git-ignored `scratch/`, worktrees in
+`.worktrees/`. Tests: `scripts/clean.test.sh`.
+
 Photos: Adrià Sánchez Roqué and Grant Ritchie, on Unsplash (Unsplash License).
