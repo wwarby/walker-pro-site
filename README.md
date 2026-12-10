@@ -21,6 +21,7 @@ styles and scripts are plain HTML, CSS and JavaScript modules; Jekyll only build
 | `assets/js/usage.js` | Anonymous usage events (see Usage analytics below) |
 | `assets/data/`, `assets/icons/` | Field catalogue, watch list and field icons, exported from the app repo |
 | `assets/js/vendor/qrcode.mjs` | QR code generator by Kazuhiko Arase, MIT licence, unchanged from npm `qrcode-generator` 2.0.4 |
+| `assets/img/favicon*`, `favicon.ico` | Favicons with rounded corners, built from `assets/img/icon.svg` by `python3 scripts/favicons.py` (needs Chrome and Pillow); never edit them by hand |
 | `assets/fonts/` | Plus Jakarta Sans (variable, Latin and Latin Extended), self-hosted, SIL Open Font License |
 
 ## Contact form
