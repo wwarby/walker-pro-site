@@ -1,0 +1,377 @@
+{
+ "about": "The ids Walker Pro 1.0 setup codes use, and what each means. Frozen: a later version may add entries but never remove, renumber or reuse one (retire a setting by keeping its key and property and ignoring it, as icons is).",
+ "setupKeys": [
+  {
+   "key": 0,
+   "property": "layout",
+   "type": "number"
+  },
+  {
+   "key": 1,
+   "property": "top",
+   "type": "number"
+  },
+  {
+   "key": 2,
+   "property": "bottom",
+   "type": "number"
+  },
+  {
+   "key": 3,
+   "property": "progress",
+   "type": "number"
+  },
+  {
+   "key": 4,
+   "property": "paceAveraging",
+   "type": "number"
+  },
+  {
+   "key": 5,
+   "property": "hrAveraging",
+   "type": "number"
+  },
+  {
+   "key": 6,
+   "property": "showHrZone",
+   "type": "boolean"
+  },
+  {
+   "key": 7,
+   "property": "units",
+   "type": "number"
+  },
+  {
+   "key": 8,
+   "property": "icons",
+   "type": "number"
+  },
+  {
+   "key": 10,
+   "property": "s1",
+   "type": "number"
+  },
+  {
+   "key": 11,
+   "property": "s2",
+   "type": "number"
+  },
+  {
+   "key": 12,
+   "property": "s3",
+   "type": "number"
+  },
+  {
+   "key": 13,
+   "property": "s4",
+   "type": "number"
+  },
+  {
+   "key": 14,
+   "property": "s5",
+   "type": "number"
+  },
+  {
+   "key": 15,
+   "property": "s6",
+   "type": "number"
+  },
+  {
+   "key": 16,
+   "property": "s7",
+   "type": "number"
+  },
+  {
+   "key": 17,
+   "property": "s8",
+   "type": "number"
+  },
+  {
+   "key": 18,
+   "property": "s9",
+   "type": "number"
+  },
+  {
+   "key": 19,
+   "property": "s10",
+   "type": "number"
+  },
+  {
+   "key": 20,
+   "property": "s11",
+   "type": "number"
+  },
+  {
+   "key": 21,
+   "property": "s12",
+   "type": "number"
+  },
+  {
+   "key": 22,
+   "property": "s13",
+   "type": "number"
+  },
+  {
+   "key": 36,
+   "property": "t6",
+   "type": "number"
+  },
+  {
+   "key": 37,
+   "property": "t7",
+   "type": "number"
+  },
+  {
+   "key": 38,
+   "property": "t8",
+   "type": "number"
+  },
+  {
+   "key": 39,
+   "property": "t9",
+   "type": "number"
+  },
+  {
+   "key": 40,
+   "property": "progressGoal",
+   "type": "tenths"
+  },
+  {
+   "key": 41,
+   "property": "progress2",
+   "type": "number"
+  },
+  {
+   "key": 42,
+   "property": "progress2Goal",
+   "type": "tenths"
+  },
+  {
+   "key": 43,
+   "property": "ring",
+   "type": "number"
+  },
+  {
+   "key": 44,
+   "property": "ringGoal",
+   "type": "tenths"
+  },
+  {
+   "key": 45,
+   "property": "ring2",
+   "type": "number"
+  },
+  {
+   "key": 46,
+   "property": "ring2Goal",
+   "type": "tenths"
+  },
+  {
+   "key": 47,
+   "property": "distanceTarget",
+   "type": "tenths"
+  },
+  {
+   "key": 48,
+   "property": "timeTarget",
+   "type": "number"
+  },
+  {
+   "key": 49,
+   "property": "summitElevation",
+   "type": "number"
+  },
+  {
+   "key": 50,
+   "property": "ascentTarget",
+   "type": "number"
+  },
+  {
+   "key": 51,
+   "property": "zoneThreshold",
+   "type": "number"
+  },
+  {
+   "key": 52,
+   "property": "waypointLat",
+   "type": "coordinate"
+  },
+  {
+   "key": 53,
+   "property": "waypointLon",
+   "type": "coordinate"
+  },
+  {
+   "key": 54,
+   "property": "graph",
+   "type": "number"
+  },
+  {
+   "key": 55,
+   "property": "intervalRounds",
+   "type": "number"
+  },
+  {
+   "key": 56,
+   "property": "intervalBrisk",
+   "type": "number"
+  },
+  {
+   "key": 57,
+   "property": "intervalEasy",
+   "type": "number"
+  },
+  {
+   "key": 58,
+   "property": "labels",
+   "type": "number"
+  }
+ ],
+ "fields": {
+  "1": "CLOCK",
+  "2": "TIMER",
+  "3": "ELAPSED",
+  "4": "MOVING_TIME",
+  "5": "STOPPED_TIME",
+  "6": "LAP_TIME",
+  "7": "LAST_LAP_TIME",
+  "8": "LAP_COUNT",
+  "9": "DISTANCE",
+  "10": "LAP_DISTANCE",
+  "11": "LAST_LAP_DISTANCE",
+  "12": "PACE",
+  "13": "AVG_PACE",
+  "14": "MOVING_AVG_PACE",
+  "15": "LAP_PACE",
+  "16": "LAST_LAP_PACE",
+  "17": "BEST_PACE",
+  "18": "SPEED",
+  "19": "AVG_SPEED",
+  "20": "MOVING_AVG_SPEED",
+  "21": "MAX_SPEED",
+  "22": "LAP_SPEED",
+  "23": "DISTANCE_TODAY",
+  "24": "STEPS",
+  "25": "LAP_STEPS",
+  "26": "STEPS_TODAY",
+  "27": "STEPS_TO_GOAL",
+  "28": "STEP_GOAL_PERCENT",
+  "29": "CADENCE",
+  "30": "AVG_CADENCE",
+  "31": "MAX_CADENCE",
+  "32": "STEP_LENGTH",
+  "33": "AVG_STEP_LENGTH",
+  "34": "STEPS_PER_DISTANCE",
+  "35": "FLOORS_UP",
+  "36": "FLOORS_DOWN",
+  "37": "HEART_RATE",
+  "38": "HR_ZONE",
+  "39": "HR_PERCENT_MAX",
+  "40": "HR_PERCENT_RESERVE",
+  "41": "AVG_HR",
+  "42": "MAX_HR",
+  "43": "LAP_AVG_HR",
+  "44": "TIME_IN_ZONE",
+  "45": "CALORIES",
+  "46": "CALORIES_TODAY",
+  "47": "CALORIES_PER_HOUR",
+  "48": "TRAINING_EFFECT",
+  "49": "BODY_BATTERY",
+  "50": "STRESS",
+  "51": "RESPIRATION",
+  "52": "PULSE_OX",
+  "53": "INTENSITY_TODAY",
+  "54": "INTENSITY_WEEK",
+  "55": "ELEVATION",
+  "56": "ASCENT",
+  "57": "DESCENT",
+  "58": "LAP_ASCENT",
+  "59": "LAP_DESCENT",
+  "60": "MAX_ELEVATION",
+  "61": "MIN_ELEVATION",
+  "62": "VERTICAL_SPEED",
+  "63": "ASCENT_RATE",
+  "64": "GRADE",
+  "65": "BATTERY",
+  "66": "GPS",
+  "67": "SUN_NEXT",
+  "68": "DAYLIGHT_LEFT",
+  "69": "DISTANCE_LEFT",
+  "70": "TIME_LEFT",
+  "71": "ETA_TARGET",
+  "72": "REQUIRED_PACE",
+  "73": "TIME_ABOVE_ZONE",
+  "74": "HEIGHT_TO_SUMMIT",
+  "75": "ASCENT_LEFT",
+  "76": "TIME_TO_SUMMIT",
+  "77": "NAISMITH_LEFT",
+  "78": "DIST_TO_DEST",
+  "79": "DIST_TO_NEXT",
+  "80": "ETA_DEST",
+  "81": "TIME_TO_DEST",
+  "82": "HEIGHT_TO_DEST",
+  "83": "OFF_COURSE",
+  "84": "HEADING",
+  "85": "DIST_FROM_START",
+  "86": "DIR_TO_START",
+  "87": "WAYPOINT",
+  "88": "OS_GRID",
+  "89": "IRISH_GRID",
+  "90": "UTM",
+  "91": "MGRS",
+  "92": "LAT_LON",
+  "93": "GPS_ACCURACY",
+  "94": "TEMPERATURE",
+  "95": "PRESSURE",
+  "96": "PRESSURE_TREND",
+  "97": "WEATHER_TEMP",
+  "98": "WEATHER",
+  "99": "WIND",
+  "100": "RAIN_CHANCE",
+  "101": "BATTERY_DAYS",
+  "102": "PHONE",
+  "103": "NOTIFICATIONS",
+  "104": "RAIN_AHEAD",
+  "105": "SOLAR",
+  "106": "WORKOUT_STEP",
+  "107": "STEP_LEFT"
+ },
+ "layouts": {
+  "0": "CLASSIC",
+  "1": "COMPACT",
+  "2": "CLASSIC_PLUS",
+  "3": "DENSE",
+  "4": "BIG_SCREEN"
+ },
+ "progress": {
+  "0": "PROGRESS_NONE",
+  "1": "PROGRESS_STEP_GOAL",
+  "2": "PROGRESS_STEPS",
+  "3": "PROGRESS_DISTANCE",
+  "4": "PROGRESS_TIME",
+  "5": "PROGRESS_ASCENT",
+  "6": "PROGRESS_CALORIES",
+  "7": "PROGRESS_CALORIES_TODAY",
+  "8": "PROGRESS_INTENSITY_WEEK",
+  "9": "PROGRESS_FLOORS",
+  "10": "PROGRESS_LAP_DISTANCE",
+  "11": "PROGRESS_LAP_TIME",
+  "12": "PROGRESS_HEART_RATE",
+  "13": "PROGRESS_BODY_BATTERY",
+  "14": "PROGRESS_BATTERY",
+  "15": "PROGRESS_HR_ZONES",
+  "16": "PROGRESS_TIME_IN_ZONES"
+ },
+ "graphs": {
+  "0": "GRAPH_NONE",
+  "1": "GRAPH_ELEVATION",
+  "2": "GRAPH_HEART_RATE",
+  "3": "GRAPH_PRESSURE"
+ },
+ "show": {
+  "0": "SHOW_AUTO",
+  "1": "SHOW_ICON",
+  "2": "SHOW_LABEL",
+  "3": "SHOW_BOTH"
+ }
+}

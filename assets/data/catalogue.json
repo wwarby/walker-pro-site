@@ -1690,227 +1690,272 @@
   {
    "key": 0,
    "property": "layout",
-   "type": "number"
+   "type": "number",
+   "absent": 0
   },
   {
    "key": 1,
    "property": "top",
-   "type": "number"
+   "type": "number",
+   "absent": 1
   },
   {
    "key": 2,
    "property": "bottom",
-   "type": "number"
+   "type": "number",
+   "absent": 65
   },
   {
    "key": 3,
    "property": "progress",
-   "type": "number"
+   "type": "number",
+   "absent": 1
   },
   {
    "key": 4,
    "property": "paceAveraging",
-   "type": "number"
+   "type": "number",
+   "absent": 5
   },
   {
    "key": 5,
    "property": "hrAveraging",
-   "type": "number"
+   "type": "number",
+   "absent": 0
   },
   {
    "key": 6,
    "property": "showHrZone",
-   "type": "boolean"
+   "type": "boolean",
+   "absent": true
   },
   {
    "key": 7,
    "property": "units",
-   "type": "number"
+   "type": "number",
+   "absent": 0
   },
   {
    "key": 8,
    "property": "icons",
-   "type": "number"
+   "type": "number",
+   "absent": 0
   },
   {
    "key": 10,
    "property": "s1",
-   "type": "number"
+   "type": "number",
+   "absent": 13
   },
   {
    "key": 11,
    "property": "s2",
-   "type": "number"
+   "type": "number",
+   "absent": 9
   },
   {
    "key": 12,
    "property": "s3",
-   "type": "number"
+   "type": "number",
+   "absent": 12
   },
   {
    "key": 13,
    "property": "s4",
-   "type": "number"
+   "type": "number",
+   "absent": 37
   },
   {
    "key": 14,
    "property": "s5",
-   "type": "number"
+   "type": "number",
+   "absent": 2
   },
   {
    "key": 15,
    "property": "s6",
-   "type": "number"
+   "type": "number",
+   "absent": 24
   },
   {
    "key": 16,
    "property": "s7",
-   "type": "number"
+   "type": "number",
+   "absent": 45
   },
   {
    "key": 17,
    "property": "s8",
-   "type": "number"
+   "type": "number",
+   "absent": 56
   },
   {
    "key": 18,
    "property": "s9",
-   "type": "number"
+   "type": "number",
+   "absent": 55
   },
   {
    "key": 19,
    "property": "s10",
-   "type": "number"
+   "type": "number",
+   "absent": 29
   },
   {
    "key": 20,
    "property": "s11",
-   "type": "number"
+   "type": "number",
+   "absent": 4
   },
   {
    "key": 21,
    "property": "s12",
-   "type": "number"
+   "type": "number",
+   "absent": 62
   },
   {
    "key": 22,
    "property": "s13",
-   "type": "number"
+   "type": "number",
+   "absent": 64
   },
   {
    "key": 36,
    "property": "t6",
-   "type": "number"
+   "type": "number",
+   "absent": 26
   },
   {
    "key": 37,
    "property": "t7",
-   "type": "number"
+   "type": "number",
+   "absent": 46
   },
   {
    "key": 38,
    "property": "t8",
-   "type": "number"
+   "type": "number",
+   "absent": 57
   },
   {
    "key": 39,
    "property": "t9",
-   "type": "number"
+   "type": "number",
+   "absent": 60
   },
   {
    "key": 40,
    "property": "progressGoal",
-   "type": "tenths"
+   "type": "tenths",
+   "absent": 0.0
   },
   {
    "key": 41,
    "property": "progress2",
-   "type": "number"
+   "type": "number",
+   "absent": 0
   },
   {
    "key": 42,
    "property": "progress2Goal",
-   "type": "tenths"
+   "type": "tenths",
+   "absent": 0.0
   },
   {
    "key": 43,
    "property": "ring",
-   "type": "number"
+   "type": "number",
+   "absent": 0
   },
   {
    "key": 44,
    "property": "ringGoal",
-   "type": "tenths"
+   "type": "tenths",
+   "absent": 0.0
   },
   {
    "key": 45,
    "property": "ring2",
-   "type": "number"
+   "type": "number",
+   "absent": 0
   },
   {
    "key": 46,
    "property": "ring2Goal",
-   "type": "tenths"
+   "type": "tenths",
+   "absent": 0.0
   },
   {
    "key": 47,
    "property": "distanceTarget",
-   "type": "tenths"
+   "type": "tenths",
+   "absent": 0.0
   },
   {
    "key": 48,
    "property": "timeTarget",
-   "type": "number"
+   "type": "number",
+   "absent": 0
   },
   {
    "key": 49,
    "property": "summitElevation",
-   "type": "number"
+   "type": "number",
+   "absent": 0
   },
   {
    "key": 50,
    "property": "ascentTarget",
-   "type": "number"
+   "type": "number",
+   "absent": 0
   },
   {
    "key": 51,
    "property": "zoneThreshold",
-   "type": "number"
+   "type": "number",
+   "absent": 3
   },
   {
    "key": 52,
    "property": "waypointLat",
-   "type": "coordinate"
+   "type": "coordinate",
+   "absent": 0.0
   },
   {
    "key": 53,
    "property": "waypointLon",
-   "type": "coordinate"
+   "type": "coordinate",
+   "absent": 0.0
   },
   {
    "key": 54,
    "property": "graph",
-   "type": "number"
+   "type": "number",
+   "absent": 0
   },
   {
    "key": 55,
    "property": "intervalRounds",
-   "type": "number"
+   "type": "number",
+   "absent": 0
   },
   {
    "key": 56,
    "property": "intervalBrisk",
-   "type": "number"
+   "type": "number",
+   "absent": 3
   },
   {
    "key": 57,
    "property": "intervalEasy",
-   "type": "number"
+   "type": "number",
+   "absent": 3
   },
   {
    "key": 58,
    "property": "labels",
-   "type": "number"
+   "type": "number",
+   "absent": 0
   }
  ],
  "defaults": {

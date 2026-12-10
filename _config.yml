@@ -13,6 +13,7 @@ exclude:
   - scratch
   - pr-screenshots
   - contact-worker
+  - tests
   - node_modules
   - vendor
 

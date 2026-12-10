@@ -60,7 +60,9 @@ export function encode(settings, setupKeys) {
 // short or two codes pasted together are turned down there and here alike (LAUNCH_KEYS in SetupCode.mc)
 export const LAUNCH_KEYS = 44;
 
-// Returns the settings in a code, or null when it isn't a valid Walker Pro code. Unknown keys are skipped. A
+// Returns the whole setup a code means, or null when it isn't a valid Walker Pro code. Unknown keys (from a newer
+// site) are skipped, and a setting the code doesn't carry (the code is older than the setting) takes its absent
+// value, as on the watch, so a code means the same screen everywhere and for ever (tests/setupcode.test.mjs). A
 // share link (…/code/#c=CODE&w=…) is read for its code, as the watch does.
 export function decode(code, setupKeys) {
   let text = String(code);
@@ -102,7 +104,9 @@ export function decode(code, setupKeys) {
         : value;
     }
   }
-  return Object.keys(settings).length >= LAUNCH_KEYS ? settings : null;
+  if (Object.keys(settings).length < LAUNCH_KEYS) return null;
+  for (const { property, absent } of setupKeys) if (!(property in settings)) settings[property] = absent;
+  return settings;
 }
 
 // Settings that can say where someone lives or goes: the waypoint a walk is heading for
