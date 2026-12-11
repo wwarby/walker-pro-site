@@ -118,20 +118,46 @@ language without sales data that shows it earns.
 - **New text in a layout:** `{% include t.html k="section.name" %}`, or `ta.html` inside an HTML attribute, and add
   the key to `en.yml`.
 - **Translations** keep the HTML tags, links and `{placeholders}` (the script checks). Garmin's own names (Connect IQ,
-  Garmin Connect, Body Battery, fēnix) and the layout names stay as they are. Garmin menu names on the help page
+  Garmin Connect, Body Battery, fēnix), the layout names, the price ($1.99) and the watch's own words ("Setup
+  applied", "Setup code not recognised") stay as they are. Garmin menu names on the help page
   follow Garmin's localised manuals where possible.
 - **Adding a language:** add it to `_data/languages.yml`, add `_data/i18n/<code>.yml`, run `python3 scripts/i18n.py`.
+- **YAML reads `no` as false:** quote language codes in front matter (Norwegian is `"no"`, its hreflang `nb`).
+- **Right to left** (Hebrew): watch drawings, the setup slot map (`composer.js` uses physical sides) and setup codes
+  stay `direction: ltr`. Use logical CSS (`margin-inline-start`, `text-align: start`), and never hide things with a
+  large negative `left`, which widens right-to-left pages on phones.
 
 Which language a visitor sees: one they picked in the language menu (kept in the browser for good), else on the
 English pages the language of the country Cloudflare places their IP address in (from Cloudflare's public
 `cdn-cgi/trace`, so the site needs no Cloudflare setup), else the first of their browser's languages the site has,
-else English. The first guess is remembered, so the lookup happens once. Search engines are never redirected.
+else English. The first guess is remembered, so the lookup happens once. Search engines are never redirected. Visitors in the US, UK, Ireland, Australia and New Zealand get English ahead of their
+browser language, and storage reads are guarded. `404.html` has no detection script: GitHub Pages serves the English
+404 for every path, so a redirect would loop; its language menu points to each language's home page.
 
 ## Local preview
 
 ```
 bundle install && bundle exec jekyll serve      # http://localhost:4000
 ```
+
+On a machine without a system Ruby gem path, `bundle config set --local path vendor/bundle` first, and run with
+`LANG=C.UTF-8` (Sass fails on non-ASCII text otherwise). Automated browsers should set `localStorage.lang` in an init
+script, or the page redirects to a detected language.
+
+## Checking changes
+
+- **Accessibility:** axe-core (`wcag2a`, `wcag2aa`) at desktop width and on an iPhone 13.
+- **Screenshots:** scroll the page first: sections fade in with `data-reveal`, which needs an instant scroll.
+- **Header:** the row must never overflow. Phones (760px and under) show the brand, main button and menu button, with
+  the language menu at the foot of the open menu. An inline script after the header steps down while the row
+  overflows: the short label (`nav.setupShort`), then hiding the button on phones, or a globe-only language menu
+  between 761 and 1000px. That range is tight: check Greek after adding a nav item.
+- **Setup page on phones:** `main.setup-main` must not clip overflow (it would clip the pinned watch's edge-to-edge
+  bleed and, in Safari, the fixed code bar). Anything bleeding past `.wrap` there makes the page scroll sideways.
+- **Help page menus:** verify against Garmin's webhelp manuals ("Customizing the Data Screens" for each watch); the
+  page's `<title>` names the product.
+- **Turnstile:** headless Chromium fails the invisible challenge. Headed Chromium under `xvfb-run`, with `page.route`
+  serving the repo as https://walker-pro.wwarby.com, passes; `localhost` uses the always-pass test key.
 
 ## Disk hygiene
 
