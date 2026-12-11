@@ -42,8 +42,8 @@ key with sending access for wwarby.com).
 Tests for the whole Worker and `assets/js/usage.js`, with Turnstile, Resend, D1 and the browser faked:
 `cd contact-worker && node --test`. On `localhost` the page uses Turnstile's always-pass test key.
 
-`npx wrangler deploy` needs `npx wrangler login` first (or a `CLOUDFLARE_API_TOKEN`). Without either, an agent can deploy
-through the Cloudflare API connector: bundle with `npx wrangler deploy --dry-run --minify --outdir scratch/worker`, then
+`npx wrangler deploy` needs `npx wrangler login` first (or a `CLOUDFLARE_API_TOKEN`). Without either, deploy
+through the Cloudflare API: bundle with `npx wrangler deploy --dry-run --minify --outdir scratch/worker`, then
 `PUT /accounts/{id}/workers/scripts/walker-pro-contact` with the bundle as `index.js` and metadata listing every binding
 in `wrangler.jsonc` plus `"keep_bindings": ["secret_text"]`, so the two secrets survive.
 
@@ -72,8 +72,7 @@ anything, but every setup code holds the whole screen, so the site counts the co
 - **Reading it.** Saved queries in `contact-worker/queries/`: `fields.sql` (most-picked fields), `fields-by-place.sql`,
   `layouts.sql`, `watches.sql`, `actions-by-day.sql`, `settings.sql` (progress bars, rings, graph, units, and icon or label per place) and
   `languages-countries.sql`. Run one with `npx wrangler d1 execute walker-pro-usage --remote --file
-  contact-worker/queries/fields.sql`, paste it into the database's Console in the Cloudflare dashboard, or ask Claude,
-  which can query D1 through the Cloudflare connector. Queries count `DISTINCT code`, so a setup copied many times
+  contact-worker/queries/fields.sql` or paste it into the database's Console in the Cloudflare dashboard. Queries count `DISTINCT code`, so a setup copied many times
   counts once. Copies and sends show intent, not that the setup was kept on a watch.
 - **Limits.** D1's free plan allows 100,000 row writes and 5 million row reads a day and 5 GB in all; each event is three
   row writes (the row and its two indexes) of well under 1 KB, so about 33,000 events a day fit.
