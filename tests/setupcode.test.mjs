@@ -30,11 +30,9 @@ test("a code always means a whole setup, settings it doesn't carry at their abse
 });
 
 test("1.0 setups are written the same way", () => {
+  // In the catalogue's own order, as the setup page writes it; settings added since 1.0 are left out
   for (const { name, code, canonical, settings } of codes.accepted) {
-    if (!canonical) continue;
-    // Only 1.0's settings, in 1.0's order: settings added since are written after them
-    const oneZeroKeys = ids.setupKeys.map(({ key }) => setupKeys.find((k) => k.key === key));
-    assert.equal(encode(settings, oneZeroKeys), code, name);
+    if (canonical) assert.equal(encode(settings, setupKeys), code, name);
   }
 });
 

@@ -18,7 +18,7 @@ styles and scripts are plain HTML, CSS and JavaScript modules; Jekyll only build
 | `index.html`, `setup/`, `help/`, `code/`, `<lang>/...` | Stubs that build each page in each language (made by `scripts/i18n.py`) |
 | `assets/js/watch.js` | Draws a Walker Pro screen as SVG, following the app's layout rules |
 | `assets/js/setupcode.js` | Setup code encoder and decoder. Must match `scripts/setup_code.py` in the app repo |
-| `tests/` | Setup code tests (`node --test tests/`) against `tests/fixtures`, frozen copies of the codes and ids Walker Pro 1.0 used, exported from the app repo. Never edit the fixtures |
+| `tests/` | Setup code tests (`node --test tests/`) against `tests/fixtures`, frozen copies of the codes and ids Walker Pro 1.0 used (a corpus of 168 codes plus older, newer and damaged ones), exported from the app repo. Never edit the fixtures or loosen a test |
 | `assets/js/usage.js` | Anonymous usage events (see Usage analytics below) |
 | `assets/data/`, `assets/icons/` | Field catalogue, watch list and field icons, exported from the app repo |
 | `assets/js/vendor/qrcode.mjs` | QR code generator by Kazuhiko Arase, MIT licence, unchanged from npm `qrcode-generator` 2.0.4 |
@@ -93,7 +93,9 @@ python3 scripts/export_site.py ../walker-pro-site
 Then run `node --test tests/` and redeploy the Worker (see Usage analytics), which bundles the field catalogue and
 watch list.
 
-Setup codes in people's hands must keep working for ever: any code this site has ever made opens here for editing
+**Setup codes in people's hands must keep working for ever.** Run `node --test tests/` before pushing any change to
+`setupcode.js`, the catalogue or anything that writes codes, and push nothing that fails it: a failing test means the
+change would break codes people hold, never that the test is out of date. Any code this site has ever made opens here for editing
 and works on every later watch. The rules for adding, retiring and changing settings are in the app repo's README
 (Setup codes, "Codes are forever"). On this side: a decoded code is always a whole setup, settings it doesn't carry
 at their `absent` value from the catalogue; and a new setting or id appears here only once the watch release that
