@@ -3,6 +3,10 @@
 # Local preview:  bundle install && bundle exec jekyll serve   (or plain `jekyll serve`)
 
 url: https://walker-pro.wwarby.com
+
+# Walker Pro's own page in the Connect IQ Store. Link here, never to the store's home page: the store's search
+# returns nothing for any search containing the word "pro" (December 2026), so searching "Walker Pro" finds nothing.
+store_url: https://apps.garmin.com/apps/235882d0-85ab-4278-a907-8770abf0e002
 default_lang: en
 
 exclude:
