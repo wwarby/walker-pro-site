@@ -124,6 +124,7 @@ function pick(tries, strict, width, smaller, room, iconSpace, labelSpace, bothSp
  *   graph       the graph shown above the bottom line (settings.graph), or 0 for none, as on watches without graphs
  *   shown       an object to fill with what each slot shows beside its value on this screen: { 3: 2, ... } by slot
  *   scaledLabels  whether the watch draws labels below its smallest font (devices.json); by screen width if left out
+ *   secondLineColour  the colour of each value's second line (catalogue.shades), the site's own grey if left out
  */
 export function renderWatch(o) {
   const W = o.width;
@@ -513,7 +514,7 @@ export function renderWatch(o) {
           text(x, iconY, fit(upper, size, width), upper, anchor);
         } else {
           text(x, valueY, fit(upper, size, width), upper, anchor);
-          text(x, lowerY, fit(lower, size, width), lower, anchor, COLORS.grey);
+          text(x, lowerY, fit(lower, size, width), lower, anchor, o.secondLineColour || COLORS.grey);
         }
       });
     }

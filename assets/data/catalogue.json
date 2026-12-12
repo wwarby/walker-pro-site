@@ -1568,6 +1568,26 @@
    "name": "Sea level pressure"
   }
  ],
+ "shades": [
+  {
+   "id": 0,
+   "key": "SHADE_DARK_GREY",
+   "name": "Dark grey",
+   "colour": "#555555"
+  },
+  {
+   "id": 1,
+   "key": "SHADE_LIGHT_GREY",
+   "name": "Light grey",
+   "colour": "#aaaaaa"
+  },
+  {
+   "id": 2,
+   "key": "SHADE_WHITE",
+   "name": "White",
+   "colour": "#ffffff"
+  }
+ ],
  "intervals": [
   {
    "property": "intervalRounds",
@@ -1956,6 +1976,12 @@
    "property": "labels",
    "type": "number",
    "absent": 0
+  },
+  {
+   "key": 62,
+   "property": "secondLineShade",
+   "type": "number",
+   "absent": 1
   }
  ],
  "defaults": {

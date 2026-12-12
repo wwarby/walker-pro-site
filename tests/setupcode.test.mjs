@@ -68,3 +68,14 @@ test("a code from a newer site opens here, its new settings skipped", () => {
   const decoded = decode(newer.code, setupKeys);
   assert.deepEqual(decoded, decode(codes.accepted.find((c) => c.name === "default").code, setupKeys));
 });
+
+test("1.0 codes give light grey second lines, and a chosen shade survives a round trip", () => {
+  // secondLineShade came after 1.0. Its absent value is light grey, the new default look for every screen: Walker's dark
+  // grey was hard to read. Shades are catalogue.shades ids: 0 dark grey, 1 light grey, 2 white.
+  const shade = setupKeys.find((k) => k.property === "secondLineShade");
+  assert.equal(shade.absent, 1);
+  assert.deepEqual(catalogue.shades.map((s) => [s.id, s.colour]), [[0, "#555555"], [1, "#aaaaaa"], [2, "#ffffff"]]);
+  for (const { name, code } of codes.accepted) assert.equal(decode(code, setupKeys).secondLineShade, 1, name);
+  const base = decode(codes.accepted[0].code, setupKeys);
+  for (const id of [0, 1, 2]) assert.equal(decode(encode({ ...base, secondLineShade: id }, setupKeys), setupKeys).secondLineShade, id);
+});
