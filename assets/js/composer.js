@@ -76,7 +76,16 @@ deviceSelect.addEventListener("change", () => {
 
 // ---------- Options ----------
 
-for (const id of ["units", "paceAveraging", "hrAveraging", "showHrZone"]) {
+// Settings the watch app has only in its private beta so far. The site offers them only with ?beta in the address
+// until that watch release is live on the store: a code made with them would mean nothing to the watch people have.
+// Once it is, drop the setting from here and show it to everyone. (Codes always carry them, at their absent value:
+// older watches skip settings they don't know.)
+const BETA = new URLSearchParams(location.search).has("beta");
+const BETA_SETTINGS = ["secondLineShade"];
+for (const id of BETA_SETTINGS) $(`#${id}-row`).hidden = !BETA;
+const shadeColour = () => (catalogue.shades.find((s) => s.id === Number(settings.secondLineShade)) || catalogue.shades[1]).colour;
+
+for (const id of ["units", "paceAveraging", "hrAveraging", "showHrZone", "secondLineShade"]) {
   const el = $(`#${id}`);
   el.value = String(id === "showHrZone" ? (settings.showHrZone ? 1 : 0) : settings[id]);
   el.addEventListener("change", () => {
@@ -754,7 +763,7 @@ function renderHandoff(current) {
 }
 $("#reset").addEventListener("click", () => {
   settings = defaultSettings(catalogue);
-  for (const id of ["units", "paceAveraging", "hrAveraging"]) $(`#${id}`).value = String(settings[id]);
+  for (const id of ["units", "paceAveraging", "hrAveraging", "secondLineShade"]) $(`#${id}`).value = String(settings[id]);
   $("#showHrZone").value = settings.showHrZone ? "1" : "0";
   syncBars();
   syncTargets();
@@ -769,7 +778,7 @@ $("#load").addEventListener("click", () => {
     return;
   }
   settings = { ...defaultSettings(catalogue), ...loaded };
-  for (const id of ["units", "paceAveraging", "hrAveraging"]) $(`#${id}`).value = String(settings[id]);
+  for (const id of ["units", "paceAveraging", "hrAveraging", "secondLineShade"]) $(`#${id}`).value = String(settings[id]);
   $("#showHrZone").value = settings.showHrZone ? "1" : "0";
   syncBars();
   syncTargets();
@@ -793,6 +802,7 @@ function render() {
   watch.innerHTML = renderWatch({
     catalogue, width: device.width, height: device.height, shape: device.shape, scaledLabels: device.scaledLabels, metric: metric(), iconBase,
     settings, interactive: true, selected, graph: device.premium ? settings.graph : 0, shown: shownNow,
+    secondLineColour: BETA ? shadeColour() : undefined,
   });
   const chosen = catalogue.layouts[settings.layout];
   $("#device-note").textContent = layout.id !== chosen.id

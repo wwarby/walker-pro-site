@@ -515,6 +515,7 @@ details.panel > .body { padding: 0 22px 20px; }
 details.panel:not([open]) > summary:hover { background: rgba(255, 255, 255, 0.02); border-radius: var(--radius); }
 
 .field-row { display: grid; grid-template-columns: 1fr 1.4fr; gap: 6px 14px; align-items: center; padding: 10px 0; border-top: 1px solid rgba(255, 255, 255, 0.06); }
+.field-row[hidden] { display: none; }
 .field-row:first-child, .intro + .field-row { border-top: 0; }
 .field-row label { color: var(--soft); font-size: 0.95rem; line-height: 1.35; }
 .toggle-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 0; border-top: 1px solid var(--line); }
