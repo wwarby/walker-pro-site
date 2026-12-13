@@ -732,7 +732,7 @@ dialog.picker[open] { display: flex; flex-direction: column; animation: pop 0.18
 }
 @media (min-width: 640px) and (max-width: 899px) { .picker .options { grid-template-columns: 1fr 1fr; } }
 
-/* The picker's two tabs: the field at this position, and its colour (only with ?beta for now) */
+/* The picker's two tabs: the field at this position, and its colour */
 .picker-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; padding: 3px; border: 1px solid var(--line); border-radius: 999px; background: rgba(255, 255, 255, 0.03); }
 .picker-tabs[hidden], .colour-panel[hidden], .wheel-box[hidden], .picker .groups[hidden] { display: none; }
 .picker-tabs button {
