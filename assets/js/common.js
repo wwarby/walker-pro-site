@@ -45,6 +45,8 @@ export function defaultSettings(catalogue) {
     secondLineShade: catalogue.setupKeys.find((k) => k.property === "secondLineShade")?.absent ?? 1,
     ...Object.fromEntries((catalogue.targets || []).map((t) => [t.property, t.default])),
     graph: 0,
+    // Every value in its default colour (assets/js/colours.js)
+    ...Object.fromEntries((catalogue.colours?.places || []).map((place) => [`${place}Colour`, 0])),
     ...Object.fromEntries((catalogue.intervals || []).map((t) => [t.property, t.default])),
     ...catalogue.defaults,
   };

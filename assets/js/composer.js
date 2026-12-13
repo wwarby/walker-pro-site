@@ -5,6 +5,7 @@ import { encode, decode, anonymousCode } from "./setupcode.js";
 import { codeLink, qrSvg } from "./handoff.js";
 import { logUse } from "./usage.js";
 import { t, fieldName, groupName, catalogueName, number } from "./i18n.js";
+import { WHITE, PALETTE, colourProperty, shownColour, valueFor, snap, hsvToHex, hexToHsv, paletteGrid } from "./colours.js";
 
 const [catalogue, devices] = await Promise.all([loadCatalogue(), loadDevices(), ready]);
 const fieldsById = new Map(catalogue.fields.map((f) => [f.id, f]));
@@ -80,12 +81,12 @@ deviceSelect.addEventListener("change", () => {
 // until that watch release is live on the store: a code made with them would mean nothing to the watch people have.
 // Once it is, drop the setting from here and show it to everyone. (Codes always carry them, at their absent value:
 // older watches skip settings they don't know.)
+// Beta now: the colour of every value (the picker's Colour tab), which also covers the second lines' shade of grey
+// (secondLineShade, which codes from beta 14 carry: the setting stays, and is each second line's default colour).
 const BETA = new URLSearchParams(location.search).has("beta");
-const BETA_SETTINGS = ["secondLineShade"];
-for (const id of BETA_SETTINGS) $(`#${id}-row`).hidden = !BETA;
 const shadeColour = () => (catalogue.shades.find((s) => s.id === Number(settings.secondLineShade)) || catalogue.shades[1]).colour;
 
-for (const id of ["units", "paceAveraging", "hrAveraging", "showHrZone", "secondLineShade"]) {
+for (const id of ["units", "paceAveraging", "hrAveraging", "showHrZone"]) {
   const el = $(`#${id}`);
   el.value = String(id === "showHrZone" ? (settings.showHrZone ? 1 : 0) : settings[id]);
   el.addEventListener("change", () => {
@@ -378,6 +379,8 @@ function choose(target, keepSearch = false) {
   showPickerPlace();
   fillPicker(search.value);
   render();
+  // On to another place: stay on the tab, unless that place has nothing to colour
+  showTab(tab);
   const current = picker.querySelector(".option.current");
   if (current) current.scrollIntoView({ block: "center" });
   else $("#picker-groups").scrollTop = 0;
@@ -437,7 +440,7 @@ function isBadge(layout, slot) {
 }
 
 function renderShowSwitch(layout) {
-  const slot = picker.open ? slotOf(selected) : 0;
+  const slot = picker.open && tab === "field" ? slotOf(selected) : 0;
   showSwitch.hidden = !slot;
   showNote.hidden = true;
   if (!slot) return;
@@ -464,12 +467,206 @@ showSwitch.addEventListener("click", (event) => {
   render();
 });
 
+// ---------- Colour: the picker's second tab, for every value on the screen (only with ?beta for now) ----------
+//
+// The watch draws each value in the colour its setup code chose (assets/js/colours.js). A 64-colour watch gets its
+// 64 colours as swatches; a 16-bit watch gets a colour wheel and brightness slider, snapped to the nearest colour it
+// can show, with a row of quick colours above. Either way the watch above changes as the colour does.
+
+const tabs = $("#picker-tabs");
+const colourPanel = $("#colour-panel");
+const groupsPanel = $("#picker-groups");
+const swatches = $("#colour-swatches");
+const wheelBox = $("#wheel-box");
+const wheel = $("#wheel");
+const wheelCanvas = $("#wheel-canvas");
+const wheelHandle = $("#wheel-handle");
+const brightness = $("#brightness");
+let tab = "field";
+// Where the wheel is: hue (degrees), saturation and brightness (0 to 1), kept apart from the snapped colour so the
+// handle doesn't jump as the watch's colours round it
+let hsv = [0, 0, 1];
+let wheelDrawnFor = null;
+// Quick colours on 16-bit watches: the greys, then a bright set (palette colours, the shortest in a code)
+const QUICK = ["#ffffff", "#aaaaaa", "#555555", "#ff5555", "#ffaa00", "#ffff55", "#55ff55", "#55ffff", "#55aaff", "#aa55ff", "#ff55aa"];
+
+const colourCount = () => device.colours || (device.amoled ? 65536 : 64);
+// A place's default colour: white, or for a second line the grey its secondLineShade setting gives
+const defaultColour = (place) => (place.startsWith("t") ? shadeColour() : WHITE);
+const placeColour = (place) => shownColour(settings, place, colourCount()) || snap(defaultColour(place), colourCount());
+
+// Colours make sense only where there's a value: not for an empty place, nor the bottom line's battery icon
+function colourable(place) {
+  if (!BETA || !place || place === "graph" || !(colourProperty(place) in settings)) return false;
+  const id = settings[place];
+  return Boolean(id) && !(place === "bottom" && id === catalogue.fields.find((f) => f.key === "BATTERY")?.id);
+}
+
+function showTab(name) {
+  tab = colourable(selected) ? name : "field";
+  for (const button of tabs.querySelectorAll("button")) button.setAttribute("aria-selected", String(button.dataset.tab === tab));
+  colourPanel.hidden = tab !== "colour";
+  groupsPanel.hidden = tab === "colour";
+  search.hidden = tab === "colour";
+  if (tab === "colour") renderColours(true);
+  renderShowSwitch(effectiveLayout(catalogue, settings.layout, device.width));
+}
+tabs.addEventListener("click", (event) => {
+  const button = event.target.closest("button[data-tab]");
+  if (button) showTab(button.dataset.tab);
+});
+tabs.addEventListener("keydown", (event) => {
+  if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+  showTab(tab === "field" ? "colour" : "field");
+  tabs.querySelector("[aria-selected=true]").focus();
+});
+
+function swatch(colour, current) {
+  return `<button type="button" class="swatch" data-colour="${colour}" style="--c:${colour}" aria-pressed="${colour === current}" aria-label="${colour}"></button>`;
+}
+
+// The swatches (and on 16-bit watches the wheel) for the place the picker is on. fresh: the place or watch changed,
+// so the wheel moves to the place's colour
+function renderColours(fresh = false) {
+  tabs.hidden = !colourable(selected);
+  $("#tab-dot").style.background = colourable(selected) ? placeColour(selected) : "";
+  if (tab !== "colour" || !colourable(selected)) return;
+  const count = colourCount();
+  const current = placeColour(selected);
+  if (count <= 64) {
+    const { greys, groups } = paletteGrid();
+    swatches.innerHTML = [greys, ...groups].map((group) => group.map((c) => swatch(c, current)).join("")).join(`<span class="break"></span>`);
+    wheelBox.hidden = true;
+  } else {
+    // The quick colours, and any other colour already on this screen, so values are easy to match
+    const used = catalogue.colours.places.filter((p) => p !== selected).map((p) => shownColour(settings, p, count)).filter(Boolean);
+    const quick = [...new Set([...QUICK.map((c) => snap(c, count)), ...used])];
+    swatches.innerHTML = quick.map((c) => swatch(c, current)).join("");
+    wheelBox.hidden = false;
+    if (fresh) {
+      hsv = hexToHsv(current);
+      hsv[2] = Math.max(hsv[2], Number(brightness.min) / 100);
+    }
+    drawWheel();
+    placeHandle(current);
+  }
+  $("#colour-note").textContent = count <= 64
+    ? t("setup.colours64", "This watch shows 64 colours.")
+    : t("setup.coloursDeep", "This watch shows {count} colours.", { count: number(65536) });
+}
+
+swatches.addEventListener("click", (event) => {
+  const button = event.target.closest(".swatch");
+  if (!button) return;
+  if (!wheelBox.hidden) {
+    hsv = hexToHsv(button.dataset.colour);
+    hsv[2] = Math.max(hsv[2], Number(brightness.min) / 100);
+  }
+  setColour(button.dataset.colour);
+});
+
+// Stores a colour for the place the picker is on, as the setting the watch reads, and redraws (at most once a frame
+// while the wheel is dragged)
+let colourFrame = 0;
+function setColour(colour) {
+  settings[colourProperty(selected)] = valueFor(colour, colourCount(), snap(defaultColour(selected), colourCount()));
+  if (colourFrame) return;
+  colourFrame = requestAnimationFrame(() => {
+    colourFrame = 0;
+    render();
+  });
+}
+
+// The wheel: hue around, saturation out from the centre, at the slider's brightness
+function drawWheel() {
+  const size = Math.round(wheel.clientWidth * Math.min(devicePixelRatio || 1, 2));
+  const key = `${size}:${hsv[2].toFixed(3)}`;
+  if (!size || wheelDrawnFor === key) return;
+  wheelDrawnFor = key;
+  wheelCanvas.width = wheelCanvas.height = size;
+  const context = wheelCanvas.getContext("2d");
+  const image = context.createImageData(size, size);
+  const r = size / 2;
+  const v = hsv[2];
+  for (let y = 0; y < size; y++) {
+    for (let x = 0; x < size; x++) {
+      const dx = x + 0.5 - r;
+      const dy = y + 0.5 - r;
+      const d = Math.hypot(dx, dy) / r;
+      if (d > 1.005) continue;
+      const h = (Math.atan2(dy, dx) * 180) / Math.PI + 360;
+      const s = Math.min(1, d);
+      const k = (n) => (n + h / 60) % 6;
+      const c = (n) => 255 * (v - v * s * Math.max(0, Math.min(k(n), 4 - k(n), 1)));
+      const i = (y * size + x) * 4;
+      image.data[i] = c(5);
+      image.data[i + 1] = c(3);
+      image.data[i + 2] = c(1);
+      // A soft edge
+      image.data[i + 3] = d > 1 ? 255 * (1.005 - d) / 0.005 : 255;
+    }
+  }
+  context.putImageData(image, 0, 0);
+  brightness.value = String(Math.round(hsv[2] * 100));
+  brightness.style.setProperty("--hue", hsvToHex(hsv[0], hsv[1], 1));
+}
+
+function placeHandle(colour) {
+  const angle = (hsv[0] * Math.PI) / 180;
+  wheelHandle.style.left = `${50 + 50 * hsv[1] * Math.cos(angle)}%`;
+  wheelHandle.style.top = `${50 + 50 * hsv[1] * Math.sin(angle)}%`;
+  wheelHandle.style.setProperty("--c", colour);
+  brightness.style.setProperty("--c", colour);
+  wheel.setAttribute("aria-valuenow", String(Math.round(hsv[0])));
+  wheel.setAttribute("aria-valuetext", colour);
+}
+
+function fromWheel() {
+  const colour = snap(hsvToHex(...hsv), colourCount());
+  placeHandle(colour);
+  brightness.style.setProperty("--hue", hsvToHex(hsv[0], hsv[1], 1));
+  setColour(colour);
+}
+
+function pointAt(event) {
+  const box = wheel.getBoundingClientRect();
+  const dx = event.clientX - (box.left + box.width / 2);
+  const dy = event.clientY - (box.top + box.height / 2);
+  hsv[0] = ((Math.atan2(dy, dx) * 180) / Math.PI + 360) % 360;
+  hsv[1] = Math.min(1, Math.hypot(dx, dy) / (box.width / 2));
+  fromWheel();
+}
+wheel.addEventListener("pointerdown", (event) => {
+  wheel.setPointerCapture(event.pointerId);
+  wheel.classList.add("dragging");
+  pointAt(event);
+});
+wheel.addEventListener("pointermove", (event) => {
+  if (wheel.hasPointerCapture(event.pointerId)) pointAt(event);
+});
+for (const type of ["pointerup", "pointercancel"]) wheel.addEventListener(type, () => wheel.classList.remove("dragging"));
+// Keys: left and right turn the hue, up and down move out from the centre and back
+wheel.addEventListener("keydown", (event) => {
+  const steps = { ArrowLeft: [-5, 0], ArrowRight: [5, 0], ArrowUp: [0, 0.05], ArrowDown: [0, -0.05] }[event.key];
+  if (!steps) return;
+  event.preventDefault();
+  hsv[0] = (hsv[0] + steps[0] + 360) % 360;
+  hsv[1] = Math.min(1, Math.max(0, hsv[1] + steps[1]));
+  fromWheel();
+});
+brightness.addEventListener("input", () => {
+  hsv[2] = Number(brightness.value) / 100;
+  drawWheel();
+  fromWheel();
+});
+
 function closePicker() {
   picker.close();
 }
 
 picker.addEventListener("close", () => {
   selected = null;
+  tab = "field";
   render();
 });
 $("#picker-close").addEventListener("click", closePicker);
@@ -546,6 +743,7 @@ function renderSlots(layout) {
       return `<button type="button" class="slot-button${selected === target ? " selected" : ""}" data-target="${target}">
           ${f ? `<img src="${iconBase}${iconFile(f)}" alt="" width="26" height="26">` : `<span class="blank"></span>`}
           <span class="text"><span class="place">${PLACES[target] || target}</span><span class="name">${f ? esc(fieldName(f)) : NOTHING}</span></span>
+          ${colourable(target) && shownColour(settings, target, colourCount()) ? `<span class="colour-dot" style="--c:${shownColour(settings, target, colourCount())}" aria-hidden="true"></span>` : ""}
           <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>`;
     })
     .join("");
@@ -763,7 +961,7 @@ function renderHandoff(current) {
 }
 $("#reset").addEventListener("click", () => {
   settings = defaultSettings(catalogue);
-  for (const id of ["units", "paceAveraging", "hrAveraging", "secondLineShade"]) $(`#${id}`).value = String(settings[id]);
+  for (const id of ["units", "paceAveraging", "hrAveraging"]) $(`#${id}`).value = String(settings[id]);
   $("#showHrZone").value = settings.showHrZone ? "1" : "0";
   syncBars();
   syncTargets();
@@ -778,7 +976,7 @@ $("#load").addEventListener("click", () => {
     return;
   }
   settings = { ...defaultSettings(catalogue), ...loaded };
-  for (const id of ["units", "paceAveraging", "hrAveraging", "secondLineShade"]) $(`#${id}`).value = String(settings[id]);
+  for (const id of ["units", "paceAveraging", "hrAveraging"]) $(`#${id}`).value = String(settings[id]);
   $("#showHrZone").value = settings.showHrZone ? "1" : "0";
   syncBars();
   syncTargets();
@@ -803,6 +1001,7 @@ function render() {
     catalogue, width: device.width, height: device.height, shape: device.shape, scaledLabels: device.scaledLabels, metric: metric(), iconBase,
     settings, interactive: true, selected, graph: device.premium ? settings.graph : 0, shown: shownNow,
     secondLineColour: BETA ? shadeColour() : undefined,
+    colour: BETA ? (place) => shownColour(settings, place, colourCount()) : undefined,
   });
   const chosen = catalogue.layouts[settings.layout];
   $("#device-note").textContent = layout.id !== chosen.id
@@ -823,6 +1022,7 @@ function render() {
   renderLooks();
   renderSlots(layout);
   renderShowSwitch(layout);
+  if (picker.open) renderColours();
   requestAnimationFrame(renderMap);
   const current = code();
   $("#code").textContent = current;

@@ -39,12 +39,14 @@ function fromBase64Url(text) {
   return Uint8Array.from(binary, (c) => c.charCodeAt(0));
 }
 
-// settings: { property: number or boolean }. Tenths values (goals) are stored as 10x their value. setupKeys: catalogue.setupKeys, in the order to write them.
+// settings: { property: number or boolean }. Colours at 0 (their default) are left out, as the watch writes them. Tenths values (goals) are stored as 10x their value. setupKeys: catalogue.setupKeys, in the order to write them.
 export function encode(settings, setupKeys) {
   const bytes = [VERSION];
   for (const { key, property, type } of setupKeys) {
     if (!(property in settings)) continue;
     const value = settings[property];
+    // A colour at its default (0) is left out, so a screen with no colours chosen keeps the code it always had
+    if (type === "colour" && !Number(value)) continue;
     bytes.push(key);
     const number = type === "boolean" ? (value ? 1 : 0)
       : type === "tenths" ? Math.round(Number(value) * 10)

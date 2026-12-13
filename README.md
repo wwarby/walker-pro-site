@@ -17,6 +17,7 @@ styles and scripts are plain HTML, CSS and JavaScript modules; Jekyll only build
 | `_data/languages.yml` | The languages, their address folders and which are switched on |
 | `index.html`, `setup/`, `help/`, `code/`, `<lang>/...` | Stubs that build each page in each language (made by `scripts/i18n.py`) |
 | `assets/js/watch.js` | Draws a Walker Pro screen as SVG, following the app's layout rules |
+| `assets/js/colours.js` | The setup page's colours: the 64-colour palette (MIP watches), 16-bit colours (AMOLED), snapping any colour to what the watch shows, and the `<place>Colour` setting values (the app repo's `scripts/catalogue.py`) |
 | `assets/js/setupcode.js` | Setup code encoder and decoder. Must match `scripts/setup_code.py` in the app repo |
 | `tests/` | Setup code tests (`node --test tests/`) against `tests/fixtures`, frozen copies of the codes and ids Walker Pro 1.0 used (a corpus of 168 codes plus older, newer and damaged ones), exported from the app repo. Never edit the fixtures or loosen a test |
 | `assets/js/usage.js` | Anonymous usage events (see Usage analytics below) |
@@ -141,7 +142,10 @@ bundle install && bundle exec jekyll serve      # http://localhost:4000
 ```
 
 On a machine without a system Ruby gem path, `bundle config set --local path vendor/bundle` first, and run with
-`LANG=C.UTF-8` (Sass fails on non-ASCII text otherwise). Automated browsers should set `localStorage.lang` in an init
+`LANG=C.UTF-8` (Sass fails on non-ASCII text otherwise). On Ruby 3.4 or later (Homebrew's `ruby`), the `github-pages`
+gems need `csv`, `base64`, `bigdecimal`, `logger`, `webrick` and `ostruct` added (a git-ignored `scratch/Gemfile` with
+`eval_gemfile "../Gemfile"` and those gems, used through `BUNDLE_GEMFILE`), and Liquid 4 calls `Object#tainted?`,
+which Ruby 3.2 removed: preload a shim defining `tainted?`, `taint` and `untaint` with `RUBYOPT=-r<file>`. Automated browsers should set `localStorage.lang` in an init
 script, or the page redirects to a detected language.
 
 ## Checking changes
