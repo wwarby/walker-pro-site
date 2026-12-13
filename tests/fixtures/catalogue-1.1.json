@@ -1,0 +1,2271 @@
+{
+ "version": 1,
+ "fields": [
+  {
+   "id": 1,
+   "key": "CLOCK",
+   "name": "Time of day",
+   "label": "TIME",
+   "group": "Time",
+   "icon": "clock",
+   "badge": "",
+   "units": 0,
+   "template": "12:59pm"
+  },
+  {
+   "id": 2,
+   "key": "TIMER",
+   "name": "Timer",
+   "label": "TIMER",
+   "group": "Time",
+   "icon": "stopwatch",
+   "badge": "",
+   "units": 0,
+   "template": "88:88"
+  },
+  {
+   "id": 3,
+   "key": "ELAPSED",
+   "name": "Elapsed time (includes pauses)",
+   "label": "ELAPSED",
+   "group": "Time",
+   "icon": "hourglass",
+   "badge": "",
+   "units": 0,
+   "template": "88:88"
+  },
+  {
+   "id": 4,
+   "key": "MOVING_TIME",
+   "name": "Moving time",
+   "label": "MOVING",
+   "group": "Time",
+   "icon": "stopwatch",
+   "badge": "moving",
+   "units": 0,
+   "template": "88:88"
+  },
+  {
+   "id": 5,
+   "key": "STOPPED_TIME",
+   "name": "Stopped time",
+   "label": "STOPPED",
+   "group": "Time",
+   "icon": "pause",
+   "badge": "",
+   "units": 0,
+   "template": "88:88"
+  },
+  {
+   "id": 6,
+   "key": "LAP_TIME",
+   "name": "Lap time",
+   "label": "LAP TIME",
+   "group": "Time",
+   "icon": "stopwatch",
+   "badge": "lap",
+   "units": 0,
+   "template": "88:88"
+  },
+  {
+   "id": 7,
+   "key": "LAST_LAP_TIME",
+   "name": "Last lap time",
+   "label": "LAST LAP",
+   "group": "Time",
+   "icon": "stopwatch",
+   "badge": "lastlap",
+   "units": 0,
+   "template": "88:88"
+  },
+  {
+   "id": 8,
+   "key": "LAP_COUNT",
+   "name": "Laps",
+   "label": "LAPS",
+   "group": "Time",
+   "icon": "flag",
+   "badge": "",
+   "units": 0,
+   "template": "888"
+  },
+  {
+   "id": 9,
+   "key": "DISTANCE",
+   "name": "Distance",
+   "label": "DISTANCE",
+   "group": "Distance and pace",
+   "icon": "route",
+   "badge": "",
+   "units": 1,
+   "template": "88.88"
+  },
+  {
+   "id": 10,
+   "key": "LAP_DISTANCE",
+   "name": "Lap distance",
+   "label": "LAP DIST",
+   "group": "Distance and pace",
+   "icon": "route",
+   "badge": "lap",
+   "units": 1,
+   "template": "88.88"
+  },
+  {
+   "id": 11,
+   "key": "LAST_LAP_DISTANCE",
+   "name": "Last lap distance",
+   "label": "LAST LAP",
+   "group": "Distance and pace",
+   "icon": "route",
+   "badge": "lastlap",
+   "units": 1,
+   "template": "88.88"
+  },
+  {
+   "id": 12,
+   "key": "PACE",
+   "name": "Pace",
+   "label": "PACE",
+   "group": "Distance and pace",
+   "icon": "pace",
+   "badge": "",
+   "units": 2,
+   "template": "88:88"
+  },
+  {
+   "id": 13,
+   "key": "AVG_PACE",
+   "name": "Average pace",
+   "label": "AVG PACE",
+   "group": "Distance and pace",
+   "icon": "pace",
+   "badge": "avg",
+   "units": 2,
+   "template": "88:88"
+  },
+  {
+   "id": 14,
+   "key": "MOVING_AVG_PACE",
+   "name": "Moving average pace",
+   "label": "MOV PACE",
+   "group": "Distance and pace",
+   "icon": "pace",
+   "badge": "moving",
+   "units": 2,
+   "template": "88:88"
+  },
+  {
+   "id": 15,
+   "key": "LAP_PACE",
+   "name": "Lap pace",
+   "label": "LAP PACE",
+   "group": "Distance and pace",
+   "icon": "pace",
+   "badge": "lap",
+   "units": 2,
+   "template": "88:88"
+  },
+  {
+   "id": 16,
+   "key": "LAST_LAP_PACE",
+   "name": "Last lap pace",
+   "label": "LAST LAP",
+   "group": "Distance and pace",
+   "icon": "pace",
+   "badge": "lastlap",
+   "units": 2,
+   "template": "88:88"
+  },
+  {
+   "id": 17,
+   "key": "BEST_PACE",
+   "name": "Best pace",
+   "label": "BEST PACE",
+   "group": "Distance and pace",
+   "icon": "pace",
+   "badge": "max",
+   "units": 2,
+   "template": "88:88"
+  },
+  {
+   "id": 18,
+   "key": "SPEED",
+   "name": "Speed",
+   "label": "SPEED",
+   "group": "Distance and pace",
+   "icon": "speed",
+   "badge": "",
+   "units": 3,
+   "template": "88.8"
+  },
+  {
+   "id": 19,
+   "key": "AVG_SPEED",
+   "name": "Average speed",
+   "label": "AVG SPEED",
+   "group": "Distance and pace",
+   "icon": "speed",
+   "badge": "avg",
+   "units": 3,
+   "template": "88.8"
+  },
+  {
+   "id": 20,
+   "key": "MOVING_AVG_SPEED",
+   "name": "Moving average speed",
+   "label": "MOV SPEED",
+   "group": "Distance and pace",
+   "icon": "speed",
+   "badge": "moving",
+   "units": 3,
+   "template": "88.8"
+  },
+  {
+   "id": 21,
+   "key": "MAX_SPEED",
+   "name": "Max speed",
+   "label": "MAX SPEED",
+   "group": "Distance and pace",
+   "icon": "speed",
+   "badge": "max",
+   "units": 3,
+   "template": "88.8"
+  },
+  {
+   "id": 22,
+   "key": "LAP_SPEED",
+   "name": "Lap speed",
+   "label": "LAP SPEED",
+   "group": "Distance and pace",
+   "icon": "speed",
+   "badge": "lap",
+   "units": 3,
+   "template": "88.8"
+  },
+  {
+   "id": 23,
+   "key": "DISTANCE_TODAY",
+   "name": "Distance today",
+   "label": "TODAY",
+   "group": "Distance and pace",
+   "icon": "route",
+   "badge": "today",
+   "units": 1,
+   "template": "88.88"
+  },
+  {
+   "id": 24,
+   "key": "STEPS",
+   "name": "Steps",
+   "label": "STEPS",
+   "group": "Steps and cadence",
+   "icon": "steps",
+   "badge": "",
+   "units": 0,
+   "template": "88888"
+  },
+  {
+   "id": 25,
+   "key": "LAP_STEPS",
+   "name": "Lap steps",
+   "label": "LAP STEPS",
+   "group": "Steps and cadence",
+   "icon": "steps",
+   "badge": "lap",
+   "units": 0,
+   "template": "88888"
+  },
+  {
+   "id": 26,
+   "key": "STEPS_TODAY",
+   "name": "Steps today",
+   "label": "TODAY",
+   "group": "Steps and cadence",
+   "icon": "steps",
+   "badge": "today",
+   "units": 0,
+   "template": "88888"
+  },
+  {
+   "id": 27,
+   "key": "STEPS_TO_GOAL",
+   "name": "Steps left to daily goal",
+   "label": "TO GOAL",
+   "group": "Steps and cadence",
+   "icon": "steps",
+   "badge": "goal",
+   "units": 0,
+   "template": "88888"
+  },
+  {
+   "id": 28,
+   "key": "STEP_GOAL_PERCENT",
+   "name": "Daily step goal %",
+   "label": "STEP GOAL",
+   "group": "Steps and cadence",
+   "icon": "goal",
+   "badge": "",
+   "units": 6,
+   "template": "888"
+  },
+  {
+   "id": 29,
+   "key": "CADENCE",
+   "name": "Cadence (steps per minute)",
+   "label": "CADENCE",
+   "group": "Steps and cadence",
+   "icon": "cadence",
+   "badge": "",
+   "units": 0,
+   "template": "888"
+  },
+  {
+   "id": 30,
+   "key": "AVG_CADENCE",
+   "name": "Average cadence",
+   "label": "AVG CAD",
+   "group": "Steps and cadence",
+   "icon": "cadence",
+   "badge": "avg",
+   "units": 0,
+   "template": "888"
+  },
+  {
+   "id": 31,
+   "key": "MAX_CADENCE",
+   "name": "Max cadence",
+   "label": "MAX CAD",
+   "group": "Steps and cadence",
+   "icon": "cadence",
+   "badge": "max",
+   "units": 0,
+   "template": "888"
+  },
+  {
+   "id": 32,
+   "key": "STEP_LENGTH",
+   "name": "Step length",
+   "label": "STEP LEN",
+   "group": "Steps and cadence",
+   "icon": "stride",
+   "badge": "",
+   "units": 7,
+   "template": "88.8"
+  },
+  {
+   "id": 33,
+   "key": "AVG_STEP_LENGTH",
+   "name": "Average step length",
+   "label": "AVG STEP",
+   "group": "Steps and cadence",
+   "icon": "stride",
+   "badge": "avg",
+   "units": 7,
+   "template": "88.8"
+  },
+  {
+   "id": 34,
+   "key": "STEPS_PER_DISTANCE",
+   "name": "Steps per km or mile",
+   "label": "STEPS/DIST",
+   "group": "Steps and cadence",
+   "icon": "steps",
+   "badge": "route",
+   "units": 0,
+   "template": "8888"
+  },
+  {
+   "id": 35,
+   "key": "FLOORS_UP",
+   "name": "Floors climbed today",
+   "label": "FLOORS",
+   "group": "Steps and cadence",
+   "icon": "stairs",
+   "badge": "up",
+   "units": 0,
+   "template": "888"
+  },
+  {
+   "id": 36,
+   "key": "FLOORS_DOWN",
+   "name": "Floors descended today",
+   "label": "FLOORS",
+   "group": "Steps and cadence",
+   "icon": "stairs",
+   "badge": "down",
+   "units": 0,
+   "template": "888"
+  },
+  {
+   "id": 37,
+   "key": "HEART_RATE",
+   "name": "Heart rate",
+   "label": "HEART",
+   "group": "Heart",
+   "icon": "heart",
+   "badge": "",
+   "units": 0,
+   "template": "888"
+  },
+  {
+   "id": 38,
+   "key": "HR_ZONE",
+   "name": "Heart rate zone",
+   "label": "ZONE",
+   "group": "Heart",
+   "icon": "zones",
+   "badge": "",
+   "units": 0,
+   "template": "88.8"
+  },
+  {
+   "id": 39,
+   "key": "HR_PERCENT_MAX",
+   "name": "Heart rate % of max",
+   "label": "%MAX HR",
+   "group": "Heart",
+   "icon": "heart",
+   "badge": "percent",
+   "units": 6,
+   "template": "888"
+  },
+  {
+   "id": 40,
+   "key": "HR_PERCENT_RESERVE",
+   "name": "Heart rate % of reserve",
+   "label": "%HRR",
+   "group": "Heart",
+   "icon": "heart",
+   "badge": "reserve",
+   "units": 6,
+   "template": "888"
+  },
+  {
+   "id": 41,
+   "key": "AVG_HR",
+   "name": "Average heart rate",
+   "label": "AVG HR",
+   "group": "Heart",
+   "icon": "heart",
+   "badge": "avg",
+   "units": 0,
+   "template": "888"
+  },
+  {
+   "id": 42,
+   "key": "MAX_HR",
+   "name": "Max heart rate",
+   "label": "MAX HR",
+   "group": "Heart",
+   "icon": "heart",
+   "badge": "max",
+   "units": 0,
+   "template": "888"
+  },
+  {
+   "id": 43,
+   "key": "LAP_AVG_HR",
+   "name": "Lap average heart rate",
+   "label": "LAP HR",
+   "group": "Heart",
+   "icon": "heart",
+   "badge": "lap",
+   "units": 0,
+   "template": "888"
+  },
+  {
+   "id": 44,
+   "key": "TIME_IN_ZONE",
+   "name": "Time in current zone",
+   "label": "IN ZONE",
+   "group": "Heart",
+   "icon": "zones",
+   "badge": "rate",
+   "units": 0,
+   "template": "88:88"
+  },
+  {
+   "id": 45,
+   "key": "CALORIES",
+   "name": "Calories",
+   "label": "CALORIES",
+   "group": "Effort and body",
+   "icon": "flame",
+   "badge": "",
+   "units": 0,
+   "template": "8888"
+  },
+  {
+   "id": 46,
+   "key": "CALORIES_TODAY",
+   "name": "Calories today",
+   "label": "TODAY",
+   "group": "Effort and body",
+   "icon": "flame",
+   "badge": "today",
+   "units": 0,
+   "template": "8888"
+  },
+  {
+   "id": 47,
+   "key": "CALORIES_PER_HOUR",
+   "name": "Calories per hour",
+   "label": "KCAL/H",
+   "group": "Effort and body",
+   "icon": "flame",
+   "badge": "rate",
+   "units": 0,
+   "template": "8888"
+  },
+  {
+   "id": 48,
+   "key": "TRAINING_EFFECT",
+   "name": "Aerobic training effect",
+   "label": "TE",
+   "group": "Effort and body",
+   "icon": "effect",
+   "badge": "",
+   "units": 0,
+   "template": "88.8"
+  },
+  {
+   "id": 49,
+   "key": "BODY_BATTERY",
+   "name": "Body Battery",
+   "label": "BODY BATT",
+   "group": "Effort and body",
+   "icon": "bodybattery",
+   "badge": "",
+   "units": 0,
+   "template": "888"
+  },
+  {
+   "id": 50,
+   "key": "STRESS",
+   "name": "Stress",
+   "label": "STRESS",
+   "group": "Effort and body",
+   "icon": "stress",
+   "badge": "",
+   "units": 0,
+   "template": "888"
+  },
+  {
+   "id": 51,
+   "key": "RESPIRATION",
+   "name": "Respiration rate",
+   "label": "RESP",
+   "group": "Effort and body",
+   "icon": "lungs",
+   "badge": "",
+   "units": 0,
+   "template": "888"
+  },
+  {
+   "id": 52,
+   "key": "PULSE_OX",
+   "name": "Pulse Ox",
+   "label": "SPO2",
+   "group": "Effort and body",
+   "icon": "drop",
+   "badge": "",
+   "units": 6,
+   "template": "888"
+  },
+  {
+   "id": 53,
+   "key": "INTENSITY_TODAY",
+   "name": "Intensity minutes today",
+   "label": "INTENSITY",
+   "group": "Effort and body",
+   "icon": "bolt",
+   "badge": "today",
+   "units": 0,
+   "template": "8888"
+  },
+  {
+   "id": 54,
+   "key": "INTENSITY_WEEK",
+   "name": "Intensity minutes this week",
+   "label": "INT WEEK",
+   "group": "Effort and body",
+   "icon": "bolt",
+   "badge": "week",
+   "units": 0,
+   "template": "8888"
+  },
+  {
+   "id": 55,
+   "key": "ELEVATION",
+   "name": "Elevation",
+   "label": "ELEVATION",
+   "group": "Elevation and climbing",
+   "icon": "mountain",
+   "badge": "",
+   "units": 4,
+   "template": "8888"
+  },
+  {
+   "id": 56,
+   "key": "ASCENT",
+   "name": "Total ascent",
+   "label": "ASCENT",
+   "group": "Elevation and climbing",
+   "icon": "ascent",
+   "badge": "",
+   "units": 4,
+   "template": "8888"
+  },
+  {
+   "id": 57,
+   "key": "DESCENT",
+   "name": "Total descent",
+   "label": "DESCENT",
+   "group": "Elevation and climbing",
+   "icon": "descent",
+   "badge": "",
+   "units": 4,
+   "template": "8888"
+  },
+  {
+   "id": 58,
+   "key": "LAP_ASCENT",
+   "name": "Lap ascent",
+   "label": "LAP ASC",
+   "group": "Elevation and climbing",
+   "icon": "ascent",
+   "badge": "lap",
+   "units": 4,
+   "template": "8888"
+  },
+  {
+   "id": 59,
+   "key": "LAP_DESCENT",
+   "name": "Lap descent",
+   "label": "LAP DESC",
+   "group": "Elevation and climbing",
+   "icon": "descent",
+   "badge": "lap",
+   "units": 4,
+   "template": "8888"
+  },
+  {
+   "id": 60,
+   "key": "MAX_ELEVATION",
+   "name": "Max elevation",
+   "label": "MAX ELEV",
+   "group": "Elevation and climbing",
+   "icon": "mountain",
+   "badge": "max",
+   "units": 4,
+   "template": "8888"
+  },
+  {
+   "id": 61,
+   "key": "MIN_ELEVATION",
+   "name": "Min elevation",
+   "label": "MIN ELEV",
+   "group": "Elevation and climbing",
+   "icon": "mountain",
+   "badge": "min",
+   "units": 4,
+   "template": "8888"
+  },
+  {
+   "id": 62,
+   "key": "VERTICAL_SPEED",
+   "name": "Vertical speed (30 second)",
+   "label": "VERT SPD",
+   "group": "Elevation and climbing",
+   "icon": "vspeed",
+   "badge": "",
+   "units": 5,
+   "template": "-88.8"
+  },
+  {
+   "id": 63,
+   "key": "ASCENT_RATE",
+   "name": "Average ascent rate while climbing",
+   "label": "ASC RATE",
+   "group": "Elevation and climbing",
+   "icon": "ascent",
+   "badge": "rate",
+   "units": 5,
+   "template": "8888"
+  },
+  {
+   "id": 64,
+   "key": "GRADE",
+   "name": "Grade",
+   "label": "GRADE",
+   "group": "Elevation and climbing",
+   "icon": "grade",
+   "badge": "",
+   "units": 6,
+   "template": "-88.8"
+  },
+  {
+   "id": 65,
+   "key": "BATTERY",
+   "name": "Battery",
+   "label": "BATTERY",
+   "group": "Device",
+   "icon": "battery",
+   "badge": "",
+   "units": 6,
+   "template": "888"
+  },
+  {
+   "id": 66,
+   "key": "GPS",
+   "name": "GPS signal",
+   "label": "GPS",
+   "group": "Device",
+   "icon": "gps",
+   "badge": "",
+   "units": 0,
+   "template": "Cloudy"
+  },
+  {
+   "id": 67,
+   "key": "SUN_NEXT",
+   "name": "Next sunrise or sunset",
+   "label": "SUN",
+   "group": "Time",
+   "icon": "horizon",
+   "badge": "",
+   "units": 0,
+   "template": "12:59pm"
+  },
+  {
+   "id": 68,
+   "key": "DAYLIGHT_LEFT",
+   "name": "Daylight left (time to sunset)",
+   "label": "DAYLIGHT",
+   "group": "Time",
+   "icon": "sun",
+   "badge": "",
+   "units": 0,
+   "template": "88:88"
+  },
+  {
+   "id": 69,
+   "key": "DISTANCE_LEFT",
+   "name": "Distance left to target",
+   "label": "TO TARGET",
+   "group": "Distance and pace",
+   "icon": "route",
+   "badge": "goal",
+   "units": 1,
+   "template": "88.88"
+  },
+  {
+   "id": 70,
+   "key": "TIME_LEFT",
+   "name": "Time left to target (at moving pace)",
+   "label": "TIME LEFT",
+   "group": "Distance and pace",
+   "icon": "hourglass",
+   "badge": "goal",
+   "units": 0,
+   "template": "8:88:88"
+  },
+  {
+   "id": 71,
+   "key": "ETA_TARGET",
+   "name": "Arrival time at target",
+   "label": "ETA",
+   "group": "Distance and pace",
+   "icon": "clock",
+   "badge": "goal",
+   "units": 0,
+   "template": "12:59pm"
+  },
+  {
+   "id": 72,
+   "key": "REQUIRED_PACE",
+   "name": "Pace needed for target time",
+   "label": "REQ PACE",
+   "group": "Distance and pace",
+   "icon": "pace",
+   "badge": "goal",
+   "units": 2,
+   "template": "88:88"
+  },
+  {
+   "id": 73,
+   "key": "TIME_ABOVE_ZONE",
+   "name": "Time above a set heart rate zone",
+   "label": "ABOVE ZONE",
+   "group": "Heart",
+   "icon": "zones",
+   "badge": "up",
+   "units": 0,
+   "template": "8:88:88"
+  },
+  {
+   "id": 74,
+   "key": "HEIGHT_TO_SUMMIT",
+   "name": "Height left to summit",
+   "label": "TO SUMMIT",
+   "group": "Elevation and climbing",
+   "icon": "summit",
+   "badge": "",
+   "units": 4,
+   "template": "8888"
+  },
+  {
+   "id": 75,
+   "key": "ASCENT_LEFT",
+   "name": "Ascent left to target",
+   "label": "ASC LEFT",
+   "group": "Elevation and climbing",
+   "icon": "ascent",
+   "badge": "goal",
+   "units": 4,
+   "template": "8888"
+  },
+  {
+   "id": 76,
+   "key": "TIME_TO_SUMMIT",
+   "name": "Time to summit at current climb rate",
+   "label": "SUMMIT IN",
+   "group": "Elevation and climbing",
+   "icon": "summit",
+   "badge": "rate",
+   "units": 0,
+   "template": "8:88:88"
+  },
+  {
+   "id": 77,
+   "key": "NAISMITH_LEFT",
+   "name": "Naismith time left (walking time for distance and climb left)",
+   "label": "NAISMITH",
+   "group": "Elevation and climbing",
+   "icon": "hourglass",
+   "badge": "up",
+   "units": 0,
+   "template": "8:88:88"
+  },
+  {
+   "id": 78,
+   "key": "DIST_TO_DEST",
+   "name": "Distance to destination",
+   "label": "TO DEST",
+   "group": "Navigation",
+   "icon": "pin",
+   "badge": "",
+   "units": 1,
+   "template": "88.88"
+  },
+  {
+   "id": 79,
+   "key": "DIST_TO_NEXT",
+   "name": "Distance to next point",
+   "label": "TO NEXT",
+   "group": "Navigation",
+   "icon": "pin",
+   "badge": "next",
+   "units": 1,
+   "template": "88.88"
+  },
+  {
+   "id": 80,
+   "key": "ETA_DEST",
+   "name": "Arrival time at destination",
+   "label": "ETA DEST",
+   "group": "Navigation",
+   "icon": "clock",
+   "badge": "route",
+   "units": 0,
+   "template": "12:59pm"
+  },
+  {
+   "id": 81,
+   "key": "TIME_TO_DEST",
+   "name": "Time to destination (at moving pace)",
+   "label": "DEST IN",
+   "group": "Navigation",
+   "icon": "hourglass",
+   "badge": "route",
+   "units": 0,
+   "template": "8:88:88"
+  },
+  {
+   "id": 82,
+   "key": "HEIGHT_TO_DEST",
+   "name": "Height to destination",
+   "label": "DEST ELEV",
+   "group": "Navigation",
+   "icon": "mountain",
+   "badge": "route",
+   "units": 4,
+   "template": "-88.8"
+  },
+  {
+   "id": 83,
+   "key": "OFF_COURSE",
+   "name": "Off-course distance",
+   "label": "OFF COURSE",
+   "group": "Navigation",
+   "icon": "offcourse",
+   "badge": "",
+   "units": 1,
+   "template": "88.88"
+  },
+  {
+   "id": 84,
+   "key": "HEADING",
+   "name": "Heading",
+   "label": "HEADING",
+   "group": "Navigation",
+   "icon": "compass",
+   "badge": "",
+   "units": 0,
+   "template": "NNW 359"
+  },
+  {
+   "id": 85,
+   "key": "DIST_FROM_START",
+   "name": "Distance from start (straight line)",
+   "label": "FROM START",
+   "group": "Navigation",
+   "icon": "home",
+   "badge": "",
+   "units": 1,
+   "template": "88.88"
+  },
+  {
+   "id": 86,
+   "key": "DIR_TO_START",
+   "name": "Direction to start (compass bearing)",
+   "label": "TO START",
+   "group": "Navigation",
+   "icon": "home",
+   "badge": "dir",
+   "units": 0,
+   "template": "NNW 359"
+  },
+  {
+   "id": 87,
+   "key": "WAYPOINT",
+   "name": "Distance to your waypoint",
+   "label": "WAYPOINT",
+   "group": "Navigation",
+   "icon": "flag",
+   "badge": "route",
+   "units": 1,
+   "template": "88.88"
+  },
+  {
+   "id": 88,
+   "key": "OS_GRID",
+   "name": "OS grid reference (Great Britain)",
+   "label": "OS GRID",
+   "group": "Position",
+   "icon": "grid",
+   "badge": "",
+   "units": 0,
+   "template": "SK 8888 8888"
+  },
+  {
+   "id": 89,
+   "key": "IRISH_GRID",
+   "name": "Irish grid reference",
+   "label": "IRISH GRID",
+   "group": "Position",
+   "icon": "grid",
+   "badge": "ie",
+   "units": 0,
+   "template": "SK 8888 8888"
+  },
+  {
+   "id": 90,
+   "key": "UTM",
+   "name": "UTM",
+   "label": "UTM",
+   "group": "Position",
+   "icon": "grid",
+   "badge": "utm",
+   "units": 0,
+   "template": "30U 888888 8888888"
+  },
+  {
+   "id": 91,
+   "key": "MGRS",
+   "name": "MGRS",
+   "label": "MGRS",
+   "group": "Position",
+   "icon": "grid",
+   "badge": "mgrs",
+   "units": 0,
+   "template": "30U WB 8888 8888"
+  },
+  {
+   "id": 92,
+   "key": "LAT_LON",
+   "name": "Latitude and longitude",
+   "label": "LAT LON",
+   "group": "Position",
+   "icon": "globe",
+   "badge": "",
+   "units": 0,
+   "template": "-88.88888 -188.88888"
+  },
+  {
+   "id": 93,
+   "key": "GPS_ACCURACY",
+   "name": "GPS accuracy",
+   "label": "GPS ACC",
+   "group": "Position",
+   "icon": "crosshair",
+   "badge": "",
+   "units": 0,
+   "template": "Cloudy"
+  },
+  {
+   "id": 94,
+   "key": "TEMPERATURE",
+   "name": "Temperature (watch sensor)",
+   "label": "TEMP",
+   "group": "Environment",
+   "icon": "thermo",
+   "badge": "",
+   "units": 0,
+   "template": "-88\u00b0"
+  },
+  {
+   "id": 95,
+   "key": "PRESSURE",
+   "name": "Sea level pressure",
+   "label": "PRESSURE",
+   "group": "Environment",
+   "icon": "barometer",
+   "badge": "",
+   "units": 8,
+   "template": "8888"
+  },
+  {
+   "id": 96,
+   "key": "PRESSURE_TREND",
+   "name": "Pressure change over 3 hours (! warns of a storm)",
+   "label": "TREND",
+   "group": "Environment",
+   "icon": "barometer",
+   "badge": "rate",
+   "units": 0,
+   "template": "-88.8!"
+  },
+  {
+   "id": 97,
+   "key": "WEATHER_TEMP",
+   "name": "Weather temperature (from your phone)",
+   "label": "WEATHER",
+   "group": "Environment",
+   "icon": "thermo",
+   "badge": "cloud",
+   "units": 0,
+   "template": "-88\u00b0"
+  },
+  {
+   "id": 98,
+   "key": "WEATHER",
+   "name": "Weather conditions (from your phone)",
+   "label": "WEATHER",
+   "group": "Environment",
+   "icon": "cloud",
+   "badge": "",
+   "units": 0,
+   "template": "Cloudy"
+  },
+  {
+   "id": 99,
+   "key": "WIND",
+   "name": "Wind speed and direction (from your phone)",
+   "label": "WIND",
+   "group": "Environment",
+   "icon": "wind",
+   "badge": "",
+   "units": 0,
+   "template": "88 NNW"
+  },
+  {
+   "id": 100,
+   "key": "RAIN_CHANCE",
+   "name": "Chance of rain (from your phone)",
+   "label": "RAIN",
+   "group": "Environment",
+   "icon": "rain",
+   "badge": "",
+   "units": 6,
+   "template": "888"
+  },
+  {
+   "id": 101,
+   "key": "BATTERY_DAYS",
+   "name": "Battery days left",
+   "label": "BATT DAYS",
+   "group": "Device",
+   "icon": "battery",
+   "badge": "week",
+   "units": 0,
+   "template": "88.8"
+  },
+  {
+   "id": 102,
+   "key": "PHONE",
+   "name": "Phone connection",
+   "label": "PHONE",
+   "group": "Device",
+   "icon": "phone",
+   "badge": "",
+   "units": 0,
+   "template": "Cloudy"
+  },
+  {
+   "id": 103,
+   "key": "NOTIFICATIONS",
+   "name": "Notifications",
+   "label": "NOTIFS",
+   "group": "Device",
+   "icon": "bell",
+   "badge": "",
+   "units": 0,
+   "template": "888"
+  },
+  {
+   "id": 104,
+   "key": "RAIN_AHEAD",
+   "name": "Rain ahead: hours until rain is likely (from your phone)",
+   "label": "RAIN IN",
+   "group": "Environment",
+   "icon": "rain",
+   "badge": "next",
+   "units": 0,
+   "template": "Now 88%"
+  },
+  {
+   "id": 105,
+   "key": "SOLAR",
+   "name": "Solar intensity (watches with a solar lens)",
+   "label": "SOLAR",
+   "group": "Device",
+   "icon": "sun",
+   "badge": "percent",
+   "units": 6,
+   "template": "888",
+   "needs": "solar"
+  },
+  {
+   "id": 106,
+   "key": "WORKOUT_STEP",
+   "name": "Workout step (brisk or easy, and round)",
+   "label": "WORKOUT",
+   "group": "Workout",
+   "icon": "intervals",
+   "badge": "",
+   "units": 0,
+   "template": "Brisk 8/8"
+  },
+  {
+   "id": 107,
+   "key": "STEP_LEFT",
+   "name": "Time left in this workout step",
+   "label": "STEP LEFT",
+   "group": "Workout",
+   "icon": "intervals",
+   "badge": "rate",
+   "units": 0,
+   "template": "88:88"
+  }
+ ],
+ "layouts": [
+  {
+   "id": 0,
+   "key": "CLASSIC",
+   "name": "Classic (Walker)",
+   "minWidth": 0,
+   "fallback": 0,
+   "bands": [
+    {
+     "kind": "row",
+     "slots": [
+      1,
+      2
+     ]
+    },
+    {
+     "kind": "large",
+     "slots": [
+      3,
+      4,
+      5
+     ]
+    },
+    {
+     "kind": "small",
+     "slots": [
+      6,
+      7
+     ]
+    }
+   ]
+  },
+  {
+   "id": 1,
+   "key": "COMPACT",
+   "name": "Compact (bigger digits)",
+   "minWidth": 0,
+   "fallback": 0,
+   "bands": [
+    {
+     "kind": "large",
+     "slots": [
+      3,
+      4,
+      5
+     ]
+    },
+    {
+     "kind": "small",
+     "slots": [
+      6,
+      7
+     ]
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "key": "CLASSIC_PLUS",
+   "name": "Classic Plus",
+   "minWidth": 240,
+   "fallback": 0,
+   "bands": [
+    {
+     "kind": "row",
+     "slots": [
+      1,
+      2
+     ]
+    },
+    {
+     "kind": "large",
+     "slots": [
+      3,
+      4,
+      5
+     ]
+    },
+    {
+     "kind": "small",
+     "slots": [
+      6,
+      7
+     ]
+    },
+    {
+     "kind": "small",
+     "slots": [
+      8,
+      9
+     ]
+    }
+   ]
+  },
+  {
+   "id": 3,
+   "key": "DENSE",
+   "name": "Dense",
+   "minWidth": 360,
+   "fallback": 2,
+   "bands": [
+    {
+     "kind": "row",
+     "slots": [
+      1,
+      2
+     ]
+    },
+    {
+     "kind": "row",
+     "slots": [
+      10,
+      11
+     ]
+    },
+    {
+     "kind": "large",
+     "slots": [
+      3,
+      4,
+      5
+     ]
+    },
+    {
+     "kind": "small",
+     "slots": [
+      6,
+      7
+     ]
+    },
+    {
+     "kind": "small",
+     "slots": [
+      8,
+      9
+     ]
+    }
+   ]
+  },
+  {
+   "id": 4,
+   "key": "BIG_SCREEN",
+   "name": "Big screen",
+   "minWidth": 416,
+   "fallback": 3,
+   "bands": [
+    {
+     "kind": "row",
+     "slots": [
+      1,
+      2
+     ]
+    },
+    {
+     "kind": "row",
+     "slots": [
+      10,
+      11
+     ]
+    },
+    {
+     "kind": "large",
+     "slots": [
+      3,
+      4,
+      5
+     ]
+    },
+    {
+     "kind": "small",
+     "slots": [
+      6,
+      7
+     ]
+    },
+    {
+     "kind": "small",
+     "slots": [
+      8,
+      9
+     ]
+    },
+    {
+     "kind": "row",
+     "slots": [
+      12,
+      13
+     ]
+    }
+   ]
+  }
+ ],
+ "progress": [
+  {
+   "id": 0,
+   "key": "PROGRESS_NONE",
+   "name": "None",
+   "defaultGoal": "-"
+  },
+  {
+   "id": 1,
+   "key": "PROGRESS_STEP_GOAL",
+   "name": "Steps today, towards your step goal",
+   "defaultGoal": null
+  },
+  {
+   "id": 2,
+   "key": "PROGRESS_STEPS",
+   "name": "Steps this activity",
+   "defaultGoal": 10000
+  },
+  {
+   "id": 3,
+   "key": "PROGRESS_DISTANCE",
+   "name": "Distance (goal in km or miles)",
+   "defaultGoal": 5
+  },
+  {
+   "id": 4,
+   "key": "PROGRESS_TIME",
+   "name": "Timer (goal in minutes)",
+   "defaultGoal": 60
+  },
+  {
+   "id": 5,
+   "key": "PROGRESS_ASCENT",
+   "name": "Total ascent (goal in m or ft)",
+   "defaultGoal": 500
+  },
+  {
+   "id": 6,
+   "key": "PROGRESS_CALORIES",
+   "name": "Calories this activity",
+   "defaultGoal": 500
+  },
+  {
+   "id": 7,
+   "key": "PROGRESS_CALORIES_TODAY",
+   "name": "Calories today",
+   "defaultGoal": 2500
+  },
+  {
+   "id": 8,
+   "key": "PROGRESS_INTENSITY_WEEK",
+   "name": "Intensity minutes this week",
+   "defaultGoal": null
+  },
+  {
+   "id": 9,
+   "key": "PROGRESS_FLOORS",
+   "name": "Floors climbed today",
+   "defaultGoal": null
+  },
+  {
+   "id": 10,
+   "key": "PROGRESS_LAP_DISTANCE",
+   "name": "Lap distance (goal in km or miles)",
+   "defaultGoal": 1
+  },
+  {
+   "id": 11,
+   "key": "PROGRESS_LAP_TIME",
+   "name": "Lap time (goal in minutes)",
+   "defaultGoal": 10
+  },
+  {
+   "id": 12,
+   "key": "PROGRESS_HEART_RATE",
+   "name": "Heart rate, share of max",
+   "defaultGoal": "-"
+  },
+  {
+   "id": 13,
+   "key": "PROGRESS_BODY_BATTERY",
+   "name": "Body Battery",
+   "defaultGoal": "-"
+  },
+  {
+   "id": 14,
+   "key": "PROGRESS_BATTERY",
+   "name": "Watch battery",
+   "defaultGoal": "-"
+  },
+  {
+   "id": 15,
+   "key": "PROGRESS_HR_ZONES",
+   "name": "Heart rate zones, with a marker at your heart rate",
+   "defaultGoal": "-"
+  },
+  {
+   "id": 16,
+   "key": "PROGRESS_TIME_IN_ZONES",
+   "name": "Time in each heart rate zone",
+   "defaultGoal": "-"
+  }
+ ],
+ "goalMax": 100000,
+ "longestCode": 256,
+ "progressBars": [
+  {
+   "property": "progress",
+   "goal": "progressGoal",
+   "name": "Progress bar above the lower row",
+   "default": 1
+  },
+  {
+   "property": "progress2",
+   "goal": "progress2Goal",
+   "name": "Progress bar above the middle row",
+   "default": 0
+  },
+  {
+   "property": "ring",
+   "goal": "ringGoal",
+   "name": "Edge ring (round screens)",
+   "default": 0
+  },
+  {
+   "property": "ring2",
+   "goal": "ring2Goal",
+   "name": "Second edge ring (splits the ring into left and right halves)",
+   "default": 0
+  }
+ ],
+ "targets": [
+  {
+   "property": "distanceTarget",
+   "type": "tenths",
+   "name": "Target distance (km or miles)",
+   "default": 0,
+   "max": 100000
+  },
+  {
+   "property": "timeTarget",
+   "type": "number",
+   "name": "Target time (minutes, for the pace needed)",
+   "default": 0,
+   "max": 6000
+  },
+  {
+   "property": "summitElevation",
+   "type": "number",
+   "name": "Summit elevation (m or ft)",
+   "default": 0,
+   "max": 30000
+  },
+  {
+   "property": "ascentTarget",
+   "type": "number",
+   "name": "Target ascent (m or ft)",
+   "default": 0,
+   "max": 100000
+  },
+  {
+   "property": "zoneThreshold",
+   "type": "number",
+   "name": "Heart rate zone for time above zone",
+   "default": 3,
+   "max": 5
+  },
+  {
+   "property": "waypointLat",
+   "type": "coordinate",
+   "name": "Waypoint latitude (decimal degrees)",
+   "default": 0,
+   "max": 90
+  },
+  {
+   "property": "waypointLon",
+   "type": "coordinate",
+   "name": "Waypoint longitude (decimal degrees)",
+   "default": 0,
+   "max": 180
+  }
+ ],
+ "graphs": [
+  {
+   "id": 0,
+   "key": "GRAPH_NONE",
+   "name": "None"
+  },
+  {
+   "id": 1,
+   "key": "GRAPH_ELEVATION",
+   "name": "Elevation profile"
+  },
+  {
+   "id": 2,
+   "key": "GRAPH_HEART_RATE",
+   "name": "Heart rate, coloured by zone"
+  },
+  {
+   "id": 3,
+   "key": "GRAPH_PRESSURE",
+   "name": "Sea level pressure"
+  }
+ ],
+ "shades": [
+  {
+   "id": 0,
+   "key": "SHADE_DARK_GREY",
+   "name": "Dark grey",
+   "colour": "#555555"
+  },
+  {
+   "id": 1,
+   "key": "SHADE_LIGHT_GREY",
+   "name": "Light grey",
+   "colour": "#aaaaaa"
+  },
+  {
+   "id": 2,
+   "key": "SHADE_WHITE",
+   "name": "White",
+   "colour": "#ffffff"
+  }
+ ],
+ "colours": {
+  "places": [
+   "top",
+   "s1",
+   "s2",
+   "s3",
+   "s4",
+   "s5",
+   "s6",
+   "s7",
+   "s8",
+   "s9",
+   "s10",
+   "s11",
+   "s12",
+   "s13",
+   "t6",
+   "t7",
+   "t8",
+   "t9",
+   "bottom"
+  ],
+  "paletteFirst": 1,
+  "deepFirst": 65
+ },
+ "intervals": [
+  {
+   "property": "intervalRounds",
+   "name": "Interval walking: rounds (0 is off)",
+   "default": 0,
+   "max": 99
+  },
+  {
+   "property": "intervalBrisk",
+   "name": "Interval walking: brisk minutes",
+   "default": 3,
+   "max": 60
+  },
+  {
+   "property": "intervalEasy",
+   "name": "Interval walking: easy minutes",
+   "default": 3,
+   "max": 60
+  }
+ ],
+ "show": [
+  {
+   "id": 0,
+   "key": "SHOW_AUTO",
+   "name": "Auto"
+  },
+  {
+   "id": 1,
+   "key": "SHOW_ICON",
+   "name": "Icon"
+  },
+  {
+   "id": 2,
+   "key": "SHOW_LABEL",
+   "name": "Label"
+  },
+  {
+   "id": 3,
+   "key": "SHOW_BOTH",
+   "name": "Both"
+  }
+ ],
+ "showTries": {
+  "row": [
+   [
+    7,
+    5
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    2,
+    1
+   ],
+   [
+    3,
+    1,
+    2
+   ]
+  ],
+  "large": [
+   [
+    2
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    2,
+    1
+   ],
+   [
+    3,
+    2,
+    1
+   ]
+  ],
+  "small": [
+   [
+    7,
+    1
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    2,
+    1
+   ],
+   [
+    3,
+    1,
+    2
+   ]
+  ],
+  "badge": [
+   [
+    1
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    2,
+    1
+   ],
+   [
+    1,
+    2
+   ]
+  ]
+ },
+ "showStrict": 4,
+ "setupKeys": [
+  {
+   "key": 0,
+   "property": "layout",
+   "type": "number",
+   "absent": 0
+  },
+  {
+   "key": 1,
+   "property": "top",
+   "type": "number",
+   "absent": 1
+  },
+  {
+   "key": 2,
+   "property": "bottom",
+   "type": "number",
+   "absent": 65
+  },
+  {
+   "key": 3,
+   "property": "progress",
+   "type": "number",
+   "absent": 1
+  },
+  {
+   "key": 4,
+   "property": "paceAveraging",
+   "type": "number",
+   "absent": 5
+  },
+  {
+   "key": 5,
+   "property": "hrAveraging",
+   "type": "number",
+   "absent": 0
+  },
+  {
+   "key": 6,
+   "property": "showHrZone",
+   "type": "boolean",
+   "absent": true
+  },
+  {
+   "key": 7,
+   "property": "units",
+   "type": "number",
+   "absent": 0
+  },
+  {
+   "key": 8,
+   "property": "icons",
+   "type": "number",
+   "absent": 0
+  },
+  {
+   "key": 10,
+   "property": "s1",
+   "type": "number",
+   "absent": 13
+  },
+  {
+   "key": 11,
+   "property": "s2",
+   "type": "number",
+   "absent": 9
+  },
+  {
+   "key": 12,
+   "property": "s3",
+   "type": "number",
+   "absent": 12
+  },
+  {
+   "key": 13,
+   "property": "s4",
+   "type": "number",
+   "absent": 37
+  },
+  {
+   "key": 14,
+   "property": "s5",
+   "type": "number",
+   "absent": 2
+  },
+  {
+   "key": 15,
+   "property": "s6",
+   "type": "number",
+   "absent": 24
+  },
+  {
+   "key": 16,
+   "property": "s7",
+   "type": "number",
+   "absent": 45
+  },
+  {
+   "key": 17,
+   "property": "s8",
+   "type": "number",
+   "absent": 56
+  },
+  {
+   "key": 18,
+   "property": "s9",
+   "type": "number",
+   "absent": 55
+  },
+  {
+   "key": 19,
+   "property": "s10",
+   "type": "number",
+   "absent": 29
+  },
+  {
+   "key": 20,
+   "property": "s11",
+   "type": "number",
+   "absent": 4
+  },
+  {
+   "key": 21,
+   "property": "s12",
+   "type": "number",
+   "absent": 62
+  },
+  {
+   "key": 22,
+   "property": "s13",
+   "type": "number",
+   "absent": 64
+  },
+  {
+   "key": 36,
+   "property": "t6",
+   "type": "number",
+   "absent": 26
+  },
+  {
+   "key": 37,
+   "property": "t7",
+   "type": "number",
+   "absent": 46
+  },
+  {
+   "key": 38,
+   "property": "t8",
+   "type": "number",
+   "absent": 57
+  },
+  {
+   "key": 39,
+   "property": "t9",
+   "type": "number",
+   "absent": 60
+  },
+  {
+   "key": 40,
+   "property": "progressGoal",
+   "type": "tenths",
+   "absent": 0.0
+  },
+  {
+   "key": 41,
+   "property": "progress2",
+   "type": "number",
+   "absent": 0
+  },
+  {
+   "key": 42,
+   "property": "progress2Goal",
+   "type": "tenths",
+   "absent": 0.0
+  },
+  {
+   "key": 43,
+   "property": "ring",
+   "type": "number",
+   "absent": 0
+  },
+  {
+   "key": 44,
+   "property": "ringGoal",
+   "type": "tenths",
+   "absent": 0.0
+  },
+  {
+   "key": 45,
+   "property": "ring2",
+   "type": "number",
+   "absent": 0
+  },
+  {
+   "key": 46,
+   "property": "ring2Goal",
+   "type": "tenths",
+   "absent": 0.0
+  },
+  {
+   "key": 47,
+   "property": "distanceTarget",
+   "type": "tenths",
+   "absent": 0.0
+  },
+  {
+   "key": 48,
+   "property": "timeTarget",
+   "type": "number",
+   "absent": 0
+  },
+  {
+   "key": 49,
+   "property": "summitElevation",
+   "type": "number",
+   "absent": 0
+  },
+  {
+   "key": 50,
+   "property": "ascentTarget",
+   "type": "number",
+   "absent": 0
+  },
+  {
+   "key": 51,
+   "property": "zoneThreshold",
+   "type": "number",
+   "absent": 3
+  },
+  {
+   "key": 52,
+   "property": "waypointLat",
+   "type": "coordinate",
+   "absent": 0.0
+  },
+  {
+   "key": 53,
+   "property": "waypointLon",
+   "type": "coordinate",
+   "absent": 0.0
+  },
+  {
+   "key": 54,
+   "property": "graph",
+   "type": "number",
+   "absent": 0
+  },
+  {
+   "key": 55,
+   "property": "intervalRounds",
+   "type": "number",
+   "absent": 0
+  },
+  {
+   "key": 56,
+   "property": "intervalBrisk",
+   "type": "number",
+   "absent": 3
+  },
+  {
+   "key": 57,
+   "property": "intervalEasy",
+   "type": "number",
+   "absent": 3
+  },
+  {
+   "key": 58,
+   "property": "labels",
+   "type": "number",
+   "absent": 0
+  },
+  {
+   "key": 62,
+   "property": "secondLineShade",
+   "type": "number",
+   "absent": 1
+  },
+  {
+   "key": 128,
+   "property": "topColour",
+   "type": "colour",
+   "absent": 0
+  },
+  {
+   "key": 129,
+   "property": "s1Colour",
+   "type": "colour",
+   "absent": 0
+  },
+  {
+   "key": 130,
+   "property": "s2Colour",
+   "type": "colour",
+   "absent": 0
+  },
+  {
+   "key": 131,
+   "property": "s3Colour",
+   "type": "colour",
+   "absent": 0
+  },
+  {
+   "key": 132,
+   "property": "s4Colour",
+   "type": "colour",
+   "absent": 0
+  },
+  {
+   "key": 133,
+   "property": "s5Colour",
+   "type": "colour",
+   "absent": 0
+  },
+  {
+   "key": 134,
+   "property": "s6Colour",
+   "type": "colour",
+   "absent": 0
+  },
+  {
+   "key": 135,
+   "property": "s7Colour",
+   "type": "colour",
+   "absent": 0
+  },
+  {
+   "key": 136,
+   "property": "s8Colour",
+   "type": "colour",
+   "absent": 0
+  },
+  {
+   "key": 137,
+   "property": "s9Colour",
+   "type": "colour",
+   "absent": 0
+  },
+  {
+   "key": 138,
+   "property": "s10Colour",
+   "type": "colour",
+   "absent": 0
+  },
+  {
+   "key": 139,
+   "property": "s11Colour",
+   "type": "colour",
+   "absent": 0
+  },
+  {
+   "key": 140,
+   "property": "s12Colour",
+   "type": "colour",
+   "absent": 0
+  },
+  {
+   "key": 141,
+   "property": "s13Colour",
+   "type": "colour",
+   "absent": 0
+  },
+  {
+   "key": 142,
+   "property": "t6Colour",
+   "type": "colour",
+   "absent": 0
+  },
+  {
+   "key": 143,
+   "property": "t7Colour",
+   "type": "colour",
+   "absent": 0
+  },
+  {
+   "key": 144,
+   "property": "t8Colour",
+   "type": "colour",
+   "absent": 0
+  },
+  {
+   "key": 145,
+   "property": "t9Colour",
+   "type": "colour",
+   "absent": 0
+  },
+  {
+   "key": 146,
+   "property": "bottomColour",
+   "type": "colour",
+   "absent": 0
+  },
+  {
+   "key": 147,
+   "property": "topRgb",
+   "type": "colour",
+   "absent": 0
+  },
+  {
+   "key": 148,
+   "property": "s1Rgb",
+   "type": "colour",
+   "absent": 0
+  },
+  {
+   "key": 149,
+   "property": "s2Rgb",
+   "type": "colour",
+   "absent": 0
+  },
+  {
+   "key": 150,
+   "property": "s3Rgb",
+   "type": "colour",
+   "absent": 0
+  },
+  {
+   "key": 151,
+   "property": "s4Rgb",
+   "type": "colour",
+   "absent": 0
+  },
+  {
+   "key": 152,
+   "property": "s5Rgb",
+   "type": "colour",
+   "absent": 0
+  },
+  {
+   "key": 153,
+   "property": "s6Rgb",
+   "type": "colour",
+   "absent": 0
+  },
+  {
+   "key": 154,
+   "property": "s7Rgb",
+   "type": "colour",
+   "absent": 0
+  },
+  {
+   "key": 155,
+   "property": "s8Rgb",
+   "type": "colour",
+   "absent": 0
+  },
+  {
+   "key": 156,
+   "property": "s9Rgb",
+   "type": "colour",
+   "absent": 0
+  },
+  {
+   "key": 157,
+   "property": "s10Rgb",
+   "type": "colour",
+   "absent": 0
+  },
+  {
+   "key": 158,
+   "property": "s11Rgb",
+   "type": "colour",
+   "absent": 0
+  },
+  {
+   "key": 159,
+   "property": "s12Rgb",
+   "type": "colour",
+   "absent": 0
+  },
+  {
+   "key": 160,
+   "property": "s13Rgb",
+   "type": "colour",
+   "absent": 0
+  },
+  {
+   "key": 161,
+   "property": "t6Rgb",
+   "type": "colour",
+   "absent": 0
+  },
+  {
+   "key": 162,
+   "property": "t7Rgb",
+   "type": "colour",
+   "absent": 0
+  },
+  {
+   "key": 163,
+   "property": "t8Rgb",
+   "type": "colour",
+   "absent": 0
+  },
+  {
+   "key": 164,
+   "property": "t9Rgb",
+   "type": "colour",
+   "absent": 0
+  },
+  {
+   "key": 165,
+   "property": "bottomRgb",
+   "type": "colour",
+   "absent": 0
+  }
+ ],
+ "defaults": {
+  "layout": 0,
+  "top": 1,
+  "bottom": 65,
+  "s1": 13,
+  "s2": 9,
+  "s3": 12,
+  "s4": 37,
+  "s5": 2,
+  "s6": 24,
+  "s7": 45,
+  "s8": 56,
+  "s9": 55,
+  "s10": 29,
+  "s11": 4,
+  "s12": 62,
+  "s13": 64,
+  "t6": 26,
+  "t7": 46,
+  "t8": 57,
+  "t9": 60
+ }
+}
