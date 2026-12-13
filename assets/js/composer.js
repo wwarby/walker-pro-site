@@ -5,7 +5,7 @@ import { encode, decode, anonymousCode } from "./setupcode.js";
 import { codeLink, qrSvg } from "./handoff.js";
 import { logUse } from "./usage.js";
 import { t, fieldName, groupName, catalogueName, number } from "./i18n.js";
-import { WHITE, PALETTE, colourProperty, shownColour, valueFor, snap, hsvToHex, hexToHsv, paletteGrid } from "./colours.js";
+import { WHITE, PALETTE, colourProperty, shownColour, setPlaceColour, normaliseColours, snap, hsvToHex, hexToHsv, paletteGrid } from "./colours.js";
 
 const [catalogue, devices] = await Promise.all([loadCatalogue(), loadDevices(), ready]);
 const fieldsById = new Map(catalogue.fields.map((f) => [f.id, f]));
@@ -51,6 +51,7 @@ if (linked) {
     // Ignore a corrupt saved state
   }
 }
+normaliseColours(settings, catalogue.colours.places);
 
 // ---------- Watch list ----------
 
@@ -209,7 +210,7 @@ $("#bars").innerHTML = catalogue.progressBars
       <div class="field-row"><label for="bar-${b.property}">${esc(catalogueName("bar", b))}</label>
         <select id="bar-${b.property}">${measureOptions}</select></div>
       <div class="field-row goal-row"><label for="goal-${b.property}">${esc(t("setup.goal", "Goal"))} <span class="unit"></span></label>
-        <input type="number" id="goal-${b.property}" min="0" max="100000" step="any" inputmode="decimal"></div>
+        <input type="number" id="goal-${b.property}" min="0" max="${catalogue.goalMax}" step="any" inputmode="decimal"></div>
     </div>`,
   )
   .join("");
@@ -277,7 +278,7 @@ for (const b of catalogue.progressBars) {
   });
   $(`#goal-${b.property}`).addEventListener("input", (e) => {
     const value = Number(e.target.value);
-    settings[b.goal] = Number.isFinite(value) && value > 0 ? Math.min(value, 100000) : 0;
+    settings[b.goal] = Number.isFinite(value) && value > 0 ? Math.min(value, catalogue.goalMax) : 0;
     render();
   });
 }
@@ -288,7 +289,7 @@ $("#targets").innerHTML = catalogue.targets
   .map(
     (g) => `<div class="field-row"><label for="target-${g.property}">${esc(catalogueName("target", g))}</label>
       <input type="number" id="target-${g.property}" step="any" inputmode="decimal"
-        ${g.type === "coordinate" ? `min="-180" max="180" placeholder="${esc(t("setup.example", "e.g. {value}", { value: g.property === "waypointLon" ? "-1.47362" : "53.38123" }))}"` : 'min="0" max="100000"'}></div>`,
+        ${g.type === "coordinate" ? `min="-${g.max}" max="${g.max}" placeholder="${esc(t("setup.example", "e.g. {value}", { value: g.property === "waypointLon" ? "-1.47362" : "53.38123" }))}"` : `min="0" max="${g.max}"`}></div>`,
   )
   .join("");
 
@@ -302,8 +303,8 @@ function syncTargets() {
 for (const item of catalogue.targets) {
   $(`#target-${item.property}`).addEventListener("input", (e) => {
     const value = Number(e.target.value);
-    const limit = item.type === "coordinate" ? 180 : 100000;
-    const ok = e.target.value !== "" && Number.isFinite(value) && Math.abs(value) <= limit && (item.type === "coordinate" || value >= 0);
+    // The catalogue's limits (walker-pro catalogue.py TARGET_MAX) keep the longest code within what every watch takes
+    const ok = e.target.value !== "" && Number.isFinite(value) && Math.abs(value) <= item.max && (item.type === "coordinate" || value >= 0);
     settings[item.property] = ok ? (item.type === "number" ? Math.round(value) : value) : item.default;
     render();
   });
@@ -552,7 +553,7 @@ function renderColours(fresh = false) {
   }
   $("#colour-note").textContent = count <= 64
     ? t("setup.colours64", "This watch shows 64 colours.")
-    : t("setup.coloursDeep", "This watch shows {count} colours.", { count: number(65536) });
+    : t("setup.coloursPick", "{count} colours to choose from.", { count: number(4096) });
 }
 
 swatches.addEventListener("click", (event) => {
@@ -569,7 +570,7 @@ swatches.addEventListener("click", (event) => {
 // while the wheel is dragged)
 let colourFrame = 0;
 function setColour(colour) {
-  settings[colourProperty(selected)] = valueFor(colour, colourCount(), snap(defaultColour(selected), colourCount()));
+  setPlaceColour(settings, selected, colour, colourCount(), snap(defaultColour(selected), colourCount()));
   if (colourFrame) return;
   colourFrame = requestAnimationFrame(() => {
     colourFrame = 0;
@@ -975,7 +976,7 @@ $("#load").addEventListener("click", () => {
     $("#import-result").textContent = t("setup.badCode", "That isn't a Walker Pro setup code. Check it was copied in full.");
     return;
   }
-  settings = { ...defaultSettings(catalogue), ...loaded };
+  settings = normaliseColours({ ...defaultSettings(catalogue), ...loaded }, catalogue.colours.places);
   for (const id of ["units", "paceAveraging", "hrAveraging"]) $(`#${id}`).value = String(settings[id]);
   $("#showHrZone").value = settings.showHrZone ? "1" : "0";
   syncBars();

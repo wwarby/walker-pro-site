@@ -1,11 +1,14 @@
 // The colour of each value on the screen, as the watch reads it from a setup code (catalogue.colours; walker-pro
 // scripts/catalogue.py, COLOUR_PLACES, and source/Theme.mc colour()). Each place on the screen (top, s1..s13, t6..t9,
-// bottom) has a "<place>Colour" setting holding one number:
+// bottom) has two settings. "<place>Colour" holds:
 //   0                 the default: white, or a second line's grey (secondLineShade)
 //   1 to 64           1 + a colour of the 64-colour palette (red, green and blue each 0, 0x55, 0xAA or 0xFF, as
 //                     index 16r + 4g + b): what memory-in-pixel watches show, and the shortest in a code
-//   65 to 65 + 65535  65 + a 16-bit colour (5 bits red, 6 green, 5 blue): what AMOLED watches show
-// Codes leave colours at 0 out, so a screen with no colours chosen keeps the code it always had.
+//   65 to 65 + 65535  65 + a 16-bit colour: only beta 15 wrote these. Still read, never written: a code loaded with
+//                     one is moved to the 12-bit colour nearest it (normaliseColours)
+// "<place>Rgb" holds 1 + a 12-bit colour (4 bits each of red, green and blue), for any other colour on an AMOLED watch,
+// and wins over Colour when set. The site writes one of the two. Codes leave colours at 0 out, so a screen with no
+// colours chosen keeps the code it always had.
 
 export const PALETTE_FIRST = 1;
 export const DEEP_FIRST = 65;
@@ -51,35 +54,71 @@ export function nearestPaletteIndex(colour) {
   return best;
 }
 
-// The colour a watch showing `count` colours (devices.json colours: 64 or 65536) draws for any colour
+// The colour an Rgb setting means, or null for the default (and anything a watch wouldn't read)
+export function rgbColourOf(value) {
+  value = Number(value) || 0;
+  if (value < 1 || value > 0x1000) return null;
+  const c = value - 1;
+  return hex(((c >> 8) & 15) * 0x110000 + ((c >> 4) & 15) * 0x1100 + (c & 15) * 0x11);
+}
+
+function rgbValue(colour) {
+  const [r, g, b] = rgbOf(colour).map((c) => Math.round(c / 17));
+  return 1 + ((r << 8) | (g << 4) | b);
+}
+
+// The colour a watch showing `count` colours (devices.json colours: 64 or 65536) is given for any colour: the nearest
+// palette colour, or the nearest 12-bit colour (what codes carry for AMOLED watches)
 export function snap(colour, count) {
   if (count <= 64) return PALETTE[nearestPaletteIndex(colour)];
-  return colourOf(deepValue(colour));
+  return rgbColourOf(rgbValue(colour));
 }
 
-function deepValue(colour) {
-  const [r, g, b] = rgbOf(colour);
-  return DEEP_FIRST + ((Math.round((r * 31) / 255) << 11) | (Math.round((g * 63) / 255) << 5) | Math.round((b * 31) / 255));
-}
-
-// The setting for a colour on a watch showing `count` colours: a palette colour where that's what the watch shows
-// (the shorter code), else the 16-bit colour. fallback is the place's default colour: choosing it gives 0.
+// The two settings for a colour on a watch showing `count` colours: a palette colour where that's what the watch is
+// given (the shorter code), else the 12-bit colour. fallback is the place's default colour: choosing it gives 0s.
 export function valueFor(colour, count, fallback) {
   const shown = snap(colour, count);
-  if (shown === fallback) return 0;
+  if (shown === fallback) return { colour: 0, rgb: 0 };
   const index = PALETTE.indexOf(shown);
-  if (index >= 0) return PALETTE_FIRST + index;
-  if (count <= 64) return PALETTE_FIRST + nearestPaletteIndex(shown);
-  return deepValue(shown);
+  if (index >= 0) return { colour: PALETTE_FIRST + index, rgb: 0 };
+  if (count <= 64) return { colour: PALETTE_FIRST + nearestPaletteIndex(shown), rgb: 0 };
+  return { colour: 0, rgb: rgbValue(shown) };
 }
 
-// The setting property for a place on the screen ("s3" -> "s3Colour")
+// The setting properties for a place on the screen ("s3" -> "s3Colour", "s3Rgb")
 export const colourProperty = (place) => `${place}Colour`;
+export const rgbProperty = (place) => `${place}Rgb`;
+
+// Stores a colour (or null for the default) as a place's settings
+export function setPlaceColour(settings, place, colour, count, fallback) {
+  const value = colour ? valueFor(colour, count, fallback) : { colour: 0, rgb: 0 };
+  settings[colourProperty(place)] = value.colour;
+  settings[rgbProperty(place)] = value.rgb;
+}
+
+// The colour a place's settings give the watch, or null for its default: a set Rgb wins, as on the watch
+export function chosenColour(settings, place) {
+  return rgbColourOf(settings[rgbProperty(place)]) || colourOf(settings[colourProperty(place)]);
+}
 
 // What a place's value is drawn in on a watch showing `count` colours, or null for its default
 export function shownColour(settings, place, count) {
-  const chosen = colourOf(settings[colourProperty(place)]);
+  const chosen = chosenColour(settings, place);
   return chosen ? snap(chosen, count) : null;
+}
+
+// Moves beta 15's 16-bit colours (Colour 65 and up) to the settings the site writes now, the nearest 12-bit or palette
+// colour, so a loaded code is written back in today's shorter form. Changes nothing else.
+export function normaliseColours(settings, places) {
+  for (const place of places) {
+    const value = Number(settings[colourProperty(place)]) || 0;
+    if (value < DEEP_FIRST) continue;
+    const rgb = Number(settings[rgbProperty(place)]) || 0;
+    const colour = rgbColourOf(rgb) ? null : colourOf(value);
+    settings[colourProperty(place)] = 0;
+    if (colour) setPlaceColour(settings, place, colour, 65536, null);
+  }
+  return settings;
 }
 
 // --- Colour maths for the colour wheel ---

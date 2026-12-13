@@ -1476,6 +1476,8 @@
    "defaultGoal": "-"
   }
  ],
+ "goalMax": 100000,
+ "longestCode": 256,
  "progressBars": [
   {
    "property": "progress",
@@ -1507,43 +1509,50 @@
    "property": "distanceTarget",
    "type": "tenths",
    "name": "Target distance (km or miles)",
-   "default": 0
+   "default": 0,
+   "max": 100000
   },
   {
    "property": "timeTarget",
    "type": "number",
    "name": "Target time (minutes, for the pace needed)",
-   "default": 0
+   "default": 0,
+   "max": 6000
   },
   {
    "property": "summitElevation",
    "type": "number",
    "name": "Summit elevation (m or ft)",
-   "default": 0
+   "default": 0,
+   "max": 30000
   },
   {
    "property": "ascentTarget",
    "type": "number",
    "name": "Target ascent (m or ft)",
-   "default": 0
+   "default": 0,
+   "max": 100000
   },
   {
    "property": "zoneThreshold",
    "type": "number",
    "name": "Heart rate zone for time above zone",
-   "default": 3
+   "default": 3,
+   "max": 5
   },
   {
    "property": "waypointLat",
    "type": "coordinate",
    "name": "Waypoint latitude (decimal degrees)",
-   "default": 0
+   "default": 0,
+   "max": 90
   },
   {
    "property": "waypointLon",
    "type": "coordinate",
    "name": "Waypoint longitude (decimal degrees)",
-   "default": 0
+   "default": 0,
+   "max": 180
   }
  ],
  "graphs": [
@@ -2119,6 +2128,120 @@
   {
    "key": 146,
    "property": "bottomColour",
+   "type": "colour",
+   "absent": 0
+  },
+  {
+   "key": 147,
+   "property": "topRgb",
+   "type": "colour",
+   "absent": 0
+  },
+  {
+   "key": 148,
+   "property": "s1Rgb",
+   "type": "colour",
+   "absent": 0
+  },
+  {
+   "key": 149,
+   "property": "s2Rgb",
+   "type": "colour",
+   "absent": 0
+  },
+  {
+   "key": 150,
+   "property": "s3Rgb",
+   "type": "colour",
+   "absent": 0
+  },
+  {
+   "key": 151,
+   "property": "s4Rgb",
+   "type": "colour",
+   "absent": 0
+  },
+  {
+   "key": 152,
+   "property": "s5Rgb",
+   "type": "colour",
+   "absent": 0
+  },
+  {
+   "key": 153,
+   "property": "s6Rgb",
+   "type": "colour",
+   "absent": 0
+  },
+  {
+   "key": 154,
+   "property": "s7Rgb",
+   "type": "colour",
+   "absent": 0
+  },
+  {
+   "key": 155,
+   "property": "s8Rgb",
+   "type": "colour",
+   "absent": 0
+  },
+  {
+   "key": 156,
+   "property": "s9Rgb",
+   "type": "colour",
+   "absent": 0
+  },
+  {
+   "key": 157,
+   "property": "s10Rgb",
+   "type": "colour",
+   "absent": 0
+  },
+  {
+   "key": 158,
+   "property": "s11Rgb",
+   "type": "colour",
+   "absent": 0
+  },
+  {
+   "key": 159,
+   "property": "s12Rgb",
+   "type": "colour",
+   "absent": 0
+  },
+  {
+   "key": 160,
+   "property": "s13Rgb",
+   "type": "colour",
+   "absent": 0
+  },
+  {
+   "key": 161,
+   "property": "t6Rgb",
+   "type": "colour",
+   "absent": 0
+  },
+  {
+   "key": 162,
+   "property": "t7Rgb",
+   "type": "colour",
+   "absent": 0
+  },
+  {
+   "key": 163,
+   "property": "t8Rgb",
+   "type": "colour",
+   "absent": 0
+  },
+  {
+   "key": 164,
+   "property": "t9Rgb",
+   "type": "colour",
+   "absent": 0
+  },
+  {
+   "key": 165,
+   "property": "bottomRgb",
    "type": "colour",
    "absent": 0
   }
