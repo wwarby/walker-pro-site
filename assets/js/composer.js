@@ -82,8 +82,8 @@ deviceSelect.addEventListener("change", () => {
 // until that watch release is live on the store: a code made with them would mean nothing to the watch people have.
 // Once it is, drop the setting from here and show it to everyone. (Codes always carry them, at their absent value:
 // older watches skip settings they don't know.)
-// Beta now: the colour of every value (the picker's Colour tab), which also covers the second lines' shade of grey
-// (secondLineShade, which codes from beta 14 carry: the setting stays, and is each second line's default colour).
+// Beta now: nothing. (Walker Pro 1.1 brought the colour of every value, the picker's Colour tab, which also covers
+// the second lines' shade of grey: secondLineShade, each second line's default colour.)
 const BETA = new URLSearchParams(location.search).has("beta");
 const shadeColour = () => (catalogue.shades.find((s) => s.id === Number(settings.secondLineShade)) || catalogue.shades[1]).colour;
 
@@ -498,7 +498,7 @@ const placeColour = (place) => shownColour(settings, place, colourCount()) || sn
 
 // Colours make sense only where there's a value: not for an empty place, nor the bottom line's battery icon
 function colourable(place) {
-  if (!BETA || !place || place === "graph" || !(colourProperty(place) in settings)) return false;
+  if (!place || place === "graph" || !(colourProperty(place) in settings)) return false;
   const id = settings[place];
   return Boolean(id) && !(place === "bottom" && id === catalogue.fields.find((f) => f.key === "BATTERY")?.id);
 }
@@ -1001,8 +1001,8 @@ function render() {
   watch.innerHTML = renderWatch({
     catalogue, width: device.width, height: device.height, shape: device.shape, scaledLabels: device.scaledLabels, metric: metric(), iconBase,
     settings, interactive: true, selected, graph: device.premium ? settings.graph : 0, shown: shownNow,
-    secondLineColour: BETA ? shadeColour() : undefined,
-    colour: BETA ? (place) => shownColour(settings, place, colourCount()) : undefined,
+    secondLineColour: shadeColour(),
+    colour: (place) => shownColour(settings, place, colourCount()),
   });
   const chosen = catalogue.layouts[settings.layout];
   $("#device-note").textContent = layout.id !== chosen.id
