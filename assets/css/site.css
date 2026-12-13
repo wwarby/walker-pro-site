@@ -732,6 +732,51 @@ dialog.picker[open] { display: flex; flex-direction: column; animation: pop 0.18
 }
 @media (min-width: 640px) and (max-width: 899px) { .picker .options { grid-template-columns: 1fr 1fr; } }
 
+/* The picker's two tabs: the field at this position, and its colour (only with ?beta for now) */
+.picker-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; padding: 3px; border: 1px solid var(--line); border-radius: 999px; background: rgba(255, 255, 255, 0.03); }
+.picker-tabs[hidden], .colour-panel[hidden], .wheel-box[hidden], .picker .groups[hidden] { display: none; }
+.picker-tabs button {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px; font: inherit; font-size: 0.88rem; font-weight: 700;
+  color: var(--muted); background: none; border: 0; border-radius: 999px; min-height: 34px; cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease; -webkit-tap-highlight-color: transparent;
+}
+@media (hover: hover) { .picker-tabs button:hover { color: var(--text); } }
+.picker-tabs button:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.picker-tabs button[aria-selected="true"] { background: var(--surface-3); color: var(--text); box-shadow: 0 1px 0 rgba(255, 255, 255, 0.06) inset, 0 4px 14px -6px #000; }
+.tab-dot { width: 12px; height: 12px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.22); flex: none; }
+
+.colour-panel { padding: 16px 16px 22px; overflow: auto; flex: 1; min-height: 0; overscroll-behavior: contain; display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; align-content: start; justify-items: center; }
+.swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(34px, 1fr)); gap: 8px; width: 100%; max-width: 460px; }
+.swatches .break { grid-column: 1 / -1; height: 0; }
+.swatch {
+  aspect-ratio: 1; width: 100%; border-radius: 50%; border: 0; padding: 0; cursor: pointer; background: var(--c);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.12) inset; transition: transform 0.12s ease, box-shadow 0.12s ease; -webkit-tap-highlight-color: transparent;
+}
+@media (hover: hover) { .swatch:hover { transform: scale(1.1); } }
+.swatch:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.swatch[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--text); transform: scale(1.04); }
+.wheel-box { display: grid; gap: 18px; justify-items: center; width: 100%; }
+.wheel { position: relative; width: min(240px, 72vw); aspect-ratio: 1; border-radius: 50%; touch-action: none; cursor: crosshair;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08), 0 18px 40px -18px #000; }
+.wheel:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+.wheel canvas { width: 100%; height: 100%; border-radius: 50%; display: block; }
+.wheel-handle {
+  position: absolute; width: 30px; height: 30px; margin: -15px 0 0 -15px; border-radius: 50%; pointer-events: none;
+  background: var(--c, #fff); border: 3px solid #fff; box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.45), 0 6px 16px -4px rgba(0, 0, 0, 0.8);
+  transition: transform 0.12s ease;
+}
+.wheel.dragging .wheel-handle { transform: scale(1.18); }
+.brightness {
+  -webkit-appearance: none; appearance: none; width: min(240px, 72vw); height: 26px; border-radius: 999px; margin: 0; cursor: pointer;
+  background: linear-gradient(90deg, #000, var(--hue, #fff)); box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.1) inset;
+}
+.brightness:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.brightness::-webkit-slider-thumb { -webkit-appearance: none; width: 26px; height: 26px; border-radius: 50%; background: var(--c, #fff); border: 3px solid #fff; box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.45), 0 4px 10px -2px rgba(0, 0, 0, 0.7); }
+.brightness::-moz-range-thumb { width: 20px; height: 20px; border-radius: 50%; background: var(--c, #fff); border: 3px solid #fff; box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.45); }
+.colour-note { margin: 0; color: var(--muted); font-size: 0.8rem; text-align: center; }
+.slot-button .colour-dot { width: 12px; height: 12px; border-radius: 50%; flex: none; margin-inline-start: auto; background: var(--c); box-shadow: 0 0 0 1.5px rgba(255, 255, 255, 0.18); }
+.slot-button .colour-dot + .chev { margin-inline-start: 6px; }
+
 /* Help page */
 .prose { max-width: 780px; }
 .prose h2 { margin-top: 2.2em; font-size: clamp(1.5rem, 3vw, 1.85rem); }

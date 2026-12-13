@@ -125,6 +125,8 @@ function pick(tries, strict, width, smaller, room, iconSpace, labelSpace, bothSp
  *   shown       an object to fill with what each slot shows beside its value on this screen: { 3: 2, ... } by slot
  *   scaledLabels  whether the watch draws labels below its smallest font (devices.json); by screen width if left out
  *   secondLineColour  the colour of each value's second line (catalogue.shades), the site's own grey if left out
+ *   colour      a function from a place ("top", "s3", "t6", "bottom") to the colour chosen for its value, as the watch
+ *               shows it, or null for the default (assets/js/colours.js shownColour); every value in its default if left out
  */
 export function renderWatch(o) {
   const W = o.width;
@@ -173,6 +175,8 @@ export function renderWatch(o) {
 
   const parts = [];
   const hits = [];
+  const chosen = (place) => (o.colour ? o.colour(place) : null);
+  const tint = (place) => chosen(place) || COLORS.text;
   const text = (x, y, size, str, anchor, color = COLORS.text, weight = 400) =>
     parts.push(`<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" font-size="${size.toFixed(1)}" font-weight="${weight}" fill="${color}" text-anchor="${anchor}" dominant-baseline="central">${esc(str)}</text>`);
   const image = (file, x, y, size) =>
@@ -301,7 +305,7 @@ export function renderWatch(o) {
 
   // One line of value + units, with an optional small icon and small label on its outer side, centred or either side
   // of the centre line. Returns what it showed beside the value (0 for nothing).
-  const inline = (id, x, yc, cap, maxWidth, anchor, tryList = []) => {
+  const inline = (id, x, yc, cap, maxWidth, anchor, tryList = [], colour = COLORS.text) => {
     const f = field(id);
     if (!f) return 0;
     const str = value(f) + suffix(f);
@@ -316,7 +320,7 @@ export function renderWatch(o) {
     size = fit(str, size, maxWidth - space);
     const w = textWidth(str, size);
     const left = anchor === "end" ? x - w : anchor === "start" ? x : x - w / 2;
-    text(left, yc, size, str, "start");
+    text(left, yc, size, str, "start", colour);
     // Outwards from the value: the icon, then the label
     const out = anchor === "end" ? -1 : 1;
     let edge = anchor === "end" ? left : left + w;
@@ -375,7 +379,7 @@ export function renderWatch(o) {
   // Top and bottom lines
   const topBand = inner * topShare;
   const topY = top0 + topBand / 2;
-  inline(st.top, cx, topY, topBand * 0.42, halfChord(topY - topBand * 0.2) * 2 - margin * 2, "middle");
+  inline(st.top, cx, topY, topBand * 0.42, halfChord(topY - topBand * 0.2) * 2 - margin * 2, "middle", [], tint("top"));
   hit("top", cx - W * 0.22, 0, W * 0.44, topBand, "Top line");
 
   for (const b of bands) {
@@ -384,8 +388,8 @@ export function renderWatch(o) {
       const yc = (b.top + b.bottom) / 2;
       const cap = h * 0.4;
       const width = halfChord(farEdge(yc, cap)) - (gap + margin) / 2 - gap / 2;
-      shown[b.slots[0]] = inline(st[`s${b.slots[0]}`], cx - gap, yc, cap, width, "end", tries("row", b.slots[0]));
-      shown[b.slots[1]] = inline(st[`s${b.slots[1]}`], cx + gap, yc, cap, width, "start", tries("row", b.slots[1]));
+      shown[b.slots[0]] = inline(st[`s${b.slots[0]}`], cx - gap, yc, cap, width, "end", tries("row", b.slots[0]), tint(`s${b.slots[0]}`));
+      shown[b.slots[1]] = inline(st[`s${b.slots[1]}`], cx + gap, yc, cap, width, "start", tries("row", b.slots[1]), tint(`s${b.slots[1]}`));
       hit(`s${b.slots[0]}`, cx - width - gap, b.top, width + gap, h);
       hit(`s${b.slots[1]}`, cx, b.top, width + gap, h);
     } else if (b.kind === "large") {
@@ -436,7 +440,7 @@ export function renderWatch(o) {
           if (useIcon) image(useIcon, left, labelY - labelIcon / 2, labelIcon);
           if (width) text(left + iconRoom, labelY, labelSize, f.label, "start", COLORS.label, 500);
         }
-        text(x, valueY, size, value(f), "middle");
+        text(x, valueY, size, value(f), "middle", tint(`s${slot}`));
       });
       // The centre badge shows its icon, or its label in the icon's place if that's the choice and it fits the
       // eighth of the screen the outer labels leave it
@@ -445,7 +449,7 @@ export function renderWatch(o) {
       if (centre) shown[b.slots[1]] = badgeWant;
       if (centre && badgeWant === 2) {
         text(cx, labelY, labelSize, centre.label, "middle", COLORS.label, 500);
-        text(cx, valueY, fit(badgeText, badgeSize, badgeHalf * 2 + margin), badgeText, "middle");
+        text(cx, valueY, fit(badgeText, badgeSize, badgeHalf * 2 + margin), badgeText, "middle", tint(`s${b.slots[1]}`));
       } else if (centre) {
         if (centre.key === "HEART_RATE") {
           // The watch draws a red heart here, with the zone inside when that option is on
@@ -457,7 +461,7 @@ export function renderWatch(o) {
         } else {
           image(iconFile(centre), cx - iconSize / 2, badgeY - iconSize / 2, iconSize);
         }
-        text(cx, badgeTextY, fit(badgeText, badgeSize, badgeHalf * 2 + margin), badgeText, "middle");
+        text(cx, badgeTextY, fit(badgeText, badgeSize, badgeHalf * 2 + margin), badgeText, "middle", tint(`s${b.slots[1]}`));
       }
       hit(`s${b.slots[0]}`, outer, b.top, inner - outer, h);
       hit(`s${b.slots[1]}`, inner, b.top, W - inner * 2, h);
@@ -476,9 +480,12 @@ export function renderWatch(o) {
       b.slots.forEach((slot, i) => {
         let f = field(st[`s${slot}`]);
         let second = field(st[`t${slot}`]);
+        // As on the watch: a second line that moves up into an empty slot keeps its own chosen colour, else white
+        let upperColour = tint(`s${slot}`);
         if (!f) {
           f = second;
           second = null;
+          upperColour = chosen(`t${slot}`) || COLORS.text;
         }
         const left = i === 0;
         const x = left ? cx - gap : cx + gap;
@@ -511,10 +518,10 @@ export function renderWatch(o) {
         }
         if (want >= 2) text(edge, iconY, labelSize, f.label, left ? "start" : "end", COLORS.label, 500);
         if (single) {
-          text(x, iconY, fit(upper, size, width), upper, anchor);
+          text(x, iconY, fit(upper, size, width), upper, anchor, upperColour);
         } else {
-          text(x, valueY, fit(upper, size, width), upper, anchor);
-          text(x, lowerY, fit(lower, size, width), lower, anchor, o.secondLineColour || COLORS.grey);
+          text(x, valueY, fit(upper, size, width), upper, anchor, upperColour);
+          text(x, lowerY, fit(lower, size, width), lower, anchor, chosen(`t${slot}`) || o.secondLineColour || COLORS.grey);
         }
       });
     }
@@ -536,7 +543,7 @@ export function renderWatch(o) {
     const label = `${Math.round(level)}%`;
     text(bx + bw * 0.46, bottomY + 0.5, fit("100%", bh * 0.86, bw * 0.8, 600), label, "middle", textOn(fill), 600);
   } else {
-    inline(st.bottom, cx, bottomY, bottomBand * 0.36, halfChord(bottomY + bottomBand * 0.2) * 2 - margin * 2, "middle");
+    inline(st.bottom, cx, bottomY, bottomBand * 0.36, halfChord(bottomY + bottomBand * 0.2) * 2 - margin * 2, "middle", [], tint("bottom"));
   }
   hit("bottom", cx - W * 0.22, bottomTop, W * 0.44, bottomBand, "Bottom line");
 

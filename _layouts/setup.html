@@ -85,12 +85,6 @@ layout: base
               <option value="0">{% include t.html k="setup.off" %}</option>
               <option value="1">{% include t.html k="setup.on" %}</option>
             </select></div>
-          <div class="field-row" id="secondLineShade-row" hidden><label for="secondLineShade">{% include t.html k="setup.secondLine" %}</label>
-            <select id="secondLineShade">
-              <option value="0">{% include t.html k="setup.shade0" %}</option>
-              <option value="1">{% include t.html k="setup.shade1" %}</option>
-              <option value="2">{% include t.html k="setup.shade2" %}</option>
-            </select></div>
           </div>
         </details>
 
@@ -160,6 +154,10 @@ layout: base
           <button class="icon-button" type="button" id="picker-close" aria-label="{% include ta.html k="setup.close" %}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
         </div>
       </div>
+      <div class="picker-tabs" id="picker-tabs" role="tablist" hidden>
+        <button type="button" role="tab" id="tab-field" data-tab="field" aria-selected="true" aria-controls="picker-groups">{% include t.html k="setup.tabField" %}</button>
+        <button type="button" role="tab" id="tab-colour" data-tab="colour" aria-selected="false" aria-controls="colour-panel"><span class="tab-dot" id="tab-dot" aria-hidden="true"></span>{% include t.html k="setup.tabColour" %}</button>
+      </div>
       <div class="show-switch" id="show-switch" role="group" aria-labelledby="show-label" hidden>
         <span class="show-label" id="show-label">{% include t.html k="setup.show" %}</span>
         <span class="segments">
@@ -172,7 +170,18 @@ layout: base
       <p class="show-note" id="show-note" hidden></p>
       <input type="search" id="picker-search" placeholder="{% include ta.html k="setup.search" %}" autocomplete="off" enterkeyhint="search">
     </header>
-    <div class="groups" id="picker-groups"></div>
+    <div class="groups" id="picker-groups" role="tabpanel" aria-labelledby="tab-field"></div>
+    <div class="colour-panel" id="colour-panel" role="tabpanel" aria-labelledby="tab-colour" hidden>
+      <div class="swatches" id="colour-swatches" role="group" aria-labelledby="tab-colour"></div>
+      <div class="wheel-box" id="wheel-box" hidden>
+        <div class="wheel" id="wheel" tabindex="0" role="slider" aria-label="{% include ta.html k="setup.colourWheel" %}" aria-valuemin="0" aria-valuemax="359">
+          <canvas id="wheel-canvas" aria-hidden="true"></canvas>
+          <span class="wheel-handle" id="wheel-handle" aria-hidden="true"></span>
+        </div>
+        <input type="range" class="brightness" id="brightness" min="25" max="100" step="1" aria-label="{% include ta.html k="setup.brightness" %}">
+      </div>
+      <p class="colour-note" id="colour-note"></p>
+    </div>
   </dialog>
 
   <div class="toast" id="toast" role="status"></div>

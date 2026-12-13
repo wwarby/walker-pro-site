@@ -1588,6 +1588,31 @@
    "colour": "#ffffff"
   }
  ],
+ "colours": {
+  "places": [
+   "top",
+   "s1",
+   "s2",
+   "s3",
+   "s4",
+   "s5",
+   "s6",
+   "s7",
+   "s8",
+   "s9",
+   "s10",
+   "s11",
+   "s12",
+   "s13",
+   "t6",
+   "t7",
+   "t8",
+   "t9",
+   "bottom"
+  ],
+  "paletteFirst": 1,
+  "deepFirst": 65
+ },
  "intervals": [
   {
    "property": "intervalRounds",
@@ -1982,6 +2007,120 @@
    "property": "secondLineShade",
    "type": "number",
    "absent": 1
+  },
+  {
+   "key": 128,
+   "property": "topColour",
+   "type": "colour",
+   "absent": 0
+  },
+  {
+   "key": 129,
+   "property": "s1Colour",
+   "type": "colour",
+   "absent": 0
+  },
+  {
+   "key": 130,
+   "property": "s2Colour",
+   "type": "colour",
+   "absent": 0
+  },
+  {
+   "key": 131,
+   "property": "s3Colour",
+   "type": "colour",
+   "absent": 0
+  },
+  {
+   "key": 132,
+   "property": "s4Colour",
+   "type": "colour",
+   "absent": 0
+  },
+  {
+   "key": 133,
+   "property": "s5Colour",
+   "type": "colour",
+   "absent": 0
+  },
+  {
+   "key": 134,
+   "property": "s6Colour",
+   "type": "colour",
+   "absent": 0
+  },
+  {
+   "key": 135,
+   "property": "s7Colour",
+   "type": "colour",
+   "absent": 0
+  },
+  {
+   "key": 136,
+   "property": "s8Colour",
+   "type": "colour",
+   "absent": 0
+  },
+  {
+   "key": 137,
+   "property": "s9Colour",
+   "type": "colour",
+   "absent": 0
+  },
+  {
+   "key": 138,
+   "property": "s10Colour",
+   "type": "colour",
+   "absent": 0
+  },
+  {
+   "key": 139,
+   "property": "s11Colour",
+   "type": "colour",
+   "absent": 0
+  },
+  {
+   "key": 140,
+   "property": "s12Colour",
+   "type": "colour",
+   "absent": 0
+  },
+  {
+   "key": 141,
+   "property": "s13Colour",
+   "type": "colour",
+   "absent": 0
+  },
+  {
+   "key": 142,
+   "property": "t6Colour",
+   "type": "colour",
+   "absent": 0
+  },
+  {
+   "key": 143,
+   "property": "t7Colour",
+   "type": "colour",
+   "absent": 0
+  },
+  {
+   "key": 144,
+   "property": "t8Colour",
+   "type": "colour",
+   "absent": 0
+  },
+  {
+   "key": 145,
+   "property": "t9Colour",
+   "type": "colour",
+   "absent": 0
+  },
+  {
+   "key": 146,
+   "property": "bottomColour",
+   "type": "colour",
+   "absent": 0
   }
  ],
  "defaults": {

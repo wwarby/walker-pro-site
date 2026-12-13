@@ -6,6 +6,7 @@
   "height": 390,
   "shape": "round",
   "amoled": true,
+  "colours": 65536,
   "premium": true,
   "workout": false,
   "scaledLabels": true
@@ -17,6 +18,7 @@
   "height": 390,
   "shape": "round",
   "amoled": true,
+  "colours": 65536,
   "premium": true,
   "workout": false,
   "scaledLabels": true
@@ -28,6 +30,7 @@
   "height": 454,
   "shape": "round",
   "amoled": true,
+  "colours": 65536,
   "premium": true,
   "workout": false,
   "scaledLabels": true
@@ -39,6 +42,7 @@
   "height": 416,
   "shape": "round",
   "amoled": true,
+  "colours": 65536,
   "premium": true,
   "workout": true,
   "scaledLabels": true
@@ -50,6 +54,7 @@
   "height": 454,
   "shape": "round",
   "amoled": true,
+  "colours": 65536,
   "premium": true,
   "workout": true,
   "scaledLabels": true
@@ -61,6 +66,7 @@
   "height": 416,
   "shape": "round",
   "amoled": true,
+  "colours": 65536,
   "premium": true,
   "workout": false,
   "scaledLabels": false
@@ -72,6 +78,7 @@
   "height": 416,
   "shape": "round",
   "amoled": true,
+  "colours": 65536,
   "premium": true,
   "workout": true,
   "scaledLabels": true
@@ -83,6 +90,7 @@
   "height": 454,
   "shape": "round",
   "amoled": true,
+  "colours": 65536,
   "premium": false,
   "workout": true,
   "scaledLabels": true
@@ -94,6 +102,7 @@
   "height": 454,
   "shape": "round",
   "amoled": true,
+  "colours": 65536,
   "premium": false,
   "workout": true,
   "scaledLabels": true
@@ -105,6 +114,7 @@
   "height": 390,
   "shape": "round",
   "amoled": true,
+  "colours": 65536,
   "premium": true,
   "workout": false,
   "scaledLabels": true
@@ -116,6 +126,7 @@
   "height": 280,
   "shape": "round",
   "amoled": false,
+  "colours": 64,
   "premium": false,
   "workout": false,
   "scaledLabels": false
@@ -127,6 +138,7 @@
   "height": 240,
   "shape": "round",
   "amoled": false,
+  "colours": 64,
   "premium": false,
   "workout": false,
   "scaledLabels": false
@@ -138,6 +150,7 @@
   "height": 390,
   "shape": "round",
   "amoled": true,
+  "colours": 65536,
   "premium": true,
   "workout": false,
   "scaledLabels": true
@@ -149,6 +162,7 @@
   "height": 454,
   "shape": "round",
   "amoled": true,
+  "colours": 65536,
   "premium": true,
   "workout": false,
   "scaledLabels": true
@@ -160,6 +174,7 @@
   "height": 280,
   "shape": "round",
   "amoled": false,
+  "colours": 64,
   "premium": false,
   "workout": true,
   "scaledLabels": false
@@ -171,6 +186,7 @@
   "height": 280,
   "shape": "round",
   "amoled": false,
+  "colours": 64,
   "premium": false,
   "workout": true,
   "scaledLabels": false
@@ -182,6 +198,7 @@
   "height": 416,
   "shape": "round",
   "amoled": true,
+  "colours": 65536,
   "premium": true,
   "workout": true,
   "scaledLabels": true
@@ -193,6 +210,7 @@
   "height": 390,
   "shape": "round",
   "amoled": true,
+  "colours": 65536,
   "premium": true,
   "workout": true,
   "scaledLabels": true
@@ -204,6 +222,7 @@
   "height": 416,
   "shape": "round",
   "amoled": true,
+  "colours": 65536,
   "premium": true,
   "workout": true,
   "scaledLabels": true
@@ -215,6 +234,7 @@
   "height": 454,
   "shape": "round",
   "amoled": true,
+  "colours": 65536,
   "premium": true,
   "workout": true,
   "scaledLabels": true
@@ -226,6 +246,7 @@
   "height": 390,
   "shape": "round",
   "amoled": true,
+  "colours": 65536,
   "premium": true,
   "workout": true,
   "scaledLabels": true
@@ -237,6 +258,7 @@
   "height": 390,
   "shape": "round",
   "amoled": true,
+  "colours": 65536,
   "premium": true,
   "workout": true,
   "scaledLabels": true
@@ -248,6 +270,7 @@
   "height": 390,
   "shape": "round",
   "amoled": true,
+  "colours": 65536,
   "premium": true,
   "workout": true,
   "scaledLabels": true
@@ -259,6 +282,7 @@
   "height": 390,
   "shape": "round",
   "amoled": true,
+  "colours": 65536,
   "premium": true,
   "workout": true,
   "scaledLabels": true
@@ -270,6 +294,7 @@
   "height": 240,
   "shape": "round",
   "amoled": false,
+  "colours": 64,
   "premium": false,
   "workout": false,
   "scaledLabels": false
@@ -281,6 +306,7 @@
   "height": 260,
   "shape": "round",
   "amoled": false,
+  "colours": 64,
   "premium": true,
   "workout": true,
   "scaledLabels": false
@@ -292,6 +318,7 @@
   "height": 260,
   "shape": "round",
   "amoled": false,
+  "colours": 64,
   "premium": true,
   "workout": true,
   "scaledLabels": false
@@ -303,6 +330,7 @@
   "height": 218,
   "shape": "round",
   "amoled": false,
+  "colours": 64,
   "premium": true,
   "workout": true,
   "scaledLabels": false
@@ -314,6 +342,7 @@
   "height": 218,
   "shape": "round",
   "amoled": false,
+  "colours": 64,
   "premium": true,
   "workout": true,
   "scaledLabels": false
@@ -325,6 +354,7 @@
   "height": 416,
   "shape": "round",
   "amoled": true,
+  "colours": 65536,
   "premium": true,
   "workout": true,
   "scaledLabels": true
@@ -336,6 +366,7 @@
   "height": 360,
   "shape": "round",
   "amoled": true,
+  "colours": 65536,
   "premium": true,
   "workout": true,
   "scaledLabels": true
@@ -347,6 +378,7 @@
   "height": 390,
   "shape": "round",
   "amoled": true,
+  "colours": 65536,
   "premium": true,
   "workout": true,
   "scaledLabels": true
@@ -358,6 +390,7 @@
   "height": 454,
   "shape": "round",
   "amoled": true,
+  "colours": 65536,
   "premium": true,
   "workout": true,
   "scaledLabels": true
@@ -369,6 +402,7 @@
   "height": 390,
   "shape": "round",
   "amoled": true,
+  "colours": 65536,
   "premium": true,
   "workout": true,
   "scaledLabels": true
@@ -380,6 +414,7 @@
   "height": 240,
   "shape": "round",
   "amoled": false,
+  "colours": 64,
   "premium": false,
   "workout": false,
   "scaledLabels": false
@@ -391,6 +426,7 @@
   "height": 240,
   "shape": "round",
   "amoled": false,
+  "colours": 64,
   "premium": false,
   "workout": false,
   "scaledLabels": false
@@ -402,6 +438,7 @@
   "height": 240,
   "shape": "round",
   "amoled": false,
+  "colours": 64,
   "premium": false,
   "workout": false,
   "scaledLabels": false
@@ -413,6 +450,7 @@
   "height": 260,
   "shape": "round",
   "amoled": false,
+  "colours": 64,
   "premium": true,
   "workout": true,
   "scaledLabels": false
@@ -424,6 +462,7 @@
   "height": 454,
   "shape": "round",
   "amoled": true,
+  "colours": 65536,
   "premium": true,
   "workout": true,
   "scaledLabels": true
@@ -435,6 +474,7 @@
   "height": 454,
   "shape": "round",
   "amoled": true,
+  "colours": 65536,
   "premium": false,
   "workout": true,
   "scaledLabels": true
@@ -446,6 +486,7 @@
   "height": 240,
   "shape": "round",
   "amoled": false,
+  "colours": 64,
   "premium": false,
   "workout": false,
   "scaledLabels": false
@@ -457,6 +498,7 @@
   "height": 240,
   "shape": "round",
   "amoled": false,
+  "colours": 64,
   "premium": false,
   "workout": false,
   "scaledLabels": false
@@ -468,6 +510,7 @@
   "height": 240,
   "shape": "round",
   "amoled": false,
+  "colours": 64,
   "premium": false,
   "workout": false,
   "scaledLabels": false
@@ -479,6 +522,7 @@
   "height": 260,
   "shape": "round",
   "amoled": false,
+  "colours": 64,
   "premium": false,
   "workout": false,
   "scaledLabels": false
@@ -490,6 +534,7 @@
   "height": 240,
   "shape": "round",
   "amoled": false,
+  "colours": 64,
   "premium": false,
   "workout": false,
   "scaledLabels": false
@@ -501,6 +546,7 @@
   "height": 280,
   "shape": "round",
   "amoled": false,
+  "colours": 64,
   "premium": false,
   "workout": false,
   "scaledLabels": false
@@ -512,6 +558,7 @@
   "height": 260,
   "shape": "round",
   "amoled": false,
+  "colours": 64,
   "premium": true,
   "workout": true,
   "scaledLabels": false
@@ -523,6 +570,7 @@
   "height": 260,
   "shape": "round",
   "amoled": false,
+  "colours": 64,
   "premium": true,
   "workout": true,
   "scaledLabels": false
@@ -534,6 +582,7 @@
   "height": 260,
   "shape": "round",
   "amoled": false,
+  "colours": 64,
   "premium": true,
   "workout": true,
   "scaledLabels": false
@@ -545,6 +594,7 @@
   "height": 240,
   "shape": "round",
   "amoled": false,
+  "colours": 64,
   "premium": true,
   "workout": true,
   "scaledLabels": false
@@ -556,6 +606,7 @@
   "height": 240,
   "shape": "round",
   "amoled": false,
+  "colours": 64,
   "premium": true,
   "workout": true,
   "scaledLabels": false
@@ -567,6 +618,7 @@
   "height": 280,
   "shape": "round",
   "amoled": false,
+  "colours": 64,
   "premium": true,
   "workout": true,
   "scaledLabels": false
@@ -578,6 +630,7 @@
   "height": 280,
   "shape": "round",
   "amoled": false,
+  "colours": 64,
   "premium": true,
   "workout": true,
   "scaledLabels": false
@@ -589,6 +642,7 @@
   "height": 280,
   "shape": "round",
   "amoled": false,
+  "colours": 64,
   "premium": true,
   "workout": true,
   "scaledLabels": false
@@ -600,6 +654,7 @@
   "height": 416,
   "shape": "round",
   "amoled": true,
+  "colours": 65536,
   "premium": false,
   "workout": true,
   "scaledLabels": true
@@ -611,6 +666,7 @@
   "height": 454,
   "shape": "round",
   "amoled": true,
+  "colours": 65536,
   "premium": false,
   "workout": true,
   "scaledLabels": true
@@ -622,6 +678,7 @@
   "height": 454,
   "shape": "round",
   "amoled": true,
+  "colours": 65536,
   "premium": false,
   "workout": true,
   "scaledLabels": true
@@ -633,6 +690,7 @@
   "height": 260,
   "shape": "round",
   "amoled": false,
+  "colours": 64,
   "premium": false,
   "workout": true,
   "scaledLabels": false
@@ -644,6 +702,7 @@
   "height": 280,
   "shape": "round",
   "amoled": false,
+  "colours": 64,
   "premium": false,
   "workout": true,
   "scaledLabels": false
@@ -655,6 +714,7 @@
   "height": 416,
   "shape": "round",
   "amoled": true,
+  "colours": 65536,
   "premium": false,
   "workout": true,
   "scaledLabels": true
@@ -666,6 +726,7 @@
   "height": 454,
   "shape": "round",
   "amoled": true,
+  "colours": 65536,
   "premium": false,
   "workout": true,
   "scaledLabels": true
@@ -677,6 +738,7 @@
   "height": 416,
   "shape": "round",
   "amoled": true,
+  "colours": 65536,
   "premium": false,
   "workout": true,
   "scaledLabels": true
@@ -688,6 +750,7 @@
   "height": 454,
   "shape": "round",
   "amoled": true,
+  "colours": 65536,
   "premium": false,
   "workout": true,
   "scaledLabels": true
@@ -699,6 +762,7 @@
   "height": 466,
   "shape": "round",
   "amoled": true,
+  "colours": 65536,
   "premium": false,
   "workout": true,
   "scaledLabels": true
@@ -710,6 +774,7 @@
   "height": 260,
   "shape": "round",
   "amoled": false,
+  "colours": 64,
   "premium": false,
   "workout": true,
   "scaledLabels": false
@@ -721,6 +786,7 @@
   "height": 280,
   "shape": "round",
   "amoled": false,
+  "colours": 64,
   "premium": false,
   "workout": true,
   "scaledLabels": false
@@ -732,6 +798,7 @@
   "height": 416,
   "shape": "round",
   "amoled": true,
+  "colours": 65536,
   "premium": false,
   "workout": true,
   "scaledLabels": true
@@ -743,6 +810,7 @@
   "height": 390,
   "shape": "round",
   "amoled": true,
+  "colours": 65536,
   "premium": false,
   "workout": true,
   "scaledLabels": true
@@ -754,6 +822,7 @@
   "height": 416,
   "shape": "round",
   "amoled": true,
+  "colours": 65536,
   "premium": false,
   "workout": true,
   "scaledLabels": true
@@ -765,6 +834,7 @@
   "height": 390,
   "shape": "round",
   "amoled": true,
+  "colours": 65536,
   "premium": false,
   "workout": true,
   "scaledLabels": true
@@ -776,6 +846,7 @@
   "height": 390,
   "shape": "round",
   "amoled": true,
+  "colours": 65536,
   "premium": true,
   "workout": true,
   "scaledLabels": true
@@ -787,6 +858,7 @@
   "height": 390,
   "shape": "round",
   "amoled": true,
+  "colours": 65536,
   "premium": true,
   "workout": true,
   "scaledLabels": true
@@ -798,6 +870,7 @@
   "height": 454,
   "shape": "round",
   "amoled": true,
+  "colours": 65536,
   "premium": false,
   "workout": true,
   "scaledLabels": true
@@ -809,6 +882,7 @@
   "height": 240,
   "shape": "round",
   "amoled": false,
+  "colours": 64,
   "premium": false,
   "workout": false,
   "scaledLabels": false
@@ -820,6 +894,7 @@
   "height": 240,
   "shape": "round",
   "amoled": false,
+  "colours": 64,
   "premium": false,
   "workout": false,
   "scaledLabels": false
@@ -831,6 +906,7 @@
   "height": 240,
   "shape": "round",
   "amoled": false,
+  "colours": 64,
   "premium": false,
   "workout": false,
   "scaledLabels": false
@@ -842,6 +918,7 @@
   "height": 240,
   "shape": "round",
   "amoled": false,
+  "colours": 64,
   "premium": false,
   "workout": false,
   "scaledLabels": false
@@ -853,6 +930,7 @@
   "height": 240,
   "shape": "round",
   "amoled": false,
+  "colours": 64,
   "premium": false,
   "workout": false,
   "scaledLabels": false
@@ -864,6 +942,7 @@
   "height": 240,
   "shape": "round",
   "amoled": false,
+  "colours": 64,
   "premium": false,
   "workout": false,
   "scaledLabels": false
@@ -875,6 +954,7 @@
   "height": 240,
   "shape": "round",
   "amoled": false,
+  "colours": 64,
   "premium": false,
   "workout": false,
   "scaledLabels": false
@@ -886,6 +966,7 @@
   "height": 240,
   "shape": "round",
   "amoled": false,
+  "colours": 64,
   "premium": false,
   "workout": false,
   "scaledLabels": false
@@ -897,6 +978,7 @@
   "height": 416,
   "shape": "round",
   "amoled": true,
+  "colours": 65536,
   "premium": true,
   "workout": false,
   "scaledLabels": false
@@ -908,6 +990,7 @@
   "height": 416,
   "shape": "round",
   "amoled": true,
+  "colours": 65536,
   "premium": true,
   "workout": false,
   "scaledLabels": false
@@ -919,6 +1002,7 @@
   "height": 360,
   "shape": "round",
   "amoled": true,
+  "colours": 65536,
   "premium": true,
   "workout": false,
   "scaledLabels": false
@@ -930,6 +1014,7 @@
   "height": 454,
   "shape": "round",
   "amoled": true,
+  "colours": 65536,
   "premium": true,
   "workout": true,
   "scaledLabels": true
@@ -941,6 +1026,7 @@
   "height": 390,
   "shape": "round",
   "amoled": true,
+  "colours": 65536,
   "premium": true,
   "workout": true,
   "scaledLabels": true
@@ -952,6 +1038,7 @@
   "height": 390,
   "shape": "round",
   "amoled": true,
+  "colours": 65536,
   "premium": true,
   "workout": true,
   "scaledLabels": true
@@ -963,6 +1050,7 @@
   "height": 454,
   "shape": "round",
   "amoled": true,
+  "colours": 65536,
   "premium": true,
   "workout": true,
   "scaledLabels": true
@@ -974,6 +1062,7 @@
   "height": 360,
   "shape": "rectangle",
   "amoled": true,
+  "colours": 65536,
   "premium": true,
   "workout": false,
   "scaledLabels": false
@@ -985,6 +1074,7 @@
   "height": 360,
   "shape": "rectangle",
   "amoled": true,
+  "colours": 65536,
   "premium": true,
   "workout": false,
   "scaledLabels": false
@@ -996,6 +1086,7 @@
   "height": 486,
   "shape": "rectangle",
   "amoled": true,
+  "colours": 65536,
   "premium": true,
   "workout": true,
   "scaledLabels": true
@@ -1007,6 +1098,7 @@
   "height": 390,
   "shape": "round",
   "amoled": true,
+  "colours": 65536,
   "premium": true,
   "workout": true,
   "scaledLabels": true
@@ -1018,6 +1110,7 @@
   "height": 390,
   "shape": "round",
   "amoled": true,
+  "colours": 65536,
   "premium": true,
   "workout": true,
   "scaledLabels": true
