@@ -93,6 +93,9 @@ python3 scripts/export_site.py ../walker-pro-site
 Then run `node --test tests/` and redeploy the Worker (see Usage analytics), which bundles the field catalogue and
 watch list.
 
+The watch list is never edited here: which watches Walker Pro supports, and why the rest are left out, is decided
+and documented in the app repo's README ("Which watches, and why").
+
 **Setup codes in people's hands must keep working for ever.** Run `node --test tests/` before pushing any change to
 `setupcode.js`, the catalogue or anything that writes codes, and push nothing that fails it: a failing test means the
 change would break codes people hold, never that the test is out of date. Any code this site has ever made opens here for editing
