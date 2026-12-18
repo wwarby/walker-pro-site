@@ -238,10 +238,12 @@ export function renderWatch(o) {
         start = x;
       }
       if (marker !== null) {
-        const w = ph > 4 ? 3 : 2;
-        const x = left + (right - left) * marker - w / 2;
-        parts.push(`<rect x="${x - 1}" y="${yTop - 2}" width="${w + 2}" height="${ph + 4}" fill="#000"/>`);
-        parts.push(`<rect x="${x}" y="${yTop - 1}" width="${w}" height="${ph + 2}" fill="#fff"/>`);
+        // A white pill twice the bar's height wide, overhanging it, outlined in black (Walker Pro 1.2)
+        const o = ph > 4 ? 2 : 1;
+        const w = ph * 2;
+        const x = Math.min(Math.max(left + Math.floor((right - left) * marker) - w / 2, left), right - w);
+        parts.push(`<rect x="${x - o}" y="${yTop - o * 2 - 1}" width="${w + o * 2}" height="${ph + o * 4 + 2}" rx="${w / 2 + o}" fill="#000"/>`);
+        parts.push(`<rect x="${x}" y="${yTop - o - 1}" width="${w}" height="${ph + o * 2 + 2}" rx="${w / 2}" fill="#fff"/>`);
       }
       return;
     }
@@ -278,10 +280,13 @@ export function renderWatch(o) {
       }
       if (marker !== null) {
         const deg = ((origin + dir * span * marker) * Math.PI) / 180;
-        const [r0, r1] = [rr - ringWidth / 2, rr + ringWidth / 2];
-        const line = (width, colour) => parts.push(`<line x1="${cx + r0 * Math.cos(deg)}" y1="${H / 2 - r0 * Math.sin(deg)}" x2="${cx + r1 * Math.cos(deg)}" y2="${H / 2 - r1 * Math.sin(deg)}" stroke="${colour}" stroke-width="${width}"/>`);
-        line(5, "#000");
-        line(3, "#fff");
+        // A white tick most of the ring's width wide, overhanging it, outlined in black (Walker Pro 1.2)
+        const tick = Math.floor((ringWidth * 3) / 4) + 1;
+        const g = ringWidth > 5 ? 2 : 1;
+        const [r0, r1] = [rr - ringWidth / 2 - g, rr + ringWidth / 2 + g];
+        const line = (from, width, colour) => parts.push(`<line x1="${cx + from * Math.cos(deg)}" y1="${H / 2 - from * Math.sin(deg)}" x2="${cx + r1 * Math.cos(deg)}" y2="${H / 2 - r1 * Math.sin(deg)}" stroke="${colour}" stroke-width="${width}"/>`);
+        line(r0 - g, tick + g * 2, "#000");
+        line(r0, tick, "#fff");
       }
     };
     if (ringMeasures.length === 1 && STEPPED_SAMPLE[ringMeasures[0]]) {
