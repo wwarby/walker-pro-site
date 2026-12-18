@@ -43,6 +43,8 @@ export function defaultSettings(catalogue) {
     labels: 0,
     // The colour of each value's second line (catalogue.shades): light grey, its absent value
     secondLineShade: catalogue.setupKeys.find((k) => k.property === "secondLineShade")?.absent ?? 1,
+    // The field's icon beside the top and bottom lines' values (catalogue.lineIcons bits): off
+    lineIcons: 0,
     ...Object.fromEntries((catalogue.targets || []).map((t) => [t.property, t.default])),
     graph: 0,
     // Every value in its default colour (assets/js/colours.js)

@@ -31,11 +31,12 @@ test("colours at their default are left out of a code", () => {
 });
 
 test("beta 15's colours are read and written as the reference encoder writes them", () => {
-  // python3 scripts/setup_code.py topColour=2081 s3Colour=49 t8Colour=63584 bottomColour=64 (and the watch's test)
+  // python3 scripts/setup_code.py topColour=2081 s3Colour=49 t8Colour=63584 bottomColour=64 (and the watch's test), from a 1.2
+  // default code (no lineIcons: written back with it at 0)
   const settings = { ...decode("AQAAAQECQQMBBAUFAAYBBwAIAAoNCwkMDA0lDgIPGBAtETgSNxMdFAQVPhZAJBolLiY5JzwoACkAKgArACwALQAuAC8AMAAxADIAMwM0gNHKCDWA0coINgA3ADgDOQM6AD4BHg", setupKeys) };
   Object.assign(settings, { topColour: 2081, s3Colour: 49, t8Colour: 63584, bottomColour: 64 });
   const code = encode(settings, setupKeys);
-  assert.equal(code, "AQAAAQECQQMBBAUFAAYBBwAIAAoNCwkMDA0lDgIPGBAtETgSNxMdFAQVPhZAJBolLiY5JzwoACkAKgArACwALQAuAC8AMAAxADIAMwM0gNHKCDWA0coINgA3ADgDOQM6AD4BgKEQgzGQ4PADkkB-");
+  assert.equal(code, "AQAAAQECQQMBBAUFAAYBBwAIAAoNCwkMDA0lDgIPGBAtETgSNxMdFAQVPhZAJBolLiY5JzwoACkAKgArACwALQAuAC8AMAAxADIAMwM0gNHKCDWA0coINgA3ADgDOQM6AD4BPwCAoRCDMZDg8AOSQFk");
   assert.deepEqual(decode(code, setupKeys), settings);
 });
 
@@ -59,7 +60,7 @@ test("12-bit colours are written as the reference encoder writes them", () => {
   // python3 scripts/setup_code.py topRgb=292 s3Colour=49 t8Rgb=4096 (and the watch's RGB_SETUP_CODE)
   const settings = { ...plain(), topRgb: 1 + 0x123, s3Colour: 49, t8Rgb: 0x1000 };
   const code = encode(settings, setupKeys);
-  assert.equal(code, "AQAAAQECQQMBBAUFAAYBBwAIAAoNCwkMDA0lDgIPGBAtETgSNxMdFAQVPhZAJBolLiY5JzwoACkAKgArACwALQAuAC8AMAAxADIAMwM0gNHKCDWA0coINgA3ADgDOQM6AD4BgzGTpAKjgCAY");
+  assert.equal(code, "AQAAAQECQQMBBAUFAAYBBwAIAAoNCwkMDA0lDgIPGBAtETgSNxMdFAQVPhZAJBolLiY5JzwoACkAKgArACwALQAuAC8AMAAxADIAMwM0gNHKCDWA0coINgA3ADgDOQM6AD4BPwCDMZOkAqOAIJY");
   assert.deepEqual(decode(code, setupKeys), settings);
 });
 

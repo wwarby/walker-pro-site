@@ -79,3 +79,13 @@ test("1.0 codes give light grey second lines, and a chosen shade survives a roun
   const base = decode(codes.accepted[0].code, setupKeys);
   for (const id of [0, 1, 2]) assert.equal(decode(encode({ ...base, secondLineShade: id }, setupKeys), setupKeys).secondLineShade, id);
 });
+
+test("codes from before line icons show none, and a choice survives a round trip", () => {
+  // lineIcons came with the watch's 1.3: bits catalogue.lineIcons.top and .bottom, off in every older code
+  const icons = setupKeys.find((k) => k.property === "lineIcons");
+  assert.equal(icons.absent, 0);
+  assert.deepEqual(catalogue.lineIcons, { top: 1, bottom: 2 });
+  for (const { name, code } of codes.accepted) assert.equal(decode(code, setupKeys).lineIcons, 0, name);
+  const base = decode(codes.accepted[0].code, setupKeys);
+  for (const bits of [0, 1, 2, 3]) assert.equal(decode(encode({ ...base, lineIcons: bits }, setupKeys), setupKeys).lineIcons, bits);
+});
