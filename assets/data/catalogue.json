@@ -1577,6 +1577,10 @@
    "name": "Sea level pressure"
   }
  ],
+ "lineIcons": {
+  "top": 1,
+  "bottom": 2
+ },
  "shades": [
   {
    "id": 0,
@@ -2016,6 +2020,12 @@
    "property": "secondLineShade",
    "type": "number",
    "absent": 1
+  },
+  {
+   "key": 63,
+   "property": "lineIcons",
+   "type": "number",
+   "absent": 0
   },
   {
    "key": 128,

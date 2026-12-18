@@ -28,6 +28,7 @@ function longestSetup() {
     layout: maxId(catalogue.layouts),
     graph: maxId(catalogue.graphs),
     secondLineShade: maxId(catalogue.shades),
+    lineIcons: catalogue.lineIcons.top | catalogue.lineIcons.bottom,
     labels: catalogue.show.length ** bodySlots - 1,
     units: largestOption("units"),
     paceAveraging: largestOption("paceAveraging"),
