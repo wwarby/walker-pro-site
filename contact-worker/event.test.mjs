@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import worker from "./src/index.js";
 import { parseEvent, readLimited, MAX_BODY } from "./src/event.js";
-import { encode, anonymousCode } from "../assets/js/setupcode.js";
+import { encode, decode, anonymousCode } from "../assets/js/setupcode.js";
 
 const catalogue = JSON.parse(readFileSync(new URL("../assets/data/catalogue.json", import.meta.url)));
 const ORIGIN = "https://walker-pro.wwarby.com";
@@ -15,6 +15,8 @@ function settings(overrides = {}) {
   return { ...all, ...catalogue.defaults, ...overrides };
 }
 const code = (overrides) => encode(settings(overrides), catalogue.setupKeys);
+// The code a setup is counted as (anonymousCode): no waypoint, and settings added since counting began left out when off
+const counted = (overrides) => anonymousCode(settings(overrides), catalogue.setupKeys);
 
 function fakeEnv({ allow = true } = {}) {
   const rows = [];
@@ -49,7 +51,7 @@ test("stores a copy of Walker's screen with the fields the layout shows", async 
   assert.equal(res.headers.get("Access-Control-Allow-Origin"), ORIGIN);
   assert.equal(env.rows.length, 1);
   const [action, lang, country, device, layout, stored, fields, all] = env.rows[0].values;
-  assert.deepEqual([action, lang, country, device, layout, stored], ["copy", "de", "GB", "fenix7", "CLASSIC", code()]);
+  assert.deepEqual([action, lang, country, device, layout, stored], ["copy", "de", "GB", "fenix7", "CLASSIC", counted()]);
   assert.deepEqual(JSON.parse(fields), {
     top: "CLOCK", s1: "AVG_PACE", s2: "DISTANCE", s3: "PACE", s4: "HEART_RATE", s5: "TIMER",
     s6: "STEPS", t6: "STEPS_TODAY", s7: "CALORIES", t7: "CALORIES_TODAY", bottom: "BATTERY",
@@ -87,7 +89,7 @@ test("never stores a waypoint, in the settings or in the code", async () => {
   const env = fakeEnv();
   await worker.fetch(post({ action: "copy", code: code(home), device: "fenix7" }), env);
   const [, , , , , stored, , all] = env.rows[0].values;
-  assert.equal(stored, code(), "the code is stored with the waypoint at 0, 0");
+  assert.equal(stored, counted(), "the code is stored with the waypoint at 0, 0");
   assert.equal(stored, anonymousCode(settings(home), catalogue.setupKeys));
   assert.ok(!/53\.38|1\.47/.test(all));
   assert.ok(!("waypointLon" in JSON.parse(all)));
@@ -96,8 +98,17 @@ test("never stores a waypoint, in the settings or in the code", async () => {
 test("stores the same setup the same way however it arrived", () => {
   const link = parseEvent(JSON.stringify({ action: "open", code: `https://x/code/#c=${code()}&w=fenix7` }));
   const spaced = parseEvent(JSON.stringify({ action: "copy", code: ` "${code().slice(0, 20)}\n${code().slice(20)}" ` }));
-  assert.equal(link.code, code());
-  assert.equal(spaced.code, code());
+  assert.equal(link.code, counted());
+  assert.equal(spaced.code, counted());
+});
+
+test("a setup with no line icons is counted as the code it was before the setting existed", () => {
+  const withoutKey = Object.fromEntries(Object.entries(settings()).filter(([p]) => p !== "lineIcons"));
+  assert.equal(counted(), encode(withoutKey, catalogue.setupKeys));
+  assert.equal(parseEvent(JSON.stringify({ action: "copy", code: code() })).code, counted());
+  // Icons chosen are counted
+  assert.equal(decode(counted({ lineIcons: 3 }), catalogue.setupKeys).lineIcons, 3);
+  assert.notEqual(counted({ lineIcons: 2 }), counted());
 });
 
 test("reads a share link the way the watch does, and drops a bad language", () => {

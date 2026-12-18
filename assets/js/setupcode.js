@@ -113,11 +113,16 @@ export function decode(code, setupKeys) {
 
 // Settings that can say where someone lives or goes: the waypoint a walk is heading for
 export const PRIVATE_PROPERTIES = ["waypointLat", "waypointLon"];
+// Settings the usage code leaves out when off (anonymousCode)
+const UNCOUNTED_WHEN_OFF = ["lineIcons"];
 
 // The code for counting usage (assets/js/usage.js and the site's Worker): the same setup with the waypoint set to 0, 0,
 // written the one canonical way, so a code, a share link and a code with stray spaces count as the same setup
 export function anonymousCode(settings, setupKeys) {
   const redacted = { ...settings };
   for (const property of PRIVATE_PROPERTIES) if (property in redacted) redacted[property] = 0;
+  // Settings added since usage was first counted are left out at 0, their absent value, so a setup that doesn't use
+  // them is stored as the same code it always was (reports count distinct codes)
+  for (const property of UNCOUNTED_WHEN_OFF) if (property in redacted && !Number(redacted[property])) delete redacted[property];
   return encode(redacted, setupKeys);
 }
