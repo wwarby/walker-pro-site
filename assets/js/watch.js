@@ -114,7 +114,8 @@ function pick(tries, strict, width, smaller, room, iconSpace, labelSpace, bothSp
 /**
  * options:
  *   catalogue   the catalogue JSON
- *   settings    { layout, top, bottom, progress, progress2, ring, ring2, labels, units, showHrZone, s1..s13, t6..t9 }
+ *   settings    { layout, top, bottom, progress, progress2, ring, ring2, labels, units, showHrZone, lineIcons,
+ *               s1..s13, t6..t9 }
  *   width, height, shape ("round" or "rectangle")
  *   metric      true for km/m
  *   iconBase    URL of the icon folder, ending in /
@@ -309,7 +310,8 @@ export function renderWatch(o) {
   }
 
   // One line of value + units, with an optional small icon and small label on its outer side, centred or either side
-  // of the centre line. Returns what it showed beside the value (0 for nothing).
+  // of the centre line. Returns what it showed beside the value (0 for nothing). A centred value's icon goes on its
+  // left, and the pair is centred together (as the watch's drawInline).
   const inline = (id, x, yc, cap, maxWidth, anchor, tryList = [], colour = COLORS.text) => {
     const f = field(id);
     if (!f) return 0;
@@ -324,11 +326,12 @@ export function renderWatch(o) {
     const space = (want & 1 ? iconSpace : 0) + (want & 2 ? labelSpace : 0);
     size = fit(str, size, maxWidth - space);
     const w = textWidth(str, size);
-    const left = anchor === "end" ? x - w : anchor === "start" ? x : x - w / 2;
+    const pair = anchor === "middle" && want & 1 ? iconSpace : 0;
+    const left = anchor === "end" ? x - w : anchor === "start" ? x : x - (w - pair) / 2;
     text(left, yc, size, str, "start", colour);
     // Outwards from the value: the icon, then the label
-    const out = anchor === "end" ? -1 : 1;
-    let edge = anchor === "end" ? left : left + w;
+    const out = anchor === "start" ? 1 : -1;
+    let edge = out < 0 ? left : left + w;
     if (want & 1) {
       image(icon, out < 0 ? edge - iconSpace : edge + spacing, yc - smallIcon / 2, smallIcon);
       edge += out * iconSpace;
@@ -381,10 +384,11 @@ export function renderWatch(o) {
     }
   };
 
-  // Top and bottom lines
+  // Top and bottom lines, each with its field's icon if lineIcons asks for it and there's room
+  const lineTries = (line) => ((Number(st.lineIcons) || 0) & (cat.lineIcons ? cat.lineIcons[line] : 0) ? [1] : []);
   const topBand = inner * topShare;
   const topY = top0 + topBand / 2;
-  inline(st.top, cx, topY, topBand * 0.42, halfChord(topY - topBand * 0.2) * 2 - margin * 2, "middle", [], tint("top"));
+  inline(st.top, cx, topY, topBand * 0.42, halfChord(topY - topBand * 0.2) * 2 - margin * 2, "middle", lineTries("top"), tint("top"));
   hit("top", cx - W * 0.22, 0, W * 0.44, topBand, "Top line");
 
   for (const b of bands) {
@@ -548,7 +552,8 @@ export function renderWatch(o) {
     const label = `${Math.round(level)}%`;
     text(bx + bw * 0.46, bottomY + 0.5, fit("100%", bh * 0.86, bw * 0.8, 600), label, "middle", textOn(fill), 600);
   } else {
-    inline(st.bottom, cx, bottomY, bottomBand * 0.36, halfChord(bottomY + bottomBand * 0.2) * 2 - margin * 2, "middle", [], tint("bottom"));
+    inline(st.bottom, cx, bottomY, bottomBand * 0.36, halfChord(bottomY + bottomBand * 0.2) * 2 - margin * 2, "middle", lineTries("bottom"),
+      tint("bottom"));
   }
   hit("bottom", cx - W * 0.22, bottomTop, W * 0.44, bottomBand, "Bottom line");
 
