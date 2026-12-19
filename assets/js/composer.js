@@ -82,12 +82,14 @@ deviceSelect.addEventListener("change", () => {
 // until that watch release is live on the store: a code made with them would mean nothing to the watch people have.
 // Once it is, drop the setting from here and show it to everyone. (Codes always carry them, at their absent value:
 // older watches skip settings they don't know.)
-// Beta now: nothing. (Walker Pro 1.1 brought the colour of every value, the picker's Colour tab, which also covers
-// the second lines' shade of grey: secondLineShade, each second line's default colour.)
+// Beta now: lineIcons, the icon beside the top and bottom lines' values (Walker Pro 1.3). (Walker Pro 1.1 brought the
+// colour of every value, the picker's Colour tab, which also covers the second lines' shade of grey: secondLineShade,
+// each second line's default colour.)
 const BETA = new URLSearchParams(location.search).has("beta");
+$("#lineIcons-row").hidden = !BETA;
 const shadeColour = () => (catalogue.shades.find((s) => s.id === Number(settings.secondLineShade)) || catalogue.shades[1]).colour;
 
-for (const id of ["units", "paceAveraging", "hrAveraging", "showHrZone"]) {
+for (const id of ["units", "paceAveraging", "hrAveraging", "showHrZone", "lineIcons"]) {
   const el = $(`#${id}`);
   el.value = String(id === "showHrZone" ? (settings.showHrZone ? 1 : 0) : settings[id]);
   el.addEventListener("change", () => {
@@ -962,7 +964,7 @@ function renderHandoff(current) {
 }
 $("#reset").addEventListener("click", () => {
   settings = defaultSettings(catalogue);
-  for (const id of ["units", "paceAveraging", "hrAveraging"]) $(`#${id}`).value = String(settings[id]);
+  for (const id of ["units", "paceAveraging", "hrAveraging", "lineIcons"]) $(`#${id}`).value = String(settings[id]);
   $("#showHrZone").value = settings.showHrZone ? "1" : "0";
   syncBars();
   syncTargets();
@@ -977,7 +979,7 @@ $("#load").addEventListener("click", () => {
     return;
   }
   settings = normaliseColours({ ...defaultSettings(catalogue), ...loaded }, catalogue.colours.places);
-  for (const id of ["units", "paceAveraging", "hrAveraging"]) $(`#${id}`).value = String(settings[id]);
+  for (const id of ["units", "paceAveraging", "hrAveraging", "lineIcons"]) $(`#${id}`).value = String(settings[id]);
   $("#showHrZone").value = settings.showHrZone ? "1" : "0";
   syncBars();
   syncTargets();

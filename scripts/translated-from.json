@@ -478,6 +478,8 @@
  "setup.layout": "Layout",
  "setup.layoutTooBig": "{layout} needs a screen at least {pixels} pixels wide, so this watch shows {shown}.",
  "setup.lede": "Tap any number on the watch to change it. When it looks right, paste your code into Walker Pro's settings on your phone.",
+ "setup.lineIcons": "Icons on the top and bottom lines",
+ "setup.lineIconsBoth": "Both lines",
  "setup.linkCopied": "Link copied",
  "setup.load": "Load",
  "setup.loaded": "Loaded. The watch now shows that screen.",
