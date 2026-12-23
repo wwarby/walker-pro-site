@@ -302,7 +302,7 @@
  "help.privacy.optIn": "Count them again",
  "help.privacy.optOut": "Don't count my visits",
  "help.privacy.optedOut": "Your visits aren't counted on this browser.",
- "help.privacy0": "This website counts visits on William's own server, to learn which pages and watches people come for. It uses no cookies, saves nothing on your device and can't recognise you from one day to the next. When you copy, share or send a setup code, it also counts the watch, layout and fields you chose, never your waypoint. If a page goes wrong, the error is reported to Sentry, an error-reporting service, without anything that identifies you.",
+ "help.privacy0": "This website counts visits on William's own server, to learn which pages and watches people come for. It uses no cookies, saves nothing on your device and can't recognise you from one day to the next. When you copy, share or send a setup code, it also counts the watch, layout and fields you chose, never your waypoint. If a page goes wrong, the error is reported to our own server, without anything that identifies you.",
  "help.settings": "Changing one thing",
  "help.settings0": "Open the <a href=\"../setup/\">setup page</a>: it remembers your last screen on that browser. On another device, copy your current code from Walker Pro's setup code setting, which keeps the last code you saved, and paste it into <strong>Edit an existing code</strong> at the bottom of the setup page. Change what you like, then paste the new code over the old one in Walker Pro's settings.",
  "help.title": "Help",
