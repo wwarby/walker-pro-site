@@ -14,8 +14,9 @@ on:
 permissions:
   contents: read
 
+# One deploy at a time, the newest last. The morning check has its own group, so it never displaces a waiting deploy
 concurrency:
-  group: site-${{ github.event_name }}-${{ github.ref }}
+  group: site-${{ github.event_name == 'schedule' && 'morning' || github.ref }}
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:

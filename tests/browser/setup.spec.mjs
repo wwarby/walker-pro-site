@@ -72,18 +72,24 @@ test("the phone's share sheet gets the link to the code", async ({ setup, page }
   expect((await page.evaluate(() => window.shared)).url).toBe(`https://walker-pro.wwarby.com/code/#c=${await setup.code()}&w=fenix7`);
 });
 
-test("when the browser refuses to copy, the code is offered to copy by hand", async ({ setup, page, seen }) => {
-  await page.addInitScript(() => Object.defineProperty(navigator, "clipboard", { configurable: true, value: { writeText: () => Promise.reject(new Error("no")) } }));
-  await setup.open();
-  await page.locator("#copy").click();
-  await expect.poll(() => seen.dialogs).toEqual([{ message: "Copy this:", text: STANDARD }]);
+test.describe("a clipboard that refuses", () => {
+  test.use({ clipboard: "refuses" });
+
+  test("when the browser refuses to copy, the code is offered to copy by hand", async ({ setup, page, seen }) => {
+    await setup.open();
+    await page.locator("#copy").click();
+    await expect.poll(() => seen.dialogs).toEqual([{ message: "Copy this:", text: STANDARD }]);
+  });
 });
 
-test("a browser with no clipboard at all still gives the code", async ({ setup, page, seen }) => {
-  await page.addInitScript(() => Object.defineProperty(navigator, "clipboard", { configurable: true, value: undefined }));
-  await setup.open();
-  await page.locator("#copy").click();
-  await expect.poll(() => seen.dialogs.map((d) => d.text)).toEqual([STANDARD]);
+test.describe("no clipboard", () => {
+  test.use({ clipboard: "missing" });
+
+  test("a browser with no clipboard at all still gives the code", async ({ setup, page, seen }) => {
+    await setup.open();
+    await page.locator("#copy").click();
+    await expect.poll(() => seen.dialogs.map((d) => d.text)).toEqual([STANDARD]);
+  });
 });
 
 test("the screen is still there after a reload, and Reset brings Walker's back", async ({ setup, page }) => {

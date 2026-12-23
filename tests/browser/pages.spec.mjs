@@ -59,12 +59,15 @@ test("scanning a second code while the page is open shows the second", async ({ 
   await expect(page.locator("#code")).toHaveText(STANDARD);
 });
 
-test("when the phone refuses to copy, the code is selected and the page says what to do", async ({ page }) => {
-  await page.addInitScript(() => Object.defineProperty(navigator, "clipboard", { configurable: true, value: { writeText: () => Promise.reject(new Error("no")) } }));
-  await page.goto(`/code/#c=${RANDOM}`);
-  await page.locator("#copy").click();
-  await expect(page.locator("#copied")).toContainText("tap Copy");
-  expect(await page.evaluate(() => getSelection().toString().trim())).toBe(RANDOM);
+test.describe("a clipboard that refuses", () => {
+  test.use({ clipboard: "refuses" });
+
+  test("when the phone refuses to copy, the code is selected and the page says what to do", async ({ page }) => {
+    await page.goto(`/code/#c=${RANDOM}`);
+    await page.locator("#copy").click();
+    await expect(page.locator("#copied")).toContainText("tap Copy");
+    expect(await page.evaluate(() => getSelection().toString().trim())).toBe(RANDOM);
+  });
 });
 
 test("what the code page counts leaves out the waypoint", async ({ page, seen }) => {

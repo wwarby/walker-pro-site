@@ -92,6 +92,16 @@ test.describe("a visitor from Germany", () => {
   });
 });
 
+test.describe("when nobody answers where the visitor is", () => {
+  test.use({ country: "silent" });
+
+  test("the page stops waiting and shows itself", async ({ setup, page }) => {
+    await setup.open();
+    await expect(page.locator("html")).not.toHaveClass(/lang-wait/);
+    await expect(page.locator("#code")).toBeVisible();
+  });
+});
+
 test.describe("when nobody can say where the visitor is", () => {
   test.use({ country: null, locale: "fr-FR" });
 

@@ -38,27 +38,39 @@ function serve(route) {
 }
 
 export const test = base.extend({
-  // Where Cloudflare says the visitor is: null when it can't be reached
+  // Where Cloudflare says the visitor is: null when it can't be reached, "silent" when it never answers
   country: ["GB", { option: true }],
+  // The visitor's clipboard: "works", "refuses" or "missing"
+  clipboard: ["works", { option: true }],
   // What went out and what went wrong. Runs for every test, whether it asks for it or not, or its pages would come from
   // the live site. Tests that expect a problem take it off the list
-  seen: [async ({ context, page, country }, use) => {
+  seen: [async ({ context, page, country, clipboard }, use) => {
     if (!LIVE && !existsSync(join(BUILT, "index.html"))) throw new Error("No built site in _site: run scripts/test.sh");
     const seen = { problems: [], beacons: [], copied: [], contact: [], dialogs: [], strangers: [] };
     await context.exposeFunction("__beacon", (url, body) => seen.beacons.push({ url, ...JSON.parse(body) }));
     await context.exposeFunction("__copied", (text) => seen.copied.push(text));
-    await context.addInitScript(() => {
+    await context.addInitScript((clipboard) => {
       navigator.sendBeacon = (url, body) => {
         // The page may close before it's read, as a real visitor's may
         body.text().then((text) => window.__beacon(String(url), text)).catch(() => {});
         return true;
       };
-      Object.defineProperty(navigator, "clipboard", { configurable: true, value: { writeText: (text) => window.__copied(text) } });
-    });
+      Object.defineProperty(navigator, "clipboard", { configurable: true, value: {
+        works: { writeText: (text) => window.__copied(text) }, refuses: { writeText: () => Promise.reject(new Error("no")) },
+      }[clipboard] });
+    }, clipboard);
+    // The pages stop waiting for the visitor's country after 1.5 seconds, which a busy test machine can take to answer
+    if (country !== "silent") {
+      await context.addInitScript(() => {
+        const wait = window.setTimeout;
+        window.setTimeout = (run, ms, ...rest) => wait(run, ms === 1500 && document.documentElement.classList.contains("lang-wait") ? 30_000 : ms, ...rest);
+      });
+    }
     await context.route("**/*", (route) => {
       const url = new URL(route.request().url());
       if (url.origin === ORIGIN) return LIVE ? route.continue() : serve(route);
       if (["blob:", "data:"].includes(url.protocol)) return route.continue();
+      if (url.host === "www.cloudflare.com" && country === "silent") return;
       if (url.host === "www.cloudflare.com") return country ? route.fulfill({ contentType: "text/plain", headers: { "access-control-allow-origin": "*" }, body: `ip=203.0.113.7\nloc=${country}\n` }) : route.abort();
       if (url.host === "i.wwarby.com") return route.fulfill({ contentType: "text/javascript", headers: { "access-control-allow-origin": "*" }, body: "" });
       if (url.host === "challenges.cloudflare.com") return route.fulfill({ contentType: "text/javascript", body: TURNSTILE });
@@ -72,10 +84,16 @@ export const test = base.extend({
     page.on("pageerror", (error) => seen.problems.push(`script error: ${error.message}`));
     page.on("console", (message) => {
       // Said again, with less detail, by the response and failure checks below
-      if (message.type() === "error" && !/Failed to load resource|cloudflare\.com|due to access control checks/.test(message.text())) seen.problems.push(`console: ${message.text()}`);
+      // 2152398850 is Firefox's NS_BINDING_ABORTED: a font still loading as the visitor moved to the next page
+      if (message.type() === "error" && !/Failed to load resource|cloudflare\.com|due to access control checks|download failed .* status=2152398850 /.test(message.text())) seen.problems.push(`console: ${message.text()}`);
     });
     page.on("response", (response) => {
       if (response.url().startsWith(ORIGIN) && response.status() >= 400) seen.problems.push(`${response.status()} ${response.url()}`);
+    });
+    page.on("requestfailed", (request) => {
+      // Moving to the next page cancels what the last one was still loading, in each browser's own words
+      const why = request.failure()?.errorText ?? "";
+      if (request.url().startsWith(ORIGIN) && !/ERR_ABORTED|NS_BINDING_ABORTED|cancell?ed/i.test(why)) seen.problems.push(`${why} ${request.url()}`);
     });
     page.on("dialog", (dialog) => {
       seen.dialogs.push({ message: dialog.message(), text: dialog.defaultValue() });
