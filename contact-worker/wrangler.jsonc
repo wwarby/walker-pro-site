@@ -29,5 +29,7 @@
   "d1_databases": [
     { "binding": "DB", "database_name": "walker-pro-usage", "database_id": "3fa201b4-374f-49fe-a415-8d838e45f62c" }
   ],
+  // Crashes, and problems reported with console.error({ report }), go to our own bug list (wwarby/usage-analytics).
+  "tail_consumers": [{ "service": "usage-analytics" }],
   "observability": { "enabled": true }
 }

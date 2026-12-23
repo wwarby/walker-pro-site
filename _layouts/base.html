@@ -17,6 +17,7 @@ layout: null
 <html lang="{{ lang.hreflang }}" dir="{{ lang.dir | default: 'ltr' }}" data-lang="{{ lang.code }}" data-base="{{ base }}">
 <head>
   <meta charset="utf-8">
+  <script>window.usageErrors=[];addEventListener('error',function(e){usageErrors.push(e)},true);addEventListener('unhandledrejection',function(e){usageErrors.push(e)})</script>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   {%- comment -%} Not on the 404 page: GitHub Pages serves the English one for every missing path, so a redirect would loop {%- endcomment %}
   {% unless page.key == "404" %}{% include lang-detect.html %}{% endunless %}
@@ -138,12 +139,11 @@ layout: null
       </nav>
     </div>
   </footer>
-  {%- include sentry.html %}
   {%- comment -%} Anonymous visit counts on William's own Worker (wwarby/usage-analytics):
   page views, store and outbound clicks, the 404 page, and setup_code from assets/js/usage.js. No cookies; nothing is
   stored unless the visitor opts out on the help page (#privacy). Production builds only. {%- endcomment -%}
   {%- if jekyll.environment == 'production' %}
-  <script defer src="https://i.wwarby.com/s.js" data-site="walker-pro-site"></script>
+  <script defer src="https://i.wwarby.com/s.js" data-site="walker-pro-site" data-errors data-version="{{ site.time | date: '%Y%m%d' }}"></script>
   {%- endif %}
 </body>
 </html>
