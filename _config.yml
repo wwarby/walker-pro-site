@@ -1,0 +1,33 @@
+# Walker Pro website, served by GitHub Pages at walker-pro.wwarby.com. GitHub Pages builds it with Jekyll on every
+# push to main: one copy of each page per language in _data/languages.yml, with the text from _data/i18n/<code>.yml.
+# Local preview:  bundle install && bundle exec jekyll serve   (or plain `jekyll serve`)
+
+url: https://walker-pro.wwarby.com
+
+# Walker Pro's own page in the Connect IQ Store. Link here, never to the store's home page: the store's search
+# returns nothing for any search containing the word "pro" (December 2026), so searching "Walker Pro" finds nothing.
+store_url: https://apps.garmin.com/apps/235882d0-85ab-4278-a907-8770abf0e002
+default_lang: en
+
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - scripts
+  - scratch
+  - pr-screenshots
+  - contact-worker
+  - docs
+  - tests
+  - node_modules
+  - vendor
+
+defaults:
+  - scope: { path: "" }
+    values: { lang: en }
+
+# Error reporting: Sentry project walker-pro-site. The loader key is the
+# project's public DSN key, safe to publish. See _includes/sentry.html for the rules.
+sentry:
+  project: walker-pro-site
+  loader_key: f727ba178a642b06ebde367193b3cc20

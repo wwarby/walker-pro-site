@@ -1,0 +1,2 @@
+{%- comment -%} A string in the page's language, English if this language doesn't have it yet: {% include t.html k="nav.help" %} {%- endcomment -%}
+{{- t[include.k] | default: en[include.k] -}}

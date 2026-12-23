@@ -1,0 +1,12 @@
+{%- comment -%}
+  Sets up the language for the page being built:
+    t       this language's text, from _data/i18n/<page.lang>.yml
+    en      the English text, used for any key the language doesn't have yet
+    lang    this language's row in _data/languages.yml
+    base    URL prefix for this language: "" for English, "/de" for German
+{%- endcomment -%}
+{%- assign en = site.data.i18n.en -%}
+{%- assign t = site.data.i18n[page.lang] | default: en -%}
+{%- assign lang = site.data.languages | where: "code", page.lang | first -%}
+{%- if lang.slug and lang.slug != '' -%}{%- assign base = '/' | append: lang.slug -%}{%- else -%}{%- assign base = '' -%}{%- endif -%}
+{%- assign langs = site.data.languages | where: "enabled", true -%}

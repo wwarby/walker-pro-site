@@ -1,0 +1,44 @@
+---
+layout: base
+---
+{%- include i18n.html -%}
+  <main id="main" class="wrap code-page">
+    <div class="code-hero">
+      <div class="code-watch-wrap"><div class="watch" id="code-watch" aria-hidden="true"></div></div>
+      <div>
+        <div class="eyebrow">{% include t.html k="code.eyebrow" %}</div>
+        <h1>{% include t.html k="code.title" %}</h1>
+        <p class="lede">{% include t.html k="code.lede" %}</p>
+      </div>
+    </div>
+
+    <div class="code-card" id="code-card">
+      <div class="code-box" id="code"></div>
+      <button class="button primary copy-big" id="copy" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span>{% include t.html k="code.copy" %}</span></button>
+      <p class="copied" id="copied" aria-live="polite"></p>
+    </div>
+
+    <div class="callout code-missing" id="code-missing" hidden>{% include t.html k="code.missing" %}</div>
+
+    <h2 class="code-next">{% include t.html k="code.next" %}</h2>
+    <ol class="steps code-steps">
+      <li><div><strong>{% include t.html k="code.s1" %}</strong><span>{% include t.html k="code.s1b" %}</span> <span class="get-app"><a href="https://apps.apple.com/app/id1317652970">{% include t.html k="code.ios" %}</a> · <a href="https://play.google.com/store/apps/details?id=com.garmin.connectiq">{% include t.html k="code.android" %}</a></span></div></li>
+      <li><div><strong>{% include t.html k="code.s2" %}</strong><span>{% include t.html k="code.s2b" %}</span></div></li>
+      <li><div><strong>{% include t.html k="code.s3" %}</strong><span>{% include t.html k="code.s3b" %}</span></div></li>
+      <li><div><strong>{% include t.html k="code.s4" %}</strong><span>{% include t.html k="code.s4b" %}</span></div></li>
+      <li><div><strong>{% include t.html k="code.s5" %}</strong><span>{% include t.html k="code.s5b" %}</span></div></li>
+    </ol>
+
+    <div class="faq code-other">
+      <details>
+        <summary>{% include t.html k="code.gc" %}</summary>
+        <p>{% include t.html k="code.gc1" %}</p>
+      </details>
+      <details>
+        <summary>{% include t.html k="code.ge" %}</summary>
+        <p>{% include t.html k="code.ge1" %}</p>
+      </details>
+    </div>
+
+    <p class="code-edit"><a class="button ghost" id="edit" href="../setup/">{% include t.html k="code.edit" %}</a></p>
+  </main>
