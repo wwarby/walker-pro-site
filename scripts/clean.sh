@@ -82,6 +82,7 @@ for c in "${CHECKOUTS[@]}"; do
   if [ $DEEP = 1 ]; then
     add_delete "$c/vendor" "bundler's gems (--deep; bundle install brings them back) ($label)"
     add_delete "$c/contact-worker/node_modules" "npm packages (--deep) ($label)"
+    add_delete "$c/tests/node_modules" "the tests' npm packages (--deep; scripts/test.sh brings them back) ($label)"
   fi
   if [ "$c" != "$MAIN" ]; then
     dirty="$(git -C "$c" status --porcelain 2>/dev/null | wc -l | xargs)"

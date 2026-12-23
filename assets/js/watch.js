@@ -82,7 +82,8 @@ function esc(text) {
 }
 
 export function effectiveLayout(catalogue, layoutId, width) {
-  let id = Math.min(Math.max(layoutId | 0, 0), catalogue.layouts.length - 1);
+  // A layout nobody knows is Classic, as on the watch (WalkerLayout.compute)
+  let id = catalogue.layouts[layoutId | 0] ? layoutId | 0 : 0;
   // A layout too wide for the screen gives way to its fallback, as on the watch (Catalogue.LAYOUT_FALLBACK)
   while (id > 0 && width < catalogue.layouts[id].minWidth) id = catalogue.layouts[id].fallback ?? id - 1;
   return catalogue.layouts[id];
@@ -218,7 +219,8 @@ export function renderWatch(o) {
   const topShare = many ? 0.11 : TOP_SHARE;
   const bottomShare = many ? 0.115 : BOTTOM_SHARE;
   const body = 1 - topShare - bottomShare;
-  const graph = o.graph | 0;
+  // A graph nobody knows is none, as on the watch (SettingsManager.reload)
+  const graph = GRAPH_SAMPLES[o.graph | 0] ? o.graph | 0 : 0;
   const layoutBands = graph ? [...layout.bands, { kind: "graph", slots: [] }] : layout.bands;
   const weights = layoutBands.reduce((sum, b) => sum + SHARES[b.kind], 0);
   // With an edge ring, everything is laid out inside it, as on a slightly smaller screen

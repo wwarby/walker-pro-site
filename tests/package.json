@@ -1,0 +1,17 @@
+{
+  "name": "walker-pro-site-tests",
+  "private": true,
+  "type": "module",
+  "description": "Test tools only. The site itself has no npm build.",
+  "scripts": {
+    "unit": "node --test \"*.test.mjs\" \"../contact-worker/*.test.mjs\" ../contact-worker/test.mjs",
+    "browser": "playwright test --config browser/playwright.config.mjs",
+    "live": "LIVE=1 playwright test --config browser/playwright.config.mjs --grep @live"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@playwright/test": "1.66.1",
+    "jsqr": "1.4.0",
+    "yaml": "2.9.1"
+  }
+}

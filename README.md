@@ -3,8 +3,8 @@
 The website for [Walker Pro](https://walker-pro.wwarby.com), a Garmin Connect IQ data field for walkers, hikers and
 climbers, with the setup page that turns a screen design into a setup code for the app's settings.
 
-A plain Jekyll site that GitHub Pages builds on every push to `main`, the same setup as the Rainbow Yatzy site. Pages,
-styles and scripts are plain HTML, CSS and JavaScript modules; Jekyll only builds one copy of each page per language.
+A plain Jekyll site on GitHub Pages. Every push to `main` is built and tested in real browsers, and goes live only if every
+test passes (see Tests). Pages, styles and scripts are plain HTML, CSS and JavaScript modules; Jekyll only builds one copy of each page per language.
 
 | Path | What |
 | --- | --- |
@@ -19,12 +19,47 @@ styles and scripts are plain HTML, CSS and JavaScript modules; Jekyll only build
 | `assets/js/watch.js` | Draws a Walker Pro screen as SVG, following the app's layout rules |
 | `assets/js/colours.js` | The setup page's colours: the 64-colour palette (MIP watches), 16-bit colours (AMOLED), snapping any colour to what the watch shows, and the `<place>Colour` setting values (the app repo's `scripts/catalogue.py`) |
 | `assets/js/setupcode.js` | Setup code encoder and decoder. Must match `scripts/setup_code.py` in the app repo |
-| `tests/` | Setup code tests (`node --test tests/`) against `tests/fixtures`, frozen copies of the codes and ids Walker Pro 1.0 used (a corpus of 168 codes plus older, newer and damaged ones), exported from the app repo. Never edit the fixtures or loosen a test |
+| `assets/js/storage.js` | What the pages remember in the browser, guarded: many people's browsers block storage. Never use `localStorage` directly |
+| `tests/` | The tests (see Tests). Never edit the frozen files in `tests/fixtures/` or loosen a test that reads them |
 | `assets/js/usage.js` | Anonymous usage events and the analytics opt-out (see Usage analytics below) |
 | `assets/data/`, `assets/icons/` | Field catalogue, watch list and field icons, exported from the app repo |
 | `assets/js/vendor/qrcode.mjs` | QR code generator by Kazuhiko Arase, MIT licence, unchanged from npm `qrcode-generator` 2.0.4 |
 | `assets/img/favicon*`, `favicon.ico` | Favicons with rounded corners, built from `assets/img/icon.svg` by `python3 scripts/favicons.py` (needs Chrome and Pillow); never edit them by hand |
 | `assets/fonts/` | Plus Jakarta Sans (variable, Latin and Latin Extended), self-hosted, SIL Open Font License |
+
+## Tests
+
+The watch app can only be set up here, so a fault on this site breaks an app people paid for. `.github/workflows/site.yml` runs on every
+push and pull request: it builds the site, runs everything below against that very build, and on `main` deploys that
+build only if all of it passed. Then it goes through the live site as a new visitor would, which it also does every
+morning. GitHub emails the repo's owner when either fails. GitHub Pages must stay on "Source: GitHub
+Actions": the old "deploy from a branch" puts untested changes live.
+
+On this computer (`npm ci` and the browsers are fetched the first time):
+
+```
+scripts/test.sh                 # everything
+scripts/test.sh unit            # seconds: no browsers
+scripts/test.sh browser --project=iphone -g "colours"     # any Playwright options
+scripts/test.sh live            # the live site
+```
+
+| Tests | What they hold down |
+| --- | --- |
+| `tests/setupcode`, `corpus`, `later-corpora`, `worstcase`, `colours` | Every code ever given out still means what it did, from the frozen files in `tests/fixtures/` (made by the app repo's `scripts/freeze_corpus.py` at each release and copied here) |
+| `tests/watch-agreement` | The watch in the store shows what the site drew, for the corpus and thousands of random setups. `tests/watch.mjs` reads codes the way the watch does, written from the watch's source; it must never import the site's code. The newest `catalogue-<version>.json` stands for the watch app in the store, so a field, layout or setting it lacks fails here until the release that has it is live |
+| `tests/drawing` | Every watch, layout and field draws without errors |
+| `tests/translations` | Every language has every phrase, with its placeholders and tags |
+| `tests/built-site` | The built files: every link, script, picture and language is there, and every element the scripts look for |
+| `contact-worker/*.test.mjs`, `test.mjs` | The contact form's Worker and usage counting |
+| `tests/browser/setup.spec` | The setup page as people use it: every field, layout, watch and setting changes the code, the drawing, the link and the QR code alike; pasting, sharing, blocked storage and clipboard, accessibility |
+| `tests/browser/pages.spec`, `languages.spec` | The code, help and home pages, the contact form, and both halves of the setup journey in every language |
+
+The browser tests run in Chrome, Safari's engine as an iPhone, Chrome as an Android phone, and Firefox. The built files
+are served at the real address and every outside service is replaced, so a test never counts as a visit or sends an email. Any script error or request to
+an unknown address fails the test. `@exhaustive` tests run on the desktop only; `@live` ones also run on the live site.
+
+A failing test means the change would break something for someone: fix the change, not the test.
 
 ## Contact form
 
@@ -40,8 +75,8 @@ To change it, run `npx wrangler deploy` in `contact-worker/`. Its two secrets st
 `npx wrangler secret put TURNSTILE_SECRET` (the widget's secret key) or `npx wrangler secret put RESEND_API_KEY` (a Resend
 key with sending access for wwarby.com).
 
-Tests for the whole Worker and `assets/js/usage.js`, with Turnstile, Resend, D1 and the browser faked:
-`cd contact-worker && node --test`. On `localhost` the page uses Turnstile's always-pass test key.
+Tests for the whole Worker and `assets/js/usage.js`, with Turnstile, Resend, D1 and the browser faked, are part of
+`scripts/test.sh unit`. On `localhost` the page uses Turnstile's always-pass test key.
 
 `npx wrangler deploy` needs `npx wrangler login` first (or a `CLOUDFLARE_API_TOKEN`). Without either, deploy
 through the Cloudflare API: bundle with `npx wrangler deploy --dry-run --minify --outdir scratch/worker`, then
@@ -98,15 +133,15 @@ app repo and commit the result here:
 python3 scripts/export_site.py ../walker-pro-site
 ```
 
-Then run `node --test tests/` and redeploy the Worker (see Usage analytics), which bundles the field catalogue and
+It brings the frozen `tests/fixtures/` files too, so freeze a release in the app repo before exporting. Then run
+`scripts/test.sh unit` and redeploy the Worker (see Usage analytics), which bundles the field catalogue and
 watch list.
 
 The watch list is never edited here: which watches Walker Pro supports, and why the rest are left out, is decided
 and documented in the app repo's README ("Which watches, and why").
 
-**Setup codes in people's hands must keep working for ever.** Run `node --test tests/` before pushing any change to
-`setupcode.js`, the catalogue or anything that writes codes, and push nothing that fails it: a failing test means the
-change would break codes people hold, never that the test is out of date. Any code this site has ever made opens here for editing
+**Setup codes in people's hands must keep working for ever.** Nothing goes live while a test
+fails (see Tests): a failing test means the change would break codes people hold, never that the test is out of date. Any code this site has ever made opens here for editing
 and works on every later watch. The rules for adding, retiring and changing settings are in the app repo's README
 (Setup codes, "Codes are forever"). On this side: a decoded code is always a whole setup, settings it doesn't carry
 at their `absent` value from the catalogue; and a new setting or id appears here only once the watch release that
@@ -152,16 +187,12 @@ browser language, and storage reads are guarded. `404.html` has no detection scr
 bundle install && bundle exec jekyll serve      # http://localhost:4000
 ```
 
-On a machine without a system Ruby gem path, `bundle config set --local path vendor/bundle` first, and run with
-`LANG=C.UTF-8` (Sass fails on non-ASCII text otherwise). On Ruby 3.4 or later (Homebrew's `ruby`), the `github-pages`
-gems need `csv`, `base64`, `bigdecimal`, `logger`, `webrick` and `ostruct` added (a git-ignored `scratch/Gemfile` with
-`eval_gemfile "../Gemfile"` and those gems, used through `BUNDLE_GEMFILE`), and Liquid 4 calls `Object#tainted?`,
-which Ruby 3.2 removed: preload a shim defining `tainted?`, `taint` and `untaint` with `RUBYOPT=-r<file>`. Automated browsers should set `localStorage.lang` in an init
+`scripts/build.sh` makes the production build in `_site/`, with the workarounds the `github-pages` gems need on a new Ruby
+(Homebrew's): extra gems, a shim for `Object#tainted?`, and UTF-8 for Sass. Automated browsers should set `localStorage.lang` in an init
 script, or the page redirects to a detected language.
 
 ## Checking changes
 
-- **Accessibility:** axe-core (`wcag2a`, `wcag2aa`) at desktop width and on an iPhone 13.
 - **Screenshots:** scroll the page first: sections fade in with `data-reveal`, which needs an instant scroll.
 - **Header:** the row must never overflow. Phones (760px and under) show the brand, main button and menu button, with
   the language menu at the foot of the open menu. An inline script after the header steps down while the row
@@ -177,7 +208,7 @@ script, or the page redirects to a detected language.
 ## Disk hygiene
 
 `scripts/clean.sh` lists the regenerable output this repo leaves on the Mac (Jekyll's `_site/` and caches, wrangler's
-`.wrangler/`, `scratch/`); `--apply` deletes it and `--deep` adds `vendor/` and `node_modules`. It refuses while a
+`.wrangler/`, `scratch/`); `--apply` deletes it and `--deep` adds `vendor/` and `node_modules` (the tests' too). It refuses while a
 preview server or wrangler run from the repo is going. Temporary files go in the git-ignored `scratch/`, worktrees in
 `.worktrees/`. Tests: `scripts/clean.test.sh`.
 

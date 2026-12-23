@@ -16,9 +16,17 @@ export function codeLink(code, deviceId) {
 
 // Reads a code page address: { code, deviceId }, from "#c=...&w=..." or a bare "#CODE"
 export function readLink(hash = location.hash) {
-  const raw = hash.replace(/^#/, "");
+  let raw = hash.replace(/^#/, "");
   if (!raw) return { code: "", deviceId: "" };
-  if (!raw.includes("=")) return { code: decodeURIComponent(raw), deviceId: "" };
+  if (!raw.includes("=")) {
+    // A bare code, or a link whose "=" and "&" a messaging app wrote as %3D and %26
+    try {
+      raw = decodeURIComponent(raw);
+    } catch {
+      // A stray "%": not a code, and the page says so
+    }
+    if (!raw.includes("=")) return { code: raw, deviceId: "" };
+  }
   const params = new URLSearchParams(raw);
   return { code: params.get("c") || "", deviceId: params.get("w") || "" };
 }

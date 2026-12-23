@@ -4,6 +4,7 @@ import { formatValue, iconFile } from "./fields.js";
 import { encode, decode, anonymousCode } from "./setupcode.js";
 import { codeLink, qrSvg } from "./handoff.js";
 import { logUse } from "./usage.js";
+import { recall, remember } from "./storage.js";
 import { t, fieldName, groupName, catalogueName, number } from "./i18n.js";
 import { WHITE, PALETTE, colourProperty, shownColour, setPlaceColour, normaliseColours, snap, hsvToHex, hexToHsv, paletteGrid } from "./colours.js";
 
@@ -45,7 +46,7 @@ if (linked) {
   history.replaceState(history.state, "", address);
 } else {
   try {
-    const saved = JSON.parse(localStorage.getItem(STATE_KEY) || "null");
+    const saved = JSON.parse(recall(STATE_KEY) || "null");
     if (saved) settings = { ...settings, ...saved };
   } catch {
     // Ignore a corrupt saved state
@@ -66,11 +67,11 @@ const sortedGroups = [...sizeGroups].sort((a, b) => b[1][0].width - a[1][0].widt
 deviceSelect.innerHTML = sortedGroups
   .map(([label, list]) => `<optgroup label="${label}">${list.map((d) => `<option value="${d.id}">${d.name}</option>`).join("")}</optgroup>`)
   .join("");
-device = devices.find((d) => d.id === localStorage.getItem(DEVICE_KEY)) || devices.find((d) => d.id === "fenix7") || devices[0];
+device = devices.find((d) => d.id === recall(DEVICE_KEY)) || devices.find((d) => d.id === "fenix7") || devices[0];
 deviceSelect.value = device.id;
 deviceSelect.addEventListener("change", () => {
   device = devices.find((d) => d.id === deviceSelect.value);
-  localStorage.setItem(DEVICE_KEY, device.id);
+  remember(DEVICE_KEY, device.id);
   syncBars();
   syncExtras();
   render();
@@ -1009,7 +1010,8 @@ function render() {
     secondLineColour: shadeColour(),
     colour: (place) => shownColour(settings, place, colourCount()),
   });
-  const chosen = catalogue.layouts[settings.layout];
+  // A layout this site doesn't know (a code from a newer one) shows as Classic, as on the watch
+  const chosen = catalogue.layouts[settings.layout] || catalogue.layouts[0];
   $("#device-note").textContent = layout.id !== chosen.id
     ? t("setup.layoutTooBig", "{layout} needs a screen at least {pixels} pixels wide, so this watch shows {shown}.", {
       layout: catalogueName("layout", chosen), pixels: chosen.minWidth, shown: catalogueName("layout", layout),
@@ -1034,7 +1036,7 @@ function render() {
   $("#code").textContent = current;
   $("#quick-code").textContent = current;
   renderHandoff(current);
-  localStorage.setItem(STATE_KEY, JSON.stringify(settings));
+  remember(STATE_KEY, JSON.stringify(settings));
 }
 
 syncBars();

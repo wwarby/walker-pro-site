@@ -2,6 +2,7 @@
 // Cloudflare Turnstile token and emails the message and attachments to William. Turnstile runs invisibly: it is
 // rendered with execution "execute" and only runs when the visitor presses Send.
 import { loadDevices, ready } from "./common.js";
+import { recall } from "./storage.js";
 
 const ENDPOINT = "https://walker-pro-api.wwarby.com/contact";
 const SITE_KEY = "0x4AAAAAAGjI1ESOk5srxPzZ";
@@ -47,7 +48,7 @@ function preselect(id) {
   const match = id && watchSelect.querySelector(`option[data-id="${CSS.escape(id)}"]`);
   if (match && !watchSelect.dataset.touched) watchSelect.value = match.value;
 }
-preselect(localStorage.getItem(DEVICE_KEY));
+preselect(recall(DEVICE_KEY));
 watchSelect.addEventListener("change", () => (watchSelect.dataset.touched = "1"));
 document.querySelector("#help-device")?.addEventListener("change", (event) => preselect(event.target.value));
 

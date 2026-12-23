@@ -1,6 +1,7 @@
 // Help page: pick your watch and see only the menu steps for it
 import { loadDevices, ready } from "./common.js";
 import { t } from "./i18n.js";
+import { recall, remember } from "./storage.js";
 import { analyticsOptedOut, setAnalyticsOptedOut } from "./usage.js";
 
 const DEVICE_KEY = "walkerpro.device";
@@ -94,11 +95,11 @@ function show(id) {
 show("");
 
 select.addEventListener("change", () => {
-  if (select.value) localStorage.setItem(DEVICE_KEY, select.value);
+  if (select.value) remember(DEVICE_KEY, select.value);
   show(select.value);
 });
 
-const saved = localStorage.getItem(DEVICE_KEY);
+const saved = recall(DEVICE_KEY);
 if (saved && familyOf.has(saved)) {
   select.value = saved;
   show(saved);
