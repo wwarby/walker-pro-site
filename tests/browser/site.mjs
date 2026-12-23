@@ -60,7 +60,7 @@ export const test = base.extend({
       if (url.origin === ORIGIN) return LIVE ? route.continue() : serve(route);
       if (["blob:", "data:"].includes(url.protocol)) return route.continue();
       if (url.host === "www.cloudflare.com") return country ? route.fulfill({ contentType: "text/plain", headers: { "access-control-allow-origin": "*" }, body: `ip=203.0.113.7\nloc=${country}\n` }) : route.abort();
-      if (url.host === "i.wwarby.com" || url.host === "js-de.sentry-cdn.com") return route.fulfill({ contentType: "text/javascript", headers: { "access-control-allow-origin": "*" }, body: "" });
+      if (url.host === "i.wwarby.com") return route.fulfill({ contentType: "text/javascript", headers: { "access-control-allow-origin": "*" }, body: "" });
       if (url.host === "challenges.cloudflare.com") return route.fulfill({ contentType: "text/javascript", body: TURNSTILE });
       if (url.href === "https://walker-pro-api.wwarby.com/contact") {
         seen.contact.push(route.request().postData() ?? "");
