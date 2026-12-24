@@ -1,6 +1,6 @@
 #!/bin/bash
 # Every test of the site, on this computer, as GitHub runs them before a change goes live (.github/workflows/site.yml):
-#   scripts/test.sh                        # builds the site, then all of it (a few minutes)
+#   scripts/test.sh                        # builds the site, then all of it (half an hour; GitHub shares it out)
 #   scripts/test.sh unit                   # no browsers: setup codes, drawings, translations, links, the Worker (seconds)
 #   scripts/test.sh browser [options]      # the browser tests; options go to Playwright, e.g. --project=iphone -g "colours"
 #   scripts/test.sh live                   # a new visitor's path on the live site itself

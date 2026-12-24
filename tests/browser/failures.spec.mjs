@@ -15,7 +15,7 @@ const forgive = (seen) => (seen.problems = []);
 for (const path of ["/setup/", CODE]) {
   const name = path.replace(/#.*/, "");
   for (const file of ["catalogue.json", "devices.json"]) {
-    test(`${name} works when ${file} only arrives on the third try`, async ({ page, seen }) => {
+    test(`${name} works when ${file} fails twice before it arrives`, async ({ page, seen }) => {
       let asked = 0;
       await page.route(`**/${file}`, (route) => (++asked === 1 ? route.abort() : asked === 2 ? route.fulfill({ status: 503, body: "" }) : route.fallback()));
       await page.goto(path);

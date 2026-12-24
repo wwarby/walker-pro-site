@@ -32,7 +32,7 @@ const still = (page) => page.evaluate(() => Promise.allSettled(document.getAnima
 
 for (const { code: lang } of languages) {
   for (const path of PAGES) {
-    test(`${lang} ${nameOf(path)} fits every width of screen @exhaustive`, async ({ page }) => {
+    test(`${lang} ${nameOf(path)} fits every width of screen @screens`, async ({ page }) => {
       test.setTimeout(120_000);
       await open(page, home(lang) + path);
       if (path === "/setup/" || path === "/help/") await page.evaluate(() => document.querySelectorAll("details").forEach((d) => (d.open = true)));
@@ -56,7 +56,7 @@ const DEVICES = {
   "phone with its keyboard up": [390, 420], "half a monitor": [960, 1040], "full HD": [1920, 970], "4K": [3840, 2000],
 };
 for (const [device, [width, height]] of Object.entries(DEVICES)) {
-  test(`${device}: everything can be seen and tapped @exhaustive`, async ({ page }) => {
+  test(`${device}: everything can be seen and tapped @screens`, async ({ page }) => {
     test.setTimeout(180_000);
     await page.setViewportSize({ width, height });
     for (const lang of ["en", "de", "el", "he"]) {
@@ -141,7 +141,7 @@ test("turning the phone keeps the screen being made, and the picker open beside 
 // Text made bigger in the browser's settings (twice the size at most), and pages zoomed to 400%, which leaves a
 // laptop 320 x 256 pixels: what WCAG asks for
 for (const size of [20, 24, 32]) {
-  test(`text at ${(size / 16) * 100}% still fits @exhaustive`, async ({ page }) => {
+  test(`text at ${(size / 16) * 100}% still fits @screens`, async ({ page }) => {
     test.setTimeout(180_000);
     await page.addInitScript((size) => {
       new MutationObserver((_, watcher) => {
@@ -161,7 +161,7 @@ for (const size of [20, 24, 32]) {
     }
   });
 }
-test("zoomed in to 400%, everything can still be reached @exhaustive", async ({ page }) => {
+test("zoomed in to 400%, everything can still be reached @screens", async ({ page }) => {
   test.setTimeout(120_000);
   await page.setViewportSize({ width: 320, height: 256 });
   for (const path of PAGES) {
