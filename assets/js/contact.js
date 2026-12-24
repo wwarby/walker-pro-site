@@ -1,7 +1,7 @@
 // Help page contact form. It posts to the contact Worker (contact-worker/ in this repo), which checks the
 // Cloudflare Turnstile token and emails the message and attachments to William. Turnstile runs invisibly: it is
 // rendered with execution "execute" and only runs when the visitor presses Send.
-import { loadDevices, ready } from "./common.js";
+import { loadDevices, pageReady, ready } from "./common.js";
 import { recall } from "./storage.js";
 
 const ENDPOINT = "https://walker-pro-api.wwarby.com/contact";
@@ -30,25 +30,28 @@ let widgetId = null;
 let pendingToken = null;
 
 // Watches, grouped by series as on the rest of the page; the one picked above (or on the setup page) is preselected
-const [devices] = await Promise.all([loadDevices(), ready]);
 const escape = (value) => value.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
-const sorted = [...devices].sort((a, b) => a.name.localeCompare(b.name, "en", { numeric: true, sensitivity: "base" }));
-const groups = new Map();
-for (const d of sorted) {
-  const key = d.name.split(" ")[0];
-  if (!groups.has(key)) groups.set(key, []);
-  groups.get(key).push(d);
+function listWatches(devices) {
+  const sorted = [...devices].sort((a, b) => a.name.localeCompare(b.name, "en", { numeric: true, sensitivity: "base" }));
+  const groups = new Map();
+  for (const d of sorted) {
+    const key = d.name.split(" ")[0];
+    if (!groups.has(key)) groups.set(key, []);
+    groups.get(key).push(d);
+  }
+  const option = (d) => `<option value="${escape(d.name)}" data-id="${d.id}">${escape(d.name)}</option>`;
+  watchSelect.options[0].insertAdjacentHTML(
+    "afterend",
+    [...groups].map(([key, list]) => (list.length > 1 ? `<optgroup label="${escape(key)}">${list.map(option).join("")}</optgroup>` : option(list[0]))).join(""),
+  );
+  preselect(document.querySelector("#help-device")?.value || recall(DEVICE_KEY));
 }
-const option = (d) => `<option value="${escape(d.name)}" data-id="${d.id}">${escape(d.name)}</option>`;
-watchSelect.options[0].insertAdjacentHTML(
-  "afterend",
-  [...groups].map(([key, list]) => (list.length > 1 ? `<optgroup label="${escape(key)}">${list.map(option).join("")}</optgroup>` : option(list[0]))).join(""),
-);
 function preselect(id) {
   const match = id && watchSelect.querySelector(`option[data-id="${CSS.escape(id)}"]`);
   if (match && !watchSelect.dataset.touched) watchSelect.value = match.value;
 }
-preselect(recall(DEVICE_KEY));
+// The form doesn't wait for the list, and sends without it: "not listed" is a choice
+ready.then(loadDevices).then(listWatches, () => {});
 watchSelect.addEventListener("change", () => (watchSelect.dataset.touched = "1"));
 document.querySelector("#help-device")?.addEventListener("change", (event) => preselect(event.target.value));
 
@@ -243,3 +246,7 @@ document.querySelector("#contact-again").addEventListener("click", () => {
   form.hidden = false;
   form.querySelector("#contact-message").focus();
 });
+
+// The button starts off disabled: pressed before this script had run, the browser would put the message in the address
+sendButton.disabled = false;
+pageReady();

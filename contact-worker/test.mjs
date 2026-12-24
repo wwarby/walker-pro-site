@@ -103,3 +103,17 @@ test("only answers POST /contact from the site", async () => {
   assert.equal(other.status, 403);
   assert.equal(other.headers.get("Access-Control-Allow-Origin"), null);
 });
+
+test("refuses a message sent too often, too big or damaged, before anything else is asked", async () => {
+  const { calls, fetcher } = fakes();
+  const refusal = async (req, more = {}) => { const res = await handleContact(req, { ...env, ...more }, fetcher); return [res.status, (await res.json()).error]; };
+  const asked = [];
+  const LIMITER = { limit: async ({ key }) => { asked.push(key); return { success: false }; } };
+  assert.deepEqual(await refusal(request(), { LIMITER }), [429, "rate"]);
+  assert.deepEqual(asked, ["unknown"]);
+  const big = new Request("https://walker-pro-api.wwarby.com/contact", { method: "POST", body: "x", headers: { "Content-Length": String(LIMITS.totalBytes * 2) } });
+  assert.deepEqual(await refusal(big), [413, "too_big"]);
+  const damaged = new Request("https://walker-pro-api.wwarby.com/contact", { method: "POST", body: "x", headers: { "Content-Type": "text/plain" } });
+  assert.deepEqual(await refusal(damaged), [400, "invalid"]);
+  assert.equal(calls.length, 0);
+});

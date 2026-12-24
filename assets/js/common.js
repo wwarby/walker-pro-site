@@ -2,6 +2,8 @@
 import "./i18n.js";
 
 const base = new URL("../", import.meta.url);
+// Every script the page needs is here and read (_includes/load-failed.html)
+window.pageStarted = true;
 
 // Launch notes and other dated notices show until the end of their data-until day, then stay hidden for good.
 // To end one sooner or later, change its date; to remove it, delete the element.
@@ -14,8 +16,31 @@ export const iconBase = new URL("icons/", base).href;
 let cataloguePromise = null;
 let devicesPromise = null;
 
-// The page asks for its data before the scripts are here (_includes/preloads.html): use that, or fetch it if it isn't there
-const load = async (name) => (await globalThis.pageData?.[name]) ?? (await fetch(new URL(`data/${name}.json`, base))).json();
+// The page asks for its data before the scripts are here (_includes/preloads.html): use that, or fetch it if it isn't
+// there. A phone changing networks drops a download now and then: try three times before giving up
+async function load(name) {
+  const early = await globalThis.pageData?.[name];
+  if (early) return early;
+  for (let attempt = 1; ; attempt++) {
+    try {
+      const response = await fetch(new URL(`data/${name}.json`, base));
+      if (!response.ok) throw new Error(`${name}.json: ${response.status}`);
+      return await response.json();
+    } catch (error) {
+      if (attempt === 3) throw error;
+      await new Promise((resolve) => setTimeout(resolve, attempt * 700));
+    }
+  }
+}
+
+// For the pages that can't work without their data: say so, with a button to try again (_includes/load-failed.html)
+export function loadOrSay(...parts) {
+  return Promise.all(parts).catch((error) => {
+    window.pageFailed?.();
+    throw error;
+  });
+}
+export const pageReady = () => window.pageReady?.();
 
 export function loadCatalogue() {
   cataloguePromise ??= load("catalogue");

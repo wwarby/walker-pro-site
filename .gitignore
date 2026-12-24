@@ -11,3 +11,4 @@ contact-worker/.wrangler/
 contact-worker/node_modules/
 .jekyll-metadata
 tests/node_modules/
+tests/old-browsers/node_modules/

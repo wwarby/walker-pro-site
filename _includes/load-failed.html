@@ -1,0 +1,28 @@
+{%- comment -%}
+  Shown when this page's scripts or data can't be downloaded, or the browser is too old to run them: without it the
+  setup page would just stay empty. Plain old JavaScript, so it works where the page's own scripts don't.
+  common.js calls pageFailed when the data doesn't come and pageReady once the page works.
+{%- endcomment -%}
+<div class="wrap load-failed" id="load-failed" role="alert" hidden>
+    <div class="callout"><p>{% include t.html k="load.failed" %}</p><button class="button primary small" type="button" onclick="location.reload()">{% include t.html k="load.retry" %}</button></div>
+  </div>
+  <noscript><style>.load-failed[hidden] { display: block; }</style></noscript>
+  <script>
+  (function () {
+    var box = document.getElementById('load-failed'), done = false;
+    window.pageFailed = function () { if (!done) box.hidden = false; };
+    window.pageReady = function () { done = true; box.hidden = true; };
+    function check(e) {
+      var file = (e.target && e.target.src) || e.filename || '';
+      if (file.indexOf(location.origin + '/assets/js/') === 0) pageFailed();
+    }
+    (window.usageErrors || []).forEach(check);
+    addEventListener('error', check, true);
+    // Safari says nothing when a script that another one needs is missing: by the time everything has loaded, common.js,
+    // which every page uses, should have run
+    addEventListener('load', function () { setTimeout(function () { if (!window.pageStarted) pageFailed(); }, 1000); });
+    // A download that hangs fails nothing: say something after 20 seconds, and take it back if the page gets there
+    setTimeout(pageFailed, 20000);
+  })();
+  </script>
+  <script nomodule>pageFailed()</script>

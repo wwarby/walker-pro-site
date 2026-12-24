@@ -41,7 +41,7 @@ test("picking a field with the keyboard goes back to the place it was picked for
   await page.keyboard.press("Enter");
   await expect(page.locator("#picker")).toBeHidden();
   await expect(page.locator('#slots [data-target="s1"] .name')).toHaveText(ascent.name);
-  expect(await focused(page)).toBe('button[data-target="s1"]');
+  await expect.poll(() => focused(page)).toBe('button[data-target="s1"]');
 });
 
 test("choosing a graph with the keyboard leaves the keyboard on it", async ({ setup, page }) => {

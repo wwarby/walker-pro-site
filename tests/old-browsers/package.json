@@ -1,0 +1,9 @@
+{
+  "name": "walker-pro-site-old-browsers",
+  "private": true,
+  "type": "module",
+  "description": "Pinned on purpose: this Playwright brings the browsers of spring 2023. Keep it in step with the image in .github/workflows/site.yml.",
+  "dependencies": {
+    "playwright-core": "1.33.0"
+  }
+}
