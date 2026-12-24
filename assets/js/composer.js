@@ -391,7 +391,8 @@ function placePicker() {
     let top = $(".composer .preview").getBoundingClientRect().bottom - 6;
     if (seen.bottom - top < innerHeight * 0.45) top = innerHeight * 0.3;
     // Always room to see a few fields, over the watch if it comes to that
-    if (seen.bottom - top < PICKER_ROOM) top = Math.max(seen.top, seen.bottom - PICKER_ROOM);
+    if (seen.bottom - top < PICKER_ROOM) top = seen.bottom - PICKER_ROOM;
+    top = Math.max(top, seen.top);
     Object.assign(s, { top: `${Math.round(top)}px`, left: "0px", width: "100%", height: `${Math.round(seen.bottom - top)}px` });
   }
 }

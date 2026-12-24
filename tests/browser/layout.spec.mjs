@@ -144,14 +144,18 @@ for (const [way, size, left] of [["upright", { width: 393, height: 852 }, 500], 
     await page.setViewportSize(size);
     await setup.open();
     await setup.openPlace("s3");
-    await page.evaluate((height) => {
-      Object.defineProperty(visualViewport, "height", { configurable: true, get: () => height });
-      visualViewport.dispatchEvent(new Event("resize"));
-    }, left);
-    await still(page);
-    const list = await page.locator("#picker-groups").boundingBox();
-    expect(list.y + list.height).toBeLessThanOrEqual(left + 1);
-    expect(list.height).toBeGreaterThan(100);
+    // The phone may also have pushed the page up to show the box being typed in
+    for (const pushed of [0, Math.round((size.height - left) * 0.9)]) {
+      await page.evaluate(([height, offsetTop]) => {
+        Object.defineProperties(visualViewport, { height: { configurable: true, get: () => height }, offsetTop: { configurable: true, get: () => offsetTop } });
+        visualViewport.dispatchEvent(new Event("resize"));
+      }, [left, pushed]);
+      await still(page);
+      const [picker, list] = [await page.locator("#picker").boundingBox(), await page.locator("#picker-groups").boundingBox()];
+      expect(picker.y).toBeGreaterThanOrEqual(pushed - 1);
+      expect(list.y + list.height).toBeLessThanOrEqual(pushed + left + 1);
+      expect(list.height).toBeGreaterThan(100);
+    }
   });
 }
 
