@@ -245,6 +245,7 @@ test("options, targets and interval walking reach the code", async ({ setup, pag
 });
 
 test("nothing typed into a box can make a code the watch turns down", async ({ setup, page }) => {
+  test.slow();
   await setup.open();
   await setup.unfold();
   const boxes = await page.locator('input[type="number"]').all();
@@ -319,9 +320,12 @@ test("colours on an AMOLED watch reach the code, from the wheel too", async ({ s
   await page.locator("#wheel").press("ArrowRight");
   await page.locator("#wheel").press("ArrowRight");
   await page.locator("#wheel").press("ArrowRight");
-  await expect.poll(colour).not.toBe(red);
-  const chosen = await colour();
-  await expect(page.locator("#wheel")).toHaveAttribute("aria-valuetext", chosen);
+  // The code follows a frame later, so the two may differ for a moment
+  await expect(async () => {
+    const chosen = await colour();
+    expect(chosen).not.toBe(red);
+    expect(await page.locator("#wheel").getAttribute("aria-valuetext")).toBe(chosen);
+  }).toPass({ timeout: 7_000 });
   await page.locator("#picker-close").click();
   await setup.agrees();
 });

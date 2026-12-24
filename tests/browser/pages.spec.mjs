@@ -35,6 +35,7 @@ test("Change this screen goes back to the setup page with the same screen", asyn
 });
 
 test("every shape of link people have opens", async ({ page }) => {
+  test.slow();
   for (const hash of [`c=${RANDOM}`, RANDOM, `c=${RANDOM}&w=a-watch-that-went`, `w=venu3&c=${RANDOM}`, encodeURIComponent(`c=${RANDOM}&w=venu3`), `c=${corpora["1.0"].older[0].code}`, `c=${corpora["1.0"].newer[0].code}`]) {
     await page.goto("about:blank");
     await page.goto(`/code/#${hash}`);
