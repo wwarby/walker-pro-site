@@ -3,9 +3,11 @@
 import { loadCatalogue, loadDevices, defaultSettings, iconBase, ready } from "./common.js";
 import { renderWatch } from "./watch.js";
 import { decode, anonymousCode } from "./setupcode.js";
+import { drawnColours } from "./colours.js";
 import { readLink } from "./handoff.js";
 import { t } from "./i18n.js";
 import { logUse } from "./usage.js";
+import { recall, remember } from "./storage.js";
 
 const [catalogue, devices] = await Promise.all([loadCatalogue(), loadDevices(), ready]);
 const $ = (selector) => document.querySelector(selector);
@@ -22,18 +24,18 @@ function show() {
     $("#code-watch").innerHTML = "";
     return;
   }
-  const device = devices.find((d) => d.id === deviceId) || devices.find((d) => d.id === localStorage.getItem("walkerpro.device")) || devices.find((d) => d.id === "fenix7");
+  const device = devices.find((d) => d.id === deviceId) || devices.find((d) => d.id === recall("walkerpro.device")) || devices.find((d) => d.id === "fenix7");
   const all = { ...defaultSettings(catalogue), ...settings };
   const watch = $("#code-watch");
   watch.className = `watch${device.shape === "rectangle" ? " rectangle" : ""}`;
   watch.innerHTML = renderWatch({
     catalogue, width: device.width, height: device.height, shape: device.shape, scaledLabels: device.scaledLabels, iconBase,
     metric: all.units === 2 ? false : all.units === 1 ? true : !/^en-US$/i.test(navigator.language),
-    settings: all, graph: device.premium ? all.graph : 0,
+    settings: all, graph: device.premium ? all.graph : 0, ...drawnColours(all, catalogue, device),
   });
   $("#code").textContent = code;
   $("#edit").href = `../setup/?code=${encodeURIComponent(code)}`;
-  if (deviceId && devices.some((d) => d.id === deviceId)) localStorage.setItem("walkerpro.device", deviceId);
+  if (deviceId && devices.some((d) => d.id === deviceId)) remember("walkerpro.device", deviceId);
   logUse("open", usage.code, deviceId);
 }
 

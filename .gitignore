@@ -10,3 +10,4 @@ __pycache__/
 contact-worker/.wrangler/
 contact-worker/node_modules/
 .jekyll-metadata
+tests/node_modules/
