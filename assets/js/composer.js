@@ -1070,6 +1070,8 @@ syncBars();
 syncTargets();
 syncExtras();
 render();
+// Everything is in its place: show it, in the same frame as the map's labels
+requestAnimationFrame(() => composerBox.classList.add("ready"));
 if (linked) toast(t("setup.fromLink", "Screen loaded from your link"));
 // The home page links straight to the graph and bar choices
 if (location.hash === "#extras-panel") requestAnimationFrame(() => showGraphs(false));

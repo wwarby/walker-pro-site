@@ -16,6 +16,7 @@ layout: base
         <a class="launch-link" href="#contact">{% include t.html k="launch.link" %}</a>
       </div>
     </aside>
+    {% include dated-note.html %}
 
     <div class="help-layout">
     <nav class="toc" aria-label="{% include ta.html k="help.onPage" %}">
@@ -38,7 +39,7 @@ layout: base
 
       <h2 id="add">{% include t.html k="help.add" %}</h2>
       <p>{% include t.html k="help.add0" %}</p>
-      <div class="watch-pick" id="watch-pick" hidden>
+      <div class="watch-pick" id="watch-pick">
         <label for="help-device">{% include t.html k="help.pick" %}</label>
         <select id="help-device"><option value="">{% include t.html k="help.pick.prompt" %}</option></select>
         <p class="pick-result" id="pick-result" aria-live="polite"></p>

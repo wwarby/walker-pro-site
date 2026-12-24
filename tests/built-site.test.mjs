@@ -91,6 +91,57 @@ test("search engines find every language, and not the code page", () => {
   for (const address of listed) assert.ok(served(address.slice(ORIGIN.length)), address);
 });
 
+test("every page names itself for search results, in its own words and short enough to be read", () => {
+  for (const { code, slug } of languages) {
+    const titles = new Set();
+    for (const page of ["", "setup/", "help/"]) {
+      const file = served(`/${slug ? `${slug}/` : ""}${page}`);
+      const title = html[file].match(/<title>([^<]+)<\/title>/)[1];
+      const about = html[file].match(/name="description" content="([^"]+)"/)[1];
+      assert.match(title, /Walker Pro/, file);
+      assert.ok(title.length <= 60, `${file}: ${title.length} letters in the title`);
+      assert.ok(about.length <= 175, `${file}: ${about.length} letters in the description`);
+      assert.ok(!titles.has(title), `${code}: ${title} is another page's title too`);
+      titles.add(title);
+      for (const [, data] of html[file].matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) assert.equal(JSON.parse(data)["@context"], "https://schema.org");
+      assert.match(html[file], /application\/ld\+json/, file);
+      assert.ok(served(html[file].match(/property="og:image" content="([^"]+)"/)[1].slice(ORIGIN.length)), file);
+    }
+  }
+});
+
+test("the home page itself names every field, layout and watch, before any script runs", () => {
+  const catalogue = JSON.parse(readFileSync(join(root, "assets/data/catalogue.json"), "utf8"));
+  const watches = JSON.parse(readFileSync(join(root, "assets/data/devices.json"), "utf8"));
+  const escape = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/'/g, "&#39;").replace(/"/g, "&quot;");
+  for (const { code, slug } of languages) {
+    const text = html[`${slug ? `${slug}/` : ""}index.html`];
+    const words = parse(readFileSync(join(root, `_data/i18n/${code}.yml`), "utf8"));
+    const chips = [...text.matchAll(/<div class="field-chip"><img src="([^"]+)"[^>]*>([^<]+)/g)];
+    assert.deepEqual(chips.map((c) => c[2]).sort(), catalogue.fields.map((f) => words[`field.${f.key}`]).sort(), code);
+    for (const f of catalogue.fields) assert.ok(chips.some((c) => c[1] === `/assets/icons/${f.icon}${f.badge ? `_${f.badge}` : ""}.svg`), f.key);
+    for (const l of catalogue.layouts) assert.ok(text.includes(`data-layout="${l.id}"></div><figcaption>${words[`layout.${l.key}`]}<span>${words[`home.layout${l.id}`]}`), `${code} ${l.key}`);
+    for (const w of watches) assert.ok(text.includes(`<li>${escape(w.name)}</li>`), `${code} ${w.name}`);
+    assert.ok(text.includes(`id="fact-fields">${catalogue.fields.length}<`) && text.includes(`id="fact-watches">${watches.length}<`), code);
+  }
+});
+
+test("each page asks early for exactly what its scripts will import", () => {
+  const imports = (file, seen = new Set()) => {
+    for (const [, path] of readFileSync(join(site, file), "utf8").matchAll(/^\s*(?:import|export)\b[^"']*["'](\.[^"']+)["']/gm)) {
+      const next = posix.join(posix.dirname(file), path);
+      if (!seen.has(next)) imports(next, seen.add(next));
+    }
+    return seen;
+  };
+  for (const page of ["index.html", "setup/index.html", "help/index.html", "code/index.html", "404.html"]) {
+    const entries = [...html[page].matchAll(/<script type="module" src="\/([^"]+)"/g)].map((m) => m[1]);
+    const needed = new Set(entries.flatMap((e) => [...imports(e)]).filter((m) => !entries.includes(m)));
+    const early = JSON.parse(html[page].match(/\}\)\((\[.*?\]), \[.*?\]\);/)[1]).map((m) => `assets/js/${m}`);
+    assert.deepEqual(early.sort(), [...needed].sort(), page);
+  }
+});
+
 test("it was built as the live site is, at its own address, with nothing private in it", () => {
   assert.equal(readFileSync(join(site, "CNAME"), "utf8").trim(), "walker-pro.wwarby.com");
   assert.match(html["setup/index.html"], /i\.wwarby\.com\/s\.js/);

@@ -9,6 +9,17 @@
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
+/* Until the font arrives, its stand-in takes up the same room, so nothing moves when it does. Measured from both fonts:
+   the stand-in's average letter on this site's text scaled to the font's own, with the font's line height */
+@font-face {
+  font-family: "Jakarta Stand-in"; font-weight: 200 600; src: local("Arial"), local("Roboto"), local("Liberation Sans");
+  size-adjust: 105.3%; ascent-override: 98.6%; descent-override: 21.1%; line-gap-override: 0%; unicode-range: U+0000-024F, U+2000-206F, U+20AC;
+}
+@font-face {
+  font-family: "Jakarta Stand-in"; font-weight: 601 800; src: local("Arial Bold"), local("Roboto Bold"), local("Liberation Sans Bold");
+  size-adjust: 101.5%; ascent-override: 102.3%; descent-override: 21.9%; line-gap-override: 0%; unicode-range: U+0000-024F, U+2000-206F, U+20AC;
+}
+
 :root {
   --bg: #07090c;
   --surface: #0f1318;
@@ -26,7 +37,7 @@
   --radius: 20px;
   --max: 1180px;
   --header: 68px;
-  --font: "Jakarta", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font: "Jakarta", "Jakarta Stand-in", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   /* Card surfaces: a dark fill inside a faint light-catching border */
   --card-fill: linear-gradient(180deg, color-mix(in srgb, var(--surface-2) 92%, transparent), color-mix(in srgb, var(--surface) 96%, transparent));
   --card-edge: linear-gradient(160deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.04) 40%, rgba(255, 255, 255, 0.07));
@@ -372,7 +383,7 @@ section .eyebrow::before, .page-head .eyebrow::before { content: ""; width: 6px;
 .field-tab-panel[hidden] { display: none; }
 @media (max-width: 760px) {
   /* Tabs scroll sideways on phones instead of wrapping into a wall of buttons */
-  .field-tabs { flex-wrap: nowrap; overflow-x: auto; margin-inline: -20px; padding: 2px 20px 6px; scroll-snap-type: x proximity; scrollbar-width: none; }
+  .field-tabs { flex-wrap: nowrap; overflow-x: auto; margin-inline: -20px; padding: 2px 20px 6px; scroll-padding-inline: 20px; scroll-snap-type: x proximity; scrollbar-width: none; }
   .field-tabs::-webkit-scrollbar { display: none; }
   .field-tab { scroll-snap-align: start; }
   .field-tab-panel { padding: 10px; }
@@ -453,6 +464,8 @@ section .eyebrow::before, .page-head .eyebrow::before { content: ""; width: 6px;
     rgba(255, 255, 255, 0.06); transition: transform 0.2s ease; }
 .faq details[open] summary::after { transform: rotate(45deg); }
 .faq details p { color: var(--soft); }
+.watch-names { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 20px; padding: 0; list-style: none; }
+.watch-names li { padding: 4px 10px; border: 1px solid var(--line); border-radius: 9px; color: var(--soft); background: rgba(255, 255, 255, 0.03); font-size: 0.82rem; line-height: 1.35; hyphens: none; }
 .faq.menus { display: grid; gap: 10px; margin: 18px 0; }
 .faq.menus ol { margin: 0 0 16px; }
 @media (max-width: 620px) { .faq details { padding: 2px 18px; } .faq summary { padding: 16px 0; } }
@@ -593,6 +606,10 @@ details.panel:not([open]) > summary:hover { background: rgba(255, 255, 255, 0.02
 
 /* Labels above their controls in the setup panels, so long names and values both fit */
 .composer .field-row { grid-template-columns: 1fr; gap: 8px; padding: 12px 0; }
+/* The settings and the watch are drawn by composer.js. Until they are, they keep out of sight: half-empty panels would jump
+   about as they fill, and none of the buttons work yet. If the script never gets there, they show after all */
+.composer:not(.ready) .preview, .composer:not(.ready) .panels > * { visibility: hidden; animation: show-anyway 0s 6s forwards !important; } /* !important: reduced motion turns other animations off, and nothing moves here */
+@keyframes show-anyway { to { visibility: visible; } }
 .composer .field-row label { font-size: 0.9rem; font-weight: 600; }
 /* Layouts in one row that scrolls sideways */
 .layout-options { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 108px; overflow-x: auto; scroll-snap-type: x proximity;

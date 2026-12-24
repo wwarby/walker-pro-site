@@ -14,12 +14,15 @@ export const iconBase = new URL("icons/", base).href;
 let cataloguePromise = null;
 let devicesPromise = null;
 
-// A phone changing networks drops a download now and then: try three times before giving up
-async function load(path) {
+// The page asks for its data before the scripts are here (_includes/preloads.html): use that, or fetch it if it isn't
+// there. A phone changing networks drops a download now and then: try three times before giving up
+async function load(name) {
+  const early = await globalThis.pageData?.[name];
+  if (early) return early;
   for (let attempt = 1; ; attempt++) {
     try {
-      const response = await fetch(new URL(path, base));
-      if (!response.ok) throw new Error(`${path}: ${response.status}`);
+      const response = await fetch(new URL(`data/${name}.json`, base));
+      if (!response.ok) throw new Error(`${name}.json: ${response.status}`);
       return await response.json();
     } catch (error) {
       if (attempt === 3) throw error;
@@ -38,12 +41,12 @@ export function loadOrSay(...parts) {
 export const pageReady = () => window.pageReady?.();
 
 export function loadCatalogue() {
-  cataloguePromise ??= load("data/catalogue.json");
+  cataloguePromise ??= load("catalogue");
   return cataloguePromise;
 }
 
 export function loadDevices() {
-  devicesPromise ??= load("data/devices.json");
+  devicesPromise ??= load("devices");
   return devicesPromise;
 }
 
