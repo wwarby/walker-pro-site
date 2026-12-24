@@ -184,7 +184,7 @@ svg, .watch, .code-box, .quick-code code { direction: ltr; }
 /* Other languages: long compound words (German, Finnish, Dutch...) break with hyphens rather than overflow.
    Scripts the site's font doesn't have use the system's own font, and none get the tight Latin letter spacing. */
 html:not([lang="en"]) :is(h1, h2, h3, .lede, .button, .eyebrow, p, li, summary, label, figcaption) { hyphens: auto; overflow-wrap: break-word; }
-html:not([lang="en"]) :is(h1, h2, h3, .lede, p, li, summary, label, figcaption) { overflow-wrap: anywhere; }
+html[lang] :is(h1, h2, h3, .lede, .eyebrow, p, li, summary, label, figcaption), .site-footer a, .quick-code .label { overflow-wrap: anywhere; }
 :lang(vi), :lang(el), :lang(ru), :lang(uk), :lang(bg), :lang(ar), :lang(he), :lang(th), :lang(ja), :lang(ko), :lang(zh) {
   --font: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Helvetica Neue", Arial, sans-serif;
 }
