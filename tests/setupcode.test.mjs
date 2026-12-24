@@ -6,7 +6,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { encode, decode, VERSION, LAUNCH_KEYS } from "../assets/js/setupcode.js";
+import { encode, decode, usable, VERSION, LAUNCH_KEYS } from "../assets/js/setupcode.js";
 
 const read = (path) => JSON.parse(readFileSync(new URL(path, import.meta.url), "utf8"));
 const catalogue = read("../assets/data/catalogue.json");
@@ -88,4 +88,16 @@ test("codes from before line icons show none, and a choice survives a round trip
   for (const { name, code } of codes.accepted) assert.equal(decode(code, setupKeys).lineIcons, 0, name);
   const base = decode(codes.accepted[0].code, setupKeys);
   for (const bits of [0, 1, 2, 3]) assert.equal(decode(encode({ ...base, lineIcons: bits }, setupKeys), setupKeys).lineIcons, bits);
+});
+
+test("what was remembered from an earlier visit is kept, less anything a code can't carry", () => {
+  for (const { name, code } of codes.accepted) {
+    const settings = decode(code, setupKeys);
+    const kept = usable(settings, setupKeys);
+    assert.deepEqual(decode(encode({ ...settings, ...kept }, setupKeys), setupKeys), settings, name);
+  }
+  for (const wrong of [null, undefined, "text", [], {}]) assert.deepEqual(usable(wrong, setupKeys), {});
+  for (const { property, type } of setupKeys) {
+    for (const value of [NaN, Infinity, -1000, 2 ** 40, "7", null, {}]) assert.deepEqual(usable({ [property]: value }, setupKeys), {}, `${property} (${type}): ${value}`);
+  }
 });
