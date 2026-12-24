@@ -95,15 +95,16 @@ layout: null
   {%- comment -%}
     The header row stays on one line at every width and in every language. Before the first paint, and again when the
     fonts or the width change, it steps down while it would overflow: the main button's short label, then on phones
-    the button leaves the row (it is still in the menu), on tablets the language menu shrinks to its globe.
+    the button leaves the row (it is still in the menu), on tablets the language menu shrinks to its globe, then with
+    very large text the button and the links go too (they are all in the page and the footer).
   {%- endcomment %}
   <script>
   (function () {
     var header = document.querySelector('.site-header'), row = header.querySelector('.wrap');
     var phone = matchMedia('(max-width: 760px)');
     function fit() {
-      var steps = phone.matches ? ['cta-short', 'cta-none'] : ['cta-short', 'lang-compact'];
-      header.classList.remove('cta-short', 'cta-none', 'lang-compact');
+      var steps = phone.matches ? ['cta-short', 'cta-none'] : ['cta-short', 'lang-compact', 'cta-none', 'no-links'];
+      header.classList.remove('cta-short', 'cta-none', 'lang-compact', 'no-links');
       for (var i = 0; i < steps.length && row.scrollWidth > row.clientWidth; i++) header.classList.add(steps[i]);
     }
     fit();

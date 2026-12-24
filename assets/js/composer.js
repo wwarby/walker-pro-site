@@ -361,8 +361,9 @@ function showPickerPlace() {
 }
 
 // The picker never covers the watch. On wide screens it fills the settings panel on the right; on phones it
-// rises from the bottom of the screen up to the pinned watch.
-const wide = matchMedia("(min-width: 900px)");
+// rises from the bottom of the screen up to the pinned watch, or on a phone on its side fills the half beside it.
+const wide = matchMedia("(min-width: 900px) and (min-height: 501px)");
+const sideways = matchMedia("(min-width: 560px) and (max-height: 500px)");
 function placePicker() {
   if (!picker.open) return;
   const s = picker.style;
@@ -371,13 +372,18 @@ function placePicker() {
     const top = Math.max(r.top, $(".site-header").getBoundingClientRect().bottom) + 12;
     const bottom = Math.min(r.bottom, innerHeight) - 12;
     Object.assign(s, { top: `${top}px`, left: `${r.left}px`, width: `${r.width - 6}px`, height: `${bottom - top}px` });
+  } else if (sideways.matches) {
+    const r = $(".panels").getBoundingClientRect();
+    const left = document.documentElement.dir === "rtl" ? 0 : r.left - 8;
+    const right = document.documentElement.dir === "rtl" ? r.right + 8 : document.documentElement.clientWidth;
+    Object.assign(s, { top: "0px", left: `${left}px`, width: `${right - left}px`, height: `${innerHeight}px` });
   } else {
     let top = $(".composer .preview").getBoundingClientRect().bottom - 6;
     if (innerHeight - top < innerHeight * 0.45) top = innerHeight * 0.3;
     Object.assign(s, { top: `${Math.round(top)}px`, left: "0px", width: "100%", height: `${Math.round(innerHeight - top)}px` });
   }
 }
-wide.addEventListener("change", placePicker);
+for (const shape of [wide, sideways]) shape.addEventListener("change", placePicker);
 
 function choose(target, keepSearch = false) {
   selected = target;
@@ -396,7 +402,7 @@ function choose(target, keepSearch = false) {
 function showGraphs(smooth = true) {
   if (picker.open) closePicker();
   // On phones the watch stays pinned at the top of the screen: stop just below it
-  const pinned = wide.matches ? 0 : $(".composer .preview").getBoundingClientRect().height;
+  const pinned = wide.matches || sideways.matches ? 0 : $(".composer .preview").getBoundingClientRect().height;
   $("#graph-title").style.scrollMarginTop = `${pinned + 12}px`;
   $("#graph-title").scrollIntoView({ block: "start", behavior: smooth && !matchMedia("(prefers-reduced-motion: reduce)").matches ? "smooth" : "auto" });
   const current = $("#graphs [aria-pressed=true]") || $("#graphs button:not([disabled])");
@@ -406,6 +412,8 @@ function showGraphs(smooth = true) {
 function openPicker(target) {
   if (target === "graph") return showGraphs();
   if (!picker.open) {
+    // On a phone on its side the watch starts below the heading: bring the whole of it into view beside the picker
+    if (sideways.matches && $(".composer").getBoundingClientRect().top > 0) $(".composer").scrollIntoView({ behavior: "instant" });
     picker.show();
     placePicker();
   }
@@ -762,7 +770,7 @@ const mapLeft = $("#map-left");
 const mapRight = $("#map-right");
 const mapLines = $("#map-lines");
 
-const mapWide = matchMedia("(min-width: 1240px)");
+const mapWide = matchMedia("(min-width: 1240px) and (min-height: 501px)");
 const composerBox = $(".composer");
 const previewBox = $(".composer .preview");
 const pageHead = $(".setup-main .page-head");
