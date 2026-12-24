@@ -69,13 +69,16 @@ test("the setup page keeps its panels out of sight until they work", async ({ pa
   await expect(page.locator("#watch svg")).toBeVisible();
 });
 
-test("a script that never arrives doesn't leave the setup page empty", async ({ page, seen }) => {
-  await page.addInitScript(() => localStorage.setItem("lang", "en"));
-  await page.route(/composer\.js$/, (route) => route.abort());
-  await page.goto("/setup/");
-  await expect(page.locator("#copy")).toBeVisible({ timeout: 10_000 });
-  seen.problems.length = 0;
-});
+for (const reducedMotion of ["no-preference", "reduce"]) {
+  test(`a script that never arrives doesn't leave the setup page empty (motion: ${reducedMotion})`, async ({ page, seen }) => {
+    await page.addInitScript(() => localStorage.setItem("lang", "en"));
+    await page.route(/composer\.js$/, (route) => route.abort());
+    await page.emulateMedia({ reducedMotion });
+    await page.goto("/setup/");
+    await expect(page.locator("#copy")).toBeVisible({ timeout: 10_000 });
+    seen.problems.length = 0;
+  });
+}
 
 test.describe("when the browser's language and time zone agree", () => {
   const lookups = (page) => {

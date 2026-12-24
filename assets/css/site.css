@@ -602,7 +602,7 @@ details.panel:not([open]) > summary:hover { background: rgba(255, 255, 255, 0.02
 .composer .field-row { grid-template-columns: 1fr; gap: 8px; padding: 12px 0; }
 /* The settings and the watch are drawn by composer.js. Until they are, they keep out of sight: half-empty panels would jump
    about as they fill, and none of the buttons work yet. If the script never gets there, they show after all */
-.composer:not(.ready) .preview, .composer:not(.ready) .panels > * { visibility: hidden; animation: show-anyway 0s 6s forwards; }
+.composer:not(.ready) .preview, .composer:not(.ready) .panels > * { visibility: hidden; animation: show-anyway 0s 6s forwards !important; } /* !important: reduced motion turns other animations off, and nothing moves here */
 @keyframes show-anyway { to { visibility: visible; } }
 .composer .field-row label { font-size: 0.9rem; font-weight: 600; }
 /* Layouts in one row that scrolls sideways */
