@@ -71,7 +71,6 @@ select.insertAdjacentHTML(
   "beforeend",
   [...groups].map(([, list]) => (list.length > 1 ? `<optgroup label="${list[0].name.split(" ")[0]}">${list.map(option).join("")}</optgroup>` : option(list[0]))).join(""),
 );
-pick.hidden = false;
 
 function show(id) {
   const family = familyOf.get(id);
