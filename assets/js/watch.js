@@ -1,7 +1,7 @@
 // Draws a Walker Pro screen as SVG, following the watch's own layout rules (source/WalkerLayout.mc): the same
 // band shares, the same fallback to a smaller layout on narrow screens, and text shrunk until it fits.
 
-import { formatValue, unitSuffix, iconFile } from "./fields.js";
+import { formatValue, shortValue, unitSuffix, iconFile } from "./fields.js";
 
 const TOP_SHARE = 0.128;
 const BOTTOM_SHARE = 0.138;
@@ -174,6 +174,12 @@ export function renderWatch(o) {
   const field = (id) => (id ? byId.get(id) : null);
   const value = (f) => (f ? formatValue(f.key, metric) : "");
   const suffix = (f) => (f ? unitSuffix(f.units, metric) : "");
+  // What goes in a place this wide, as the watch chooses (WalkerProView.valueFor): text never spills out of its place,
+  // so a value too long even for the smallest font is shown coarser, else as "--"
+  const valueIn = (f, width) => {
+    if (!f) return "";
+    return [value(f), shortValue(f.key), "--"].find((s) => s != null && textWidth(s, xtiny) <= width) ?? "";
+  };
 
   const parts = [];
   const hits = [];
@@ -348,7 +354,7 @@ export function renderWatch(o) {
       status(x, yc, anchor, maxWidth, cap * EM_PER_CAP * 1.2, f);
       return 0;
     }
-    const str = value(f) + suffix(f);
+    const str = valueIn(f, maxWidth) + suffix(f);
     let size = cap * EM_PER_CAP;
     const own = fit(str, size, maxWidth);
     const width = textWidth(str, own);
@@ -440,7 +446,9 @@ export function renderWatch(o) {
       const badgeY = b.top + h * 0.31;
       const valueCap = h * 0.33;
       const centre = field(st[`s${b.slots[1]}`]);
-      const badgeText = centre ? value(centre) : "";
+      // A wide value in the centre (a grid reference, say) mustn't squeeze the outer columns away: the badge takes at
+      // most a fifth of the screen (WalkerLayout.computeLarge)
+      const badgeText = centre ? valueIn(centre, W / 5) : "";
       // The centre value can be as tall as 0.22 of the band; it sits level with its neighbours, or lower to
       // clear the icon, and shrinks only when the band is too short for both (as on the watch)
       let badgeCap = h * 0.22;
@@ -448,7 +456,7 @@ export function renderWatch(o) {
       while (badgeValueY() + badgeCap * 0.5 > b.bottom - 1 && badgeCap > h * 0.1) badgeCap *= 0.9;
       const badgeTextY = badgeValueY();
       const badgeSize = badgeCap * EM_PER_CAP;
-      const badgeHalf = centre ? Math.max(textWidth(badgeText, badgeSize), iconSize) / 2 : 0;
+      const badgeHalf = centre ? Math.min(W / 10, Math.max(textWidth(badgeText, badgeSize), iconSize) / 2) : 0;
       const inner = cx - badgeHalf - Math.max(margin, gap / 2);
       const outer = cx - halfChord(farEdge(valueY, valueCap)) + margin / 2;
       const columnX = (outer + inner) / 2;
@@ -456,7 +464,7 @@ export function renderWatch(o) {
       // Both outer values share one size
       const outerFields = [field(st[`s${b.slots[0]}`]), field(st[`s${b.slots[2]}`])];
       let size = valueCap * EM_PER_CAP;
-      for (const f of outerFields) if (f) size = fit(value(f), size, columnWidth);
+      for (const f of outerFields) if (f) size = fit(valueIn(f, columnWidth), size, columnWidth);
       // Labels slide towards the centre to stay on screen, but not into the badge, and are left out if they can't fit
       const labelLeft = cx - halfChord(farEdge(labelY, labelSize / EM_PER_CAP)) + margin / 2;
       const labelRight = cx - margin / 2 - (centre ? W * 0.0625 : 0);
@@ -487,7 +495,7 @@ export function renderWatch(o) {
           if (useIcon) image(useIcon, left, labelY - labelIcon / 2, labelIcon);
           if (width) text(left + iconRoom, labelY, labelSize, f.label, "start", COLORS.label, 500);
         }
-        text(x, valueY, size, value(f), "middle", tint(`s${slot}`));
+        text(x, valueY, size, valueIn(f, columnWidth), "middle", tint(`s${slot}`));
       });
       // The centre badge shows its icon, or its label in the icon's place if that's the choice and it fits the
       // eighth of the screen the outer labels leave it
@@ -543,8 +551,8 @@ export function renderWatch(o) {
         if (st[`t${slot}`] != null) hit(`t${slot}`, left ? iconX : cx, b.top + h * 0.5, wide + gap, h * 0.5);
         if (!f) return;
         const single = !second;
-        const upper = value(f);
-        const lower = second ? value(second) : "";
+        const upper = valueIn(f, wide);
+        const lower = valueIn(second, wide);
         let size = (single ? h * 0.4 : h * 0.31) * EM_PER_CAP;
         // The values' own size is the one that fits beside the big icon; what goes at the outer edge is the first of
         // the slot's tries that leaves them room

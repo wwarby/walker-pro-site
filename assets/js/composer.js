@@ -1,7 +1,7 @@
 import { loadCatalogue, loadDevices, defaultSettings, iconBase, ready } from "./common.js";
 import { renderWatch, effectiveLayout, slotChoice, withSlotChoice } from "./watch.js";
 import { formatValue, iconFile } from "./fields.js";
-import { encode, decode, anonymousCode } from "./setupcode.js";
+import { encode, decode, anonymousCode, usable } from "./setupcode.js";
 import { codeLink, qrSvg } from "./handoff.js";
 import { logUse } from "./usage.js";
 import { recall, remember } from "./storage.js";
@@ -47,7 +47,7 @@ if (linked) {
 } else {
   try {
     const saved = JSON.parse(recall(STATE_KEY) || "null");
-    if (saved) settings = { ...settings, ...saved };
+    if (saved) settings = { ...settings, ...usable(saved, catalogue.setupKeys) };
   } catch {
     // Ignore a corrupt saved state
   }
@@ -672,9 +672,14 @@ function closePicker() {
 }
 
 picker.addEventListener("close", () => {
+  const place = selected;
   selected = null;
   tab = "field";
   render();
+  // Back to the place it was opened for, unless something else has the keyboard by now
+  if (place && (document.activeElement === document.body || picker.contains(document.activeElement))) {
+    [...document.querySelectorAll(`.map-button[data-target="${place}"], .slot-button[data-target="${place}"]`)].find((b) => b.checkVisibility())?.focus({ preventScroll: true });
+  }
 });
 $("#picker-close").addEventListener("click", closePicker);
 picker.addEventListener("click", (event) => {
@@ -1000,7 +1005,24 @@ function graphName() {
 
 // ---------- Everything ----------
 
+// Redrawing replaces the buttons: note which one the keyboard was on, and give it back to the one that takes its place
+function buttonCalled(el) {
+  if (!el || el === document.body || !el.classList.length) return null;
+  const data = [...el.attributes].filter((a) => a.name.startsWith("data-")).map((a) => `[${a.name}="${CSS.escape(a.value)}"]`).join("");
+  return data ? `.${el.classList[0]}${data}` : null;
+}
+
+function keepingFocus(redraw) {
+  const name = buttonCalled(document.activeElement);
+  redraw();
+  if (name && document.activeElement === document.body) document.querySelector(name)?.focus({ preventScroll: true });
+}
+
 function render() {
+  keepingFocus(redraw);
+}
+
+function redraw() {
   const layout = effectiveLayout(catalogue, settings.layout, device.width);
   watch.className = `watch${device.shape === "rectangle" ? " rectangle" : ""}`;
   shownNow = {};
@@ -1030,7 +1052,7 @@ function render() {
   renderSlots(layout);
   renderShowSwitch(layout);
   if (picker.open) renderColours();
-  requestAnimationFrame(renderMap);
+  requestAnimationFrame(() => keepingFocus(renderMap));
   const current = code();
   $("#code").textContent = current;
   $("#quick-code").textContent = current;

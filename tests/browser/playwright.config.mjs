@@ -5,6 +5,9 @@ import { defineConfig, devices } from "@playwright/test";
 const ci = !!process.env.CI;
 // Tests that go through every field, watch or code run once, in one browser
 const exhaustive = /@exhaustive/;
+// Where only one Chromium is installed (PW_CHROMIUM=/path/to/it), the phones are emulated in it and Firefox is left to CI
+const own = process.env.PW_CHROMIUM;
+const phone = (name) => (own ? { ...devices[name], defaultBrowserType: "chromium" } : devices[name]);
 
 export default defineConfig({
   testDir: ".",
@@ -16,11 +19,11 @@ export default defineConfig({
   timeout: 45_000,
   expect: { timeout: 7_000 },
   reporter: ci ? [["list"], ["github"]] : [["dot"]],
-  use: { baseURL: "https://walker-pro.wwarby.com", locale: "en-GB", timezoneId: "UTC", trace: "off", serviceWorkers: "block", screenshot: "only-on-failure" },
+  use: { baseURL: "https://walker-pro.wwarby.com", locale: "en-GB", timezoneId: "UTC", trace: "off", serviceWorkers: "block", screenshot: "only-on-failure", ...(own ? { launchOptions: { executablePath: own } } : {}) },
   projects: [
     { name: "desktop", use: { ...devices["Desktop Chrome"], viewport: { width: 1440, height: 900 } } },
-    { name: "iphone", grepInvert: exhaustive, use: { ...devices["iPhone 15"] } },
+    { name: "iphone", grepInvert: exhaustive, use: { ...phone("iPhone 15") } },
     { name: "android", grepInvert: exhaustive, use: { ...devices["Pixel 7"] } },
-    { name: "firefox", grepInvert: exhaustive, use: { ...devices["Desktop Firefox"], viewport: { width: 1100, height: 800 } } },
+    ...(own ? [] : [{ name: "firefox", grepInvert: exhaustive, use: { ...devices["Desktop Firefox"], viewport: { width: 1100, height: 800 } } }]),
   ],
 });

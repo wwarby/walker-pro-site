@@ -58,6 +58,20 @@ export function encode(settings, setupKeys) {
   return toBase64Url(bytes);
 }
 
+// What was remembered from an earlier visit, less anything a code can't carry (damaged, or written by another version
+// of this page), so it can never make a code the watch turns down
+export function usable(saved, setupKeys) {
+  const kept = {};
+  for (const { property, type } of setupKeys) {
+    const value = saved?.[property];
+    if (type === "boolean" && typeof value === "boolean") kept[property] = value;
+    if (typeof value !== "number") continue;
+    const number = type === "tenths" ? Math.round(value * 10) : type === "coordinate" ? Math.round((value + 180) * 100000) : value;
+    if (Number.isInteger(number) && number >= 0 && number < 2 ** 28) kept[property] = value;
+  }
+  return kept;
+}
+
 // The watch only takes a code that sets at least the settings there were at launch, each once, so a code cut
 // short or two codes pasted together are turned down there and here alike (LAUNCH_KEYS in SetupCode.mc)
 export const LAUNCH_KEYS = 44;

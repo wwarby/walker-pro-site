@@ -183,7 +183,8 @@ for (const [what, block] of [
   });
 }
 
-for (const [what, saved] of [["is damaged", "{not json"], ["is nothing", "null"], ["is from an older site", JSON.stringify({ layout: 1, s3: 12 })], ["is a number", "7"]]) {
+for (const [what, saved] of [["is damaged", "{not json"], ["is nothing", "null"], ["is from an older site", JSON.stringify({ layout: 1, s3: 12 })], ["is a number", "7"],
+  ["holds values of the wrong kind", JSON.stringify({ layout: "constructor", s1: "__proto__", s2: [1, 2], s3: null, labels: {}, paceAveraging: "soon", progress: -1, progressGoal: 1e99, graph: 2.5 })]]) {
   test(`the page opens when what the browser remembers ${what}`, async ({ setup, page }) => {
     await page.addInitScript((value) => { if (!sessionStorage.once) { sessionStorage.once = 1; localStorage.setItem("walkerpro.settings", value); localStorage.setItem("walkerpro.device", "a-watch-that-went"); } }, saved);
     await setup.open();

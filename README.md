@@ -52,15 +52,19 @@ scripts/test.sh live            # the live site
 | `tests/setupcode`, `corpus`, `later-corpora`, `worstcase`, `colours` | Every code ever given out still means what it did, from the frozen files in `tests/fixtures/` (made by the app repo's `scripts/freeze_corpus.py` at each release and copied here) |
 | `tests/watch-agreement` | The watch in the store shows what the site drew, for the corpus and thousands of random setups. `tests/watch.mjs` reads codes the way the watch does, written from the watch's source; it must never import the site's code. The newest `catalogue-<version>.json` stands for the watch app in the store, so a field, layout or setting it lacks fails here until the release that has it is live |
 | `tests/drawing` | Every watch, layout and field draws without errors |
+| `tests/fuzz` | Codes full of odd values (zero, at the limit, far past it) are read as the watch reads them and still draw |
 | `tests/translations` | Every language has every phrase, with its placeholders and tags |
-| `tests/built-site` | The built files: every link, script, picture and language is there, and every element the scripts look for |
+| `tests/built-site` | The built files: every link, script, picture and language is there, and every element the scripts look for, with nothing saying what wrote them |
 | `contact-worker/*.test.mjs`, `test.mjs` | The contact form's Worker and usage counting |
 | `tests/browser/setup.spec` | The setup page as people use it: every field, layout, watch and setting changes the code, the drawing, the link and the QR code alike; pasting, sharing, blocked storage and clipboard, accessibility |
 | `tests/browser/pages.spec`, `languages.spec` | The code, help and home pages, the contact form, and both halves of the setup journey in every language |
+| `tests/browser/keyboard.spec` | The keyboard stays on the button just pressed, though the page redraws around it |
+| `tests/browser/fit.spec` | In real fonts, no field's value or name leaves the screen, in any place on any shape of watch |
 
 The browser tests run in Chrome, Safari's engine as an iPhone, Chrome as an Android phone, and Firefox. The built files
 are served at the real address and every outside service is replaced, so a test never counts as a visit or sends an email. Any script error or request to
-an unknown address fails the test. `@exhaustive` tests run on the desktop only; `@live` ones also run on the live site.
+an unknown address fails the test.
+Where only one Chromium is installed, `PW_CHROMIUM=/path/to/it` runs the phones in it and leaves Firefox to GitHub. `@exhaustive` tests run on the desktop only; `@live` ones also run on the live site.
 
 A failing test means the change would break something for someone: fix the change, not the test.
 
