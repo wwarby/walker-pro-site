@@ -13,8 +13,12 @@
     window.pageFailed = function () { if (!done) box.hidden = false; };
     window.pageReady = function () { done = true; box.hidden = true; };
     function check(e) {
-      var file = (e.target && e.target.src) || e.filename || '';
-      if (file.indexOf(location.origin + '/assets/js/') === 0) pageFailed();
+      var file = (e.target && (e.target.src || e.target.href)) || e.filename || '';
+      if (file.indexOf(location.origin + '/assets/js/') !== 0) return;
+      // Safari says nothing when a script that another one needs is missing, only that fetching it early failed
+      // (_includes/preloads.html). The page may still get it by itself: give it a moment
+      if (e.target.href && e.target.rel) setTimeout(pageFailed, 3000);
+      else pageFailed();
     }
     (window.usageErrors || []).forEach(check);
     addEventListener('error', check, true);

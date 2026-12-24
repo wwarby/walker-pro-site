@@ -11,7 +11,7 @@ import { watchShows } from "../watch.mjs";
 
 const ROOT = fileURLToPath(new URL("../../", import.meta.url));
 const ORIGIN = "https://walker-pro.wwarby.com";
-const TYPES = { ".html": "text/html", ".js": "text/javascript", ".json": "application/json", ".css": "text/css", ".svg": "image/svg+xml", ".png": "image/png", ".jpg": "image/jpeg", ".webp": "image/webp", ".woff2": "font/woff2", ".ico": "image/x-icon" };
+const TYPES = { ".html": "text/html", ".js": "text/javascript", ".mjs": "text/javascript", ".avif": "image/avif", ".json": "application/json", ".css": "text/css", ".svg": "image/svg+xml", ".png": "image/png", ".jpg": "image/jpeg", ".webp": "image/webp", ".woff2": "font/woff2", ".ico": "image/x-icon" };
 const read = (path) => JSON.parse(readFileSync(join(ROOT, path), "utf8"));
 const catalogue = read("assets/data/catalogue.json");
 const watch = read("assets/data/devices.json").find((w) => w.id === "venu3");

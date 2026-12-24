@@ -62,7 +62,7 @@ for (const [says, body, key] of [
   });
 }
 
-test("offline, the message stays and can be sent again", async ({ page }) => {
+test("offline, the message stays and can be sent again", async ({ page, seen }) => {
   await write(page);
   await page.route(API, (route) => route.abort());
   await send(page);
@@ -71,6 +71,8 @@ test("offline, the message stays and can be sent again", async ({ page }) => {
   await page.unroute(API);
   await send(page);
   await expect(page.locator("#contact-sent")).toBeVisible();
+  // Firefox puts its own message about the lost request in the console
+  seen.problems = [];
 });
 
 test("a blocked spam check says so, and works once it's let through", async ({ page }) => {
@@ -136,6 +138,15 @@ test("without the list of watches, the form still sends", async ({ page, seen })
   await expect(page.locator("#contact-sent")).toBeVisible();
   expect(page.url()).not.toContain("Setup");
   seen.problems = [];
+});
+
+test("while the list of watches hangs, the form still sends", async ({ page, seen }) => {
+  await page.route("**/devices.json", () => {});
+  await page.reload();
+  await write(page);
+  await send(page);
+  await expect(page.locator("#contact-sent")).toBeVisible();
+  expect(seen.contact).toHaveLength(1);
 });
 
 test("before the page's script has run, Send can't put the message in the address", async ({ page, seen }) => {

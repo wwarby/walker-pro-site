@@ -41,8 +41,11 @@ test("a field is picked and copied with the keyboard alone", async ({ setup, pag
   await page.keyboard.type(field("ASCENT").name);
   const option = page.locator(`#picker .option[data-id="${field("ASCENT").id}"]`);
   for (let i = 0; i < 10 && !(await option.evaluate((el) => el === document.activeElement)); i++) await page.keyboard.press("Tab");
+  await expect(option).toBeFocused();
   await page.keyboard.press("Enter");
   await expect(page.locator("#picker")).toBeHidden();
+  // The page redraws once the picker has closed
+  await expect(page.locator('#slots [data-target="s1"] .name')).toHaveText(field("ASCENT").name);
   expect((await setup.agrees()).places.s1).toBe("ASCENT");
   // Back where they were, not at the top of the page
   await expect.poll(async () => (await focused(page))?.target).toBe("s1");

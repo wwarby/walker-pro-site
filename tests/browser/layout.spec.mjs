@@ -138,6 +138,23 @@ test("turning the phone keeps the screen being made, and the picker open beside 
   await expect(page.locator("#code")).not.toHaveText(code);
 });
 
+// A phone's keyboard covers the bottom of the page without changing its size, which only the visual viewport knows
+for (const [way, size, left] of [["upright", { width: 393, height: 852 }, 500], ["on its side", { width: 852, height: 393 }, 190]]) {
+  test(`${way}, the list of fields stays above the phone's keyboard`, async ({ setup, page }) => {
+    await page.setViewportSize(size);
+    await setup.open();
+    await setup.openPlace("s3");
+    await page.evaluate((height) => {
+      Object.defineProperty(visualViewport, "height", { configurable: true, get: () => height });
+      visualViewport.dispatchEvent(new Event("resize"));
+    }, left);
+    await still(page);
+    const list = await page.locator("#picker-groups").boundingBox();
+    expect(list.y + list.height).toBeLessThanOrEqual(left + 1);
+    expect(list.height).toBeGreaterThan(40);
+  });
+}
+
 // Text made bigger in the browser's settings (twice the size at most), and pages zoomed to 400%, which leaves a
 // laptop 320 x 256 pixels: what WCAG asks for
 for (const size of [20, 24, 32]) {

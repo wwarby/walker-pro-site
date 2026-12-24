@@ -365,6 +365,11 @@ function showPickerPlace() {
 const wide = matchMedia("(min-width: 900px) and (min-height: 501px)");
 const sideways = matchMedia("(min-width: 560px) and (max-height: 500px)");
 const PICKER_ROOM = 420;
+// The part of the screen above the phone's keyboard, which covers the page without making it any shorter
+function inView() {
+  const view = window.visualViewport;
+  return view && view.scale === 1 ? { top: view.offsetTop, bottom: view.offsetTop + view.height } : { top: 0, bottom: innerHeight };
+}
 function placePicker() {
   if (!picker.open) return;
   const s = picker.style;
@@ -377,11 +382,10 @@ function placePicker() {
     const r = $(".panels").getBoundingClientRect();
     const left = document.documentElement.dir === "rtl" ? 0 : r.left - 8;
     const right = document.documentElement.dir === "rtl" ? r.right + 8 : document.documentElement.clientWidth;
-    Object.assign(s, { top: "0px", left: `${left}px`, width: `${right - left}px`, height: `${innerHeight}px` });
+    const seen = inView();
+    Object.assign(s, { top: `${seen.top}px`, left: `${left}px`, width: `${right - left}px`, height: `${seen.bottom - seen.top}px` });
   } else {
-    // Above the phone's keyboard, which covers the page without making it any shorter
-    const view = window.visualViewport;
-    const seen = view && view.scale === 1 ? { top: view.offsetTop, bottom: view.offsetTop + view.height } : { top: 0, bottom: innerHeight };
+    const seen = inView();
     let top = $(".composer .preview").getBoundingClientRect().bottom - 6;
     if (seen.bottom - top < innerHeight * 0.45) top = innerHeight * 0.3;
     // Always room to see a few fields, over the watch if it comes to that
