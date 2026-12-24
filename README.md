@@ -52,22 +52,27 @@ scripts/test.sh live            # the live site
 | `tests/setupcode`, `corpus`, `later-corpora`, `worstcase`, `colours` | Every code ever given out still means what it did, from the frozen files in `tests/fixtures/` (made by the app repo's `scripts/freeze_corpus.py` at each release and copied here) |
 | `tests/watch-agreement` | The watch in the store shows what the site drew, for the corpus and thousands of random setups. `tests/watch.mjs` reads codes the way the watch does, written from the watch's source; it must never import the site's code. The newest `catalogue-<version>.json` stands for the watch app in the store, so a field, layout or setting it lacks fails here until the release that has it is live |
 | `tests/drawing` | Every watch, layout and field draws without errors |
+| `tests/fuzz` | Codes full of odd values (zero, at the limit, far past it) are read as the watch reads them and still draw |
 | `tests/translations` | Every language has every phrase, with its placeholders and tags |
-| `tests/built-site` | The built files: every link, script, picture and language is there, and every element the scripts look for |
+| `tests/built-site` | The built files: every link, script, picture and language is there, and every element the scripts look for, with nothing saying what wrote them |
 | `contact-worker/*.test.mjs`, `test.mjs` | The contact form's Worker and usage counting |
 | `tests/browser/setup.spec` | The setup page as people use it: every field, layout, watch and setting changes the code, the drawing, the link and the QR code alike; pasting, sharing, blocked storage and clipboard, accessibility |
 | `tests/browser/pages.spec`, `languages.spec` | The code, help and home pages, and both halves of the setup journey in every language |
 | `tests/browser/layout.spec` | Nothing is cut off, off the edge, too small to tap or covered (`fits.mjs`): every language on every page from 320 to 3840 pixels wide, two dozen real screens with the menu and picker open, both ways up in every browser, text at 200%, zoom at 400% |
 | `tests/browser/failures.spec` | Downloads that fail, hang or crawl, a missing script, no JavaScript, no styles: the page recovers, or says so |
-| `tests/browser/contact.spec`, `keyboard.spec` | Every error the contact form can meet, without losing the message; the setup page by keyboard alone |
+| `tests/browser/contact.spec` | Every error the contact form can meet, without losing the message |
+| `tests/browser/tab.spec` | Tab reaches everything and shows where it is; a screen set up by keyboard alone |
 | `tests/browser/loading.spec`, `speed.spec` | Nothing moves or downloads twice as a page arrives; how heavy each page may be, and how long it may take on a slow phone (times count on GitHub, or here with `SPEED=1`) |
 | `tests/old-browsers` | Setting up a watch in Chrome 113, Safari 16.4 and Firefox 112 (spring 2023). GitHub only: those browsers don't run on a new Mac. Keep its Playwright pinned, in step with the image in `site.yml` |
+| `tests/browser/keyboard.spec` | The keyboard stays on the button just pressed, though the page redraws around it |
+| `tests/browser/fit.spec` | In real fonts, no field's value or name leaves the screen, in any place on any shape of watch |
 
 The browser tests run in Chrome, Edge (GitHub only, or `EDGE=1`), Firefox, and Safari's engine as a Mac, an iPad and three iPhones (small, usual
 and on its side), and Chrome as an Android phone. The `screens` project holds the tests of every screen size (`@screens`), a quarter of an hour
 on a quiet Mac: `--project=screens`. The built files
 are served at the real address and every outside service is replaced, so a test never counts as a visit or sends an email. Any script error or request to
-an unknown address fails the test. `@exhaustive` tests run on the desktop only; `@live` ones also run on the live site.
+an unknown address fails the test.
+Where only one Chromium is installed, `PW_CHROMIUM=/path/to/it` runs the phones in it and leaves Firefox to GitHub. `@exhaustive` tests run on the desktop only; `@live` ones also run on the live site.
 
 A failing test means the change would break something for someone: fix the change, not the test.
 

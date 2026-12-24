@@ -95,11 +95,11 @@ const SAMPLE = {
   DIST_FROM_START: { metres: 2970 },
   DIR_TO_START: { text: "ESE 113" },
   WAYPOINT: { metres: 1540 },
-  OS_GRID: { text: "SK 0833 8716" },
+  OS_GRID: { text: "SK 0833 8716", short: "SK 083 871" },
   IRISH_GRID: { text: "--" },
   UTM: { text: "30U 574756 5915269" },
-  MGRS: { text: "30U WE 7475 1526" },
-  LAT_LON: { text: "53.38123 -1.87612" },
+  MGRS: { text: "30U WE 7475 1526", short: "30U WE 747 152" },
+  LAT_LON: { text: "53.38123 -1.87612", short: "53.381 -1.876" },
   GPS_ACCURACY: { text: "Good" },
   TEMPERATURE: { text: "12°" },
   PRESSURE: { pressure: 101320 },
@@ -137,6 +137,9 @@ function decimal(value) {
 }
 
 // metric: true for km and metres, false for miles and feet. clock24: 24-hour clock.
+// The coarser form the watch falls back to where the full one is too long (FieldFormatter.shortText), or null
+export const shortValue = (key) => SAMPLE[key]?.short ?? null;
+
 export function formatValue(key, metric, clock24 = true) {
   const s = SAMPLE[key];
   if (!s) return "--";

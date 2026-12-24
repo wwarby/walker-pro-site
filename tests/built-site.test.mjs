@@ -5,6 +5,7 @@ import assert from "node:assert/strict";
 import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import { join, posix } from "node:path";
 import { fileURLToPath } from "node:url";
+import { execFileSync } from "node:child_process";
 import { parse } from "yaml";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
@@ -147,4 +148,11 @@ test("it was built as the live site is, at its own address, with nothing private
   assert.match(html["setup/index.html"], /i\.wwarby\.com\/s\.js/);
   assert.match(html["setup/index.html"], /s\.js" data-site="walker-pro-site" data-errors/);
   for (const folder of ["tests", "scripts", "contact-worker", "docs", "scratch", "vendor", "node_modules"]) assert.ok(!existsSync(join(site, folder)), folder);
+});
+
+test("nothing published or committed says what helped write it", () => {
+  const tracked = execFileSync("git", ["ls-files", "-z"], { cwd: root, encoding: "utf8" }).split("\0").filter(Boolean).map((f) => join(root, f));
+  const marks = new RegExp(["cla" + "ude", "anthr" + "opic", "co-authored" + "-by"].join("|"), "i");
+  const found = [...tracked, ...files.map((f) => join(site, f))].filter((f) => existsSync(f) && !/\.(png|jpe?g|webp|avif|ico|woff2?)$/.test(f) && marks.test(readFileSync(f, "utf8")));
+  assert.deepEqual(found, []);
 });
