@@ -184,6 +184,7 @@ svg, .watch, .code-box, .quick-code code { direction: ltr; }
 /* Other languages: long compound words (German, Finnish, Dutch...) break with hyphens rather than overflow.
    Scripts the site's font doesn't have use the system's own font, and none get the tight Latin letter spacing. */
 html:not([lang="en"]) :is(h1, h2, h3, .lede, .button, .eyebrow, p, li, summary, label, figcaption) { hyphens: auto; overflow-wrap: break-word; }
+html:not([lang="en"]) :is(h1, h2, h3, .lede, p, li, summary, label, figcaption) { overflow-wrap: anywhere; }
 :lang(vi), :lang(el), :lang(ru), :lang(uk), :lang(bg), :lang(ar), :lang(he), :lang(th), :lang(ja), :lang(ko), :lang(zh) {
   --font: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Helvetica Neue", Arial, sans-serif;
 }
@@ -517,6 +518,8 @@ select:focus, input:focus, textarea:focus { border-color: var(--accent); outline
 .panels { display: grid; gap: 14px; align-content: start; }
 .setup-main { counter-reset: step; }
 .panels > * { min-width: 0; }
+/* Long words in big text: broken rather than wider than the panel */
+html .panel :is(h2, summary, .layout-option) { min-width: 0; overflow-wrap: anywhere; hyphens: auto; hyphenate-limit-chars: 10 4 3; }
 .panel { border-radius: var(--radius); padding: 22px; margin: 0; }
 .panel h2 { font-size: 1.1rem; margin: 0 0 14px; display: flex; align-items: center; gap: 11px; letter-spacing: -0.015em; line-height: 1.25; }
 .panel h2 .num::before { counter-increment: step; content: counter(step); }
@@ -865,8 +868,8 @@ button.link:hover { color: #fff; }
 .page-head p { color: var(--muted); font-size: 1.15rem; max-width: 40em; }
 .help-layout { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 56px; align-items: start; padding-bottom: 80px; }
 .prose > h2:first-child { margin-top: 0.3em; }
-.toc { position: sticky; top: calc(var(--header) + 28px); max-height: calc(100dvh - var(--header) - 40px); overflow-y: auto; scrollbar-width: thin; display: grid; align-content: start; gap: 2px; margin-top: 0.6em; }
-.toc a { color: var(--muted); text-decoration: none; font-size: 0.92rem; font-weight: 600; padding: 7px 12px; border-left: 2px solid var(--line); }
+.toc { position: sticky; top: calc(var(--header) + 28px); max-height: calc(100dvh - var(--header) - 40px); overflow-y: auto; scrollbar-width: thin; display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: 2px; margin-top: 0.6em; }
+.toc a { overflow-wrap: anywhere; color: var(--muted); text-decoration: none; font-size: 0.92rem; font-weight: 600; padding: 7px 12px; border-left: 2px solid var(--line); }
 .toc a:hover { color: var(--text); border-color: var(--accent); }
 @media (max-width: 900px) {
   .help-layout { grid-template-columns: 1fr; gap: 0; }

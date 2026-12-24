@@ -186,22 +186,17 @@ for (const [way, size, left] of [["upright", { width: 393, height: 852 }, 500], 
 
 // Text made bigger in the browser's settings (twice the size at most), and pages zoomed to 400%, which leaves a
 // laptop 320 x 256 pixels: what WCAG asks for
-for (const size of [20, 24, 32]) {
-  test(`text at ${(size / 16) * 100}% still fits @screens`, async ({ page }) => {
+for (const { code: lang } of languages) {
+  test(`${lang}: bigger text still fits @screens`, async ({ page }) => {
     test.setTimeout(180_000);
-    await page.addInitScript((size) => {
-      new MutationObserver((_, watcher) => {
-        if (!document.documentElement) return;
-        document.documentElement.style.fontSize = `${size}px`;
-        watcher.disconnect();
-      }).observe(document, { childList: true });
-    }, size);
-    for (const lang of ["en", "de", "el", "he"]) {
-      for (const path of PAGES) {
-        for (const [width, height] of [[320, 568], [390, 844], [768, 1024], [1280, 720]]) {
-          await page.setViewportSize({ width, height });
-          await open(page, home(lang) + path);
-          expect.soft(await looksBroken(page), `${lang} ${nameOf(path)} at ${width}x${height}`).toEqual([]);
+    for (const path of PAGES) {
+      await open(page, home(lang) + path);
+      for (const [width, height] of [[320, 568], [390, 844], [768, 1024], [1280, 720]]) {
+        await page.setViewportSize({ width, height });
+        for (const size of [20, 24, 32]) {
+          await page.evaluate((size) => { document.documentElement.style.fontSize = `${size}px`; dispatchEvent(new Event("resize")); }, size);
+          await settle(page);
+          expect.soft(await looksBroken(page), `${nameOf(path)} at ${width}x${height}, text at ${(size / 16) * 100}%`).toEqual([]);
         }
       }
     }
