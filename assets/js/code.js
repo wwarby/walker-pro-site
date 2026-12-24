@@ -1,6 +1,6 @@
 // The code page: opened on a phone from the setup page's QR code or link. Shows the screen, the code with a big
 // Copy button, and what to do next.
-import { loadCatalogue, loadDevices, defaultSettings, iconBase, ready } from "./common.js";
+import { loadCatalogue, loadDevices, loadOrSay, pageReady, defaultSettings, iconBase, ready } from "./common.js";
 import { renderWatch } from "./watch.js";
 import { decode, anonymousCode } from "./setupcode.js";
 import { drawnColours } from "./colours.js";
@@ -9,7 +9,7 @@ import { t } from "./i18n.js";
 import { logUse } from "./usage.js";
 import { recall, remember } from "./storage.js";
 
-const [catalogue, devices] = await Promise.all([loadCatalogue(), loadDevices(), ready]);
+const [catalogue, devices] = await loadOrSay(loadCatalogue(), loadDevices(), ready);
 const $ = (selector) => document.querySelector(selector);
 // What usage counting gets for the code on show: the setup without its waypoint (usage.js)
 let usage = null;
@@ -59,3 +59,4 @@ $("#copy").addEventListener("click", async () => {
 
 addEventListener("hashchange", show);
 show();
+pageReady();

@@ -14,13 +14,36 @@ export const iconBase = new URL("icons/", base).href;
 let cataloguePromise = null;
 let devicesPromise = null;
 
+// A phone changing networks drops a download now and then: try three times before giving up
+async function load(path) {
+  for (let attempt = 1; ; attempt++) {
+    try {
+      const response = await fetch(new URL(path, base));
+      if (!response.ok) throw new Error(`${path}: ${response.status}`);
+      return await response.json();
+    } catch (error) {
+      if (attempt === 3) throw error;
+      await new Promise((resolve) => setTimeout(resolve, attempt * 700));
+    }
+  }
+}
+
+// For the pages that can't work without their data: say so, with a button to try again (_includes/load-failed.html)
+export function loadOrSay(...parts) {
+  return Promise.all(parts).catch((error) => {
+    window.pageFailed?.();
+    throw error;
+  });
+}
+export const pageReady = () => window.pageReady?.();
+
 export function loadCatalogue() {
-  cataloguePromise ??= fetch(new URL("data/catalogue.json", base)).then((r) => r.json());
+  cataloguePromise ??= load("data/catalogue.json");
   return cataloguePromise;
 }
 
 export function loadDevices() {
-  devicesPromise ??= fetch(new URL("data/devices.json", base)).then((r) => r.json());
+  devicesPromise ??= load("data/devices.json");
   return devicesPromise;
 }
 

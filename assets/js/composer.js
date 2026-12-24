@@ -1,4 +1,4 @@
-import { loadCatalogue, loadDevices, defaultSettings, iconBase, ready } from "./common.js";
+import { loadCatalogue, loadDevices, loadOrSay, pageReady, defaultSettings, iconBase, ready } from "./common.js";
 import { renderWatch, effectiveLayout, slotChoice, withSlotChoice } from "./watch.js";
 import { formatValue, iconFile } from "./fields.js";
 import { encode, decode, anonymousCode } from "./setupcode.js";
@@ -8,7 +8,7 @@ import { recall, remember } from "./storage.js";
 import { t, fieldName, groupName, catalogueName, number } from "./i18n.js";
 import { coloursOn, drawnColours, secondLineShade, WHITE, PALETTE, colourProperty, shownColour, setPlaceColour, normaliseColours, snap, hsvToHex, hexToHsv, paletteGrid } from "./colours.js";
 
-const [catalogue, devices] = await Promise.all([loadCatalogue(), loadDevices(), ready]);
+const [catalogue, devices] = await loadOrSay(loadCatalogue(), loadDevices(), ready);
 const fieldsById = new Map(catalogue.fields.map((f) => [f.id, f]));
 const DEVICE_KEY = "walkerpro.device";
 const STATE_KEY = "walkerpro.settings";
@@ -364,6 +364,7 @@ function showPickerPlace() {
 // rises from the bottom of the screen up to the pinned watch, or on a phone on its side fills the half beside it.
 const wide = matchMedia("(min-width: 900px) and (min-height: 501px)");
 const sideways = matchMedia("(min-width: 560px) and (max-height: 500px)");
+const PICKER_ROOM = 420;
 function placePicker() {
   if (!picker.open) return;
   const s = picker.style;
@@ -378,12 +379,18 @@ function placePicker() {
     const right = document.documentElement.dir === "rtl" ? r.right + 8 : document.documentElement.clientWidth;
     Object.assign(s, { top: "0px", left: `${left}px`, width: `${right - left}px`, height: `${innerHeight}px` });
   } else {
+    // Above the phone's keyboard, which covers the page without making it any shorter
+    const view = window.visualViewport;
+    const seen = view && view.scale === 1 ? { top: view.offsetTop, bottom: view.offsetTop + view.height } : { top: 0, bottom: innerHeight };
     let top = $(".composer .preview").getBoundingClientRect().bottom - 6;
-    if (innerHeight - top < innerHeight * 0.45) top = innerHeight * 0.3;
-    Object.assign(s, { top: `${Math.round(top)}px`, left: "0px", width: "100%", height: `${Math.round(innerHeight - top)}px` });
+    if (seen.bottom - top < innerHeight * 0.45) top = innerHeight * 0.3;
+    // Always room to see a few fields, over the watch if it comes to that
+    if (seen.bottom - top < PICKER_ROOM) top = Math.max(seen.top, seen.bottom - PICKER_ROOM);
+    Object.assign(s, { top: `${Math.round(top)}px`, left: "0px", width: "100%", height: `${Math.round(seen.bottom - top)}px` });
   }
 }
 for (const shape of [wide, sideways]) shape.addEventListener("change", placePicker);
+for (const move of ["resize", "scroll"]) window.visualViewport?.addEventListener(move, placePicker);
 
 function choose(target, keepSearch = false) {
   selected = target;
@@ -409,9 +416,15 @@ function showGraphs(smooth = true) {
   if (current) current.focus({ preventScroll: true });
 }
 
+// Where the picker was opened from, to go back there when it closes: drawing the page again replaces the buttons, which
+// would send someone using a keyboard or a screen reader back to the top
+const OPENERS = [".hit", ".slot-button", ".map-button"];
+let opener = null;
+
 function openPicker(target) {
   if (target === "graph") return showGraphs();
   if (!picker.open) {
+    opener = OPENERS.find((kind) => document.activeElement?.closest(kind));
     // On a phone on its side the watch starts below the heading: bring the whole of it into view beside the picker
     if (sideways.matches && $(".composer").getBoundingClientRect().top > 0) $(".composer").scrollIntoView({ behavior: "instant" });
     picker.show();
@@ -680,9 +693,16 @@ function closePicker() {
 }
 
 picker.addEventListener("close", () => {
+  // The field chosen can move the places from beside the watch into the list: then the same place there
+  const from = opener && selected ? [opener, ...OPENERS].map((kind) => `${kind}[data-target="${selected}"]`) : [];
   selected = null;
   tab = "field";
   render();
+  // Once the places beside the watch are drawn too (render)
+  requestAnimationFrame(() => {
+    if (picker.open || (document.activeElement !== document.body && !picker.contains(document.activeElement))) return;
+    from.map((place) => $(place)).find((el) => el?.getClientRects().length)?.focus({ preventScroll: true });
+  });
 });
 $("#picker-close").addEventListener("click", closePicker);
 picker.addEventListener("click", (event) => {
@@ -1053,3 +1073,4 @@ render();
 if (linked) toast(t("setup.fromLink", "Screen loaded from your link"));
 // The home page links straight to the graph and bar choices
 if (location.hash === "#extras-panel") requestAnimationFrame(() => showGraphs(false));
+pageReady();

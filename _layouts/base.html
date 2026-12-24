@@ -113,6 +113,9 @@ layout: null
   })();
   </script>
 
+{%- case page.key %}{% when 'setup', 'code', 'help' %}
+  {% include load-failed.html %}
+{%- endcase %}
 {{ content }}
 
   <footer class="site-footer">

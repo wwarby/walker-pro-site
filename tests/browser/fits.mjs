@@ -20,7 +20,7 @@ export const looksBroken = (page) => page.evaluate(() => {
   const walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
   while (walk.nextNode()) {
     const el = walk.currentNode.parentElement;
-    if (walk.currentNode.data.trim() && !el.closest("script, style, noscript, svg, option, select, .hp, .visually-hidden, .skip-link") && getComputedStyle(el).textOverflow !== "ellipsis" && !(el.offsetWidth <= 1 && el.offsetHeight <= 1)) texts.add(el);
+    if (walk.currentNode.data.trim() && !el.closest("script, style, noscript, svg, option, select, .honeypot, .visually-hidden, .skip") && getComputedStyle(el).textOverflow !== "ellipsis" && !(el.offsetWidth <= 1 && el.offsetHeight <= 1)) texts.add(el);
   }
   for (const el of texts) {
     if (!el.checkVisibility({ opacityProperty: true, visibilityProperty: true }) && !el.closest(".reveal")) continue;
@@ -39,7 +39,7 @@ export const looksBroken = (page) => page.evaluate(() => {
     if (parseFloat(style.fontSize) < 10) problems.push(`tiny text, ${style.fontSize}: ${name(el)}`);
   }
   for (const el of document.querySelectorAll("a[href], button, select, input:not([type=hidden]), textarea, summary, [role=tab], [role=slider]")) {
-    if (!el.checkVisibility({ visibilityProperty: true }) || el.closest(".hp, .skip-link") || el.matches(".skip-link")) continue;
+    if (!el.checkVisibility({ visibilityProperty: true }) || el.closest(".honeypot, .skip")) continue;
     const box = el.getBoundingClientRect();
     if (box.width < 1) continue;
     const inText = el.matches("a") && getComputedStyle(el).display === "inline";
@@ -53,7 +53,7 @@ export const outOfReach = (page, within = "body") => page.evaluate(async (within
   const problems = [];
   const frame = () => new Promise((r) => requestAnimationFrame(r));
   for (const el of document.querySelector(within).querySelectorAll("a[href], button, select, input:not([type=hidden]), textarea, summary, [role=slider], .hit")) {
-    if (!el.checkVisibility({ visibilityProperty: true }) || el.closest(".hp") || el.matches(".skip-link, .hp") || el.disabled) continue;
+    if (!el.checkVisibility({ visibilityProperty: true }) || el.closest(".honeypot, .skip") || el.disabled) continue;
     el.scrollIntoView({ block: "center", inline: "center", behavior: "instant" });
     await frame();
     const box = el.getClientRects()[0];

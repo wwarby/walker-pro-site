@@ -107,4 +107,4 @@ document.querySelectorAll("#layout-gallery .watch").forEach((el) => {
 
 loadDevices().then((devices) => {
   document.querySelector("#fact-watches").textContent = devices.length;
-});
+}, () => {}); // the page has the number already

@@ -1,7 +1,7 @@
 // Help page contact form. It posts to the contact Worker (contact-worker/ in this repo), which checks the
 // Cloudflare Turnstile token and emails the message and attachments to William. Turnstile runs invisibly: it is
 // rendered with execution "execute" and only runs when the visitor presses Send.
-import { loadDevices, ready } from "./common.js";
+import { loadDevices, pageReady, ready } from "./common.js";
 import { recall } from "./storage.js";
 
 const ENDPOINT = "https://walker-pro-api.wwarby.com/contact";
@@ -30,7 +30,8 @@ let widgetId = null;
 let pendingToken = null;
 
 // Watches, grouped by series as on the rest of the page; the one picked above (or on the setup page) is preselected
-const [devices] = await Promise.all([loadDevices(), ready]);
+// Without the list of watches the form still sends: "not listed" is a choice
+const [devices] = await Promise.all([loadDevices().catch(() => []), ready]);
 const escape = (value) => value.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
 const sorted = [...devices].sort((a, b) => a.name.localeCompare(b.name, "en", { numeric: true, sensitivity: "base" }));
 const groups = new Map();
@@ -243,3 +244,7 @@ document.querySelector("#contact-again").addEventListener("click", () => {
   form.hidden = false;
   form.querySelector("#contact-message").focus();
 });
+
+// The button starts off disabled: pressed before this script had run, the browser would put the message in the address
+sendButton.disabled = false;
+pageReady();
