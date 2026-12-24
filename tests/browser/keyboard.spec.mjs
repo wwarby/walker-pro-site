@@ -10,23 +10,34 @@ const focused = (page) => page.evaluate(() => {
   return el.id ? `#${el.id}` : `${el.tagName.toLowerCase()}${el.dataset.layout ? `[data-layout="${el.dataset.layout}"]` : ""}${el.dataset.target ? `[data-target="${el.dataset.target}"]` : ""}${el.dataset.graph ? `[data-graph="${el.dataset.graph}"]` : ""}`;
 });
 
-test("choosing a layout with the keyboard leaves the keyboard on it", async ({ setup, page }) => {
+// The panels stay hidden, and can't take the keyboard, until the page has drawn everything
+async function open(setup, page) {
   await setup.open();
-  const button = page.locator(`#layouts [data-layout="${layout.id}"]`);
+  await expect(page.locator(".composer.ready")).toBeAttached();
+}
+
+async function focus(button) {
   await button.focus();
+  await expect(button).toBeFocused();
+}
+
+test("choosing a layout with the keyboard leaves the keyboard on it", async ({ setup, page }) => {
+  await open(setup, page);
+  const button = page.locator(`#layouts [data-layout="${layout.id}"]`);
+  await focus(button);
   await page.keyboard.press("Enter");
   await expect(button).toHaveAttribute("aria-pressed", "true");
   expect(await focused(page)).toBe(`button[data-layout="${layout.id}"]`);
 });
 
 test("picking a field with the keyboard goes back to the place it was picked for", async ({ setup, page }) => {
-  await setup.open();
+  await open(setup, page);
   const place = page.locator('#slots [data-target="s1"], .map-button[data-target="s1"]').filter({ visible: true }).first();
-  await place.focus();
+  await focus(place);
   await page.keyboard.press("Enter");
   await expect(page.locator("#picker")).toBeVisible();
   const option = page.locator(`#picker .option[data-id="${ascent.id}"]`);
-  await option.focus();
+  await focus(option);
   await page.keyboard.press("Enter");
   await expect(page.locator("#picker")).toBeHidden();
   await expect(page.locator('#slots [data-target="s1"] .name')).toHaveText(ascent.name);
@@ -34,10 +45,10 @@ test("picking a field with the keyboard goes back to the place it was picked for
 });
 
 test("choosing a graph with the keyboard leaves the keyboard on it", async ({ setup, page }) => {
-  await setup.open();
+  await open(setup, page);
   await setup.chooseWatch("venu3");
   const button = page.locator("#graphs button:not([disabled])").nth(1);
-  await button.focus();
+  await focus(button);
   const chosen = await focused(page);
   await page.keyboard.press("Enter");
   await expect(button).toHaveAttribute("aria-pressed", "true");
