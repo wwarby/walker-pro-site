@@ -14,13 +14,16 @@ export const iconBase = new URL("icons/", base).href;
 let cataloguePromise = null;
 let devicesPromise = null;
 
+// The page asks for its data before the scripts are here (_includes/preloads.html): use that, or fetch it if it isn't there
+const load = async (name) => (await globalThis.pageData?.[name]) ?? (await fetch(new URL(`data/${name}.json`, base))).json();
+
 export function loadCatalogue() {
-  cataloguePromise ??= fetch(new URL("data/catalogue.json", base)).then((r) => r.json());
+  cataloguePromise ??= load("catalogue");
   return cataloguePromise;
 }
 
 export function loadDevices() {
-  devicesPromise ??= fetch(new URL("data/devices.json", base)).then((r) => r.json());
+  devicesPromise ??= load("devices");
   return devicesPromise;
 }
 

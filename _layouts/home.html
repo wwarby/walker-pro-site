@@ -17,16 +17,17 @@ layout: base
             <a class="button ghost" href="#price">{% include t.html k="hero.get" %}</a>
           </div>
           <ul class="facts">
-            <li><strong id="fact-fields">103</strong><span>{% include t.html k="facts.fields" %}</span></li>
+            <li><strong id="fact-fields">{{ site.data.catalogue.fields | size }}</strong><span>{% include t.html k="facts.fields" %}</span></li>
             <li><strong>5</strong><span>{% include t.html k="facts.layouts" %}</span></li>
-            <li><strong id="fact-watches">93</strong><span>{% include t.html k="facts.watches" %}</span></li>
+            <li><strong id="fact-watches">{{ site.data.devices | size }}</strong><span>{% include t.html k="facts.watches" %}</span></li>
             <li><strong>$1.99</strong><span>{% include t.html k="facts.price" %}</span></li>
           </ul>
         </div>
         <div class="hero-visual">
           <picture>
-            <source type="image/webp" srcset="/assets/img/hero-ridge-700.webp 700w, /assets/img/hero-ridge-1200.webp 1200w" sizes="(max-width: 900px) 92vw, 540px">
-            <img src="/assets/img/hero-ridge-1200.jpg" alt="{% include ta.html k="home.photoAlt" %}" width="1200" height="1500" fetchpriority="high">
+            <source type="image/avif" srcset="/assets/img/hero-ridge-700.avif 700w, /assets/img/hero-ridge-960.avif 960w, /assets/img/hero-ridge-1200.avif 1200w" sizes="(max-width: 900px) 92vw, 540px">
+            <source type="image/webp" srcset="/assets/img/hero-ridge-700.webp 700w, /assets/img/hero-ridge-960.webp 960w, /assets/img/hero-ridge-1200.webp 1200w" sizes="(max-width: 900px) 92vw, 540px">
+            <img src="/assets/img/hero-ridge-1200.jpg" alt="{% include ta.html k="home.photoAlt" %}" width="1200" height="1500">
           </picture>
           <div class="watch-case" aria-hidden="true">
             <div class="watch" id="hero-watch"></div>
@@ -43,6 +44,7 @@ layout: base
         <a class="launch-link" href="help/#contact">{% include t.html k="launch.link" %}</a>
       </div>
     </aside>
+    {% include dated-note.html %}
 
     <section class="band" id="setup">
       <div class="wrap split">
@@ -110,7 +112,26 @@ layout: base
           <h2>{% include t.html k="fields.title" %}</h2>
           <p>{% include t.html k="fields.text" %}</p>
         </div>
-        <div class="field-groups" id="field-groups"></div>
+        <div class="field-groups" id="field-groups">
+          {%- comment -%} Every field by group, a tab each (home.js switches them). Solar fields are starred: few watches have the lens {%- endcomment -%}
+          {%- assign fields = site.data.catalogue.fields -%}
+          {%- assign groups = fields | map: "group" | uniq %}
+          <div class="field-tabs" role="tablist" aria-label="{% include ta.html k="home.fieldGroups" %}">
+            {%- for group in groups %}{% assign g = group | slugify %}{% assign gk = "group." | append: g %}{% assign mine = fields | where: "group", group %}
+            <button type="button" class="field-tab" role="tab" id="tab-{{ g }}" aria-controls="group-{{ g }}" aria-selected="{{ forloop.first }}" tabindex="{% if forloop.first %}0{% else %}-1{% endif %}">{% include t.html k=gk %}<span class="count">{{ mine | size }}</span></button>
+            {%- endfor %}
+          </div>
+          {%- for group in groups %}{% assign g = group | slugify %}{% assign mine = fields | where: "group", group %}
+          <div class="field-tab-panel" role="tabpanel" id="group-{{ g }}" aria-labelledby="tab-{{ g }}"{% unless forloop.first %} hidden{% endunless %}>
+            <div class="field-grid">
+              {%- for f in mine %}{% assign fk = "field." | append: f.key %}
+              <div class="field-chip"><img src="/assets/icons/{{ f.icon }}{% if f.badge != "" %}_{{ f.badge }}{% endif %}.svg" alt="" width="26" height="26" loading="lazy">{% include t.html k=fk %}{% if f.needs == "solar" %}<sup title="{% include ta.html k="home.needsSolar" %}">*</sup>{% endif %}</div>
+              {%- endfor %}
+            </div>
+          </div>
+          {%- endfor %}
+          <p class="muted field-note">* {% include t.html k="home.needsSolar" %}</p>
+        </div>
       </div>
     </section>
 
@@ -121,7 +142,11 @@ layout: base
           <h2>{% include t.html k="layouts.title" %}</h2>
           <p>{% include t.html k="layouts.text" %}</p>
         </div>
-        <div class="layout-gallery" id="layout-gallery" tabindex="0" role="region" aria-label="{% include ta.html k="nav.layouts" %}"></div>
+        <div class="layout-gallery" id="layout-gallery" tabindex="0" role="region" aria-label="{% include ta.html k="nav.layouts" %}">
+          {%- for l in site.data.catalogue.layouts %}{% assign lk = "layout." | append: l.key %}{% assign bk = "home.layout" | append: l.id %}
+          <figure><div class="watch" data-layout="{{ l.id }}"></div><figcaption>{% include t.html k=lk %}<span>{% include t.html k=bk %}</span></figcaption></figure>
+          {%- endfor %}
+        </div>
         <p class="swipe-hint">{% include t.html k="layouts.swipe" %}</p>
       </div>
     </section>
@@ -202,6 +227,12 @@ layout: base
           <details>
             <summary>{% include t.html k="faq.q2" %}</summary>
             <p>{% include t.html k="faq.a2" %}</p>
+            {%- comment -%} Every watch by name, so someone searching for theirs finds it {%- endcomment %}
+            <ul class="watch-names" lang="en" translate="no">
+              {%- for d in site.data.devices %}
+              <li>{{ d.name | escape }}</li>
+              {%- endfor %}
+            </ul>
           </details>
           <details>
             <summary>{% include t.html k="faq.q3" %}</summary>

@@ -1,0 +1,26 @@
+{%- comment -%}
+  What the page's script will ask for, fetched together rather than one after another: every module it imports and the data it
+  waits for. Plain <link rel="modulepreload"> tags held back the first paint by 0.4 seconds on a slow phone. tests/built-site.test.mjs keeps the modules in step with the scripts.
+{%- endcomment -%}
+{%- case page.key -%}
+  {%- when 'home' -%}{%- assign modules = 'common.js i18n.js watch.js fields.js watch-case.js' -%}{%- assign data = 'catalogue' -%}
+  {%- when 'setup' -%}{%- assign modules = 'common.js i18n.js watch.js fields.js setupcode.js handoff.js vendor/qrcode.mjs usage.js storage.js colours.js' -%}{%- assign data = 'catalogue devices' -%}
+  {%- when 'help' -%}{%- assign modules = 'common.js i18n.js usage.js storage.js' -%}{%- assign data = 'devices' -%}
+  {%- when 'code' -%}{%- assign modules = 'common.js i18n.js watch.js fields.js setupcode.js colours.js handoff.js vendor/qrcode.mjs usage.js storage.js' -%}{%- assign data = 'catalogue devices' -%}
+  {%- else -%}{%- assign modules = 'i18n.js' -%}{%- assign data = '' -%}
+{%- endcase -%}
+<script>
+    // After the stylesheet, so it runs once that has arrived: these never compete with the first paint for a slow phone's connection
+    (function (modules, data) {
+      modules.forEach(function (m) {
+        var link = document.createElement('link');
+        link.rel = 'modulepreload'; link.href = '/assets/js/' + m;
+        document.head.appendChild(link);
+      });
+      // Taken up by common.js, which asks again if this fails. Not <link rel="preload">: Safari fetches those twice
+      window.pageData = {};
+      if (window.fetch) data.forEach(function (d) {
+        window.pageData[d] = fetch('/assets/data/' + d + '.json').then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
+      });
+    })({{ modules | split: ' ' | jsonify }}, {{ data | split: ' ' | jsonify }});
+  </script>

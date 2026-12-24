@@ -16,7 +16,7 @@ export default defineConfig({
   timeout: 45_000,
   expect: { timeout: 7_000 },
   reporter: ci ? [["list"], ["github"]] : [["dot"]],
-  use: { baseURL: "https://walker-pro.wwarby.com", locale: "en-GB", trace: "off", serviceWorkers: "block", screenshot: "only-on-failure" },
+  use: { baseURL: "https://walker-pro.wwarby.com", locale: "en-GB", timezoneId: "UTC", trace: "off", serviceWorkers: "block", screenshot: "only-on-failure" },
   projects: [
     { name: "desktop", use: { ...devices["Desktop Chrome"], viewport: { width: 1440, height: 900 } } },
     { name: "iphone", grepInvert: exhaustive, use: { ...devices["iPhone 15"] } },

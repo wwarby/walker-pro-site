@@ -1,0 +1,2 @@
+{%- comment -%} Straight after a data-until notice: shows it before the first paint, so nothing below it moves (common.js applies the same date later) {%- endcomment -%}
+<script>(function (n) { n.hidden = Date.now() > new Date(n.dataset.until + 'T23:59:59').getTime(); })(document.currentScript.previousElementSibling)</script>

@@ -23,6 +23,9 @@ test passes (see Tests). Pages, styles and scripts are plain HTML, CSS and JavaS
 | `tests/` | The tests (see Tests). Never edit the frozen files in `tests/fixtures/` or loosen a test that reads them |
 | `assets/js/usage.js` | Anonymous usage events and the analytics opt-out (see Usage analytics below) |
 | `assets/data/`, `assets/icons/` | Field catalogue, watch list and field icons, exported from the app repo |
+| `_data/catalogue.json`, `devices.json` | Links to the files in `assets/data/`, so the pages can list every field and watch themselves (home page) |
+| `_includes/preloads.html` | What each page fetches early (see Speed) |
+| `assets/img/social.jpg` | The picture shown when a link is shared, made from the hero by `node scripts/social-image.mjs` |
 | `assets/js/vendor/qrcode.mjs` | QR code generator by Kazuhiko Arase, MIT licence, unchanged from npm `qrcode-generator` 2.0.4 |
 | `assets/img/favicon*`, `favicon.ico` | Favicons with rounded corners, built from `assets/img/icon.svg` by `python3 scripts/favicons.py` (needs Chrome and Pillow); never edit them by hand |
 | `assets/fonts/` | Plus Jakarta Sans (variable, Latin and Latin Extended), self-hosted, SIL Open Font License |
@@ -175,11 +178,33 @@ language without sales data that shows it earns.
   large negative `left`, which widens right-to-left pages on phones.
 
 Which language a visitor sees: one they picked in the language menu (kept in the browser for good), else on the
-English pages the language of the country Cloudflare places their IP address in (from Cloudflare's public
+English pages the browser's language when its time zone is in a country that speaks it (no lookup, no wait), else the language of the country Cloudflare places their IP address in (from Cloudflare's public
 `cdn-cgi/trace`, so the site needs no Cloudflare setup), else the first of their browser's languages the site has,
 else English. The first guess is remembered, so the lookup happens once. Search engines are never redirected. Visitors in the US, UK, Ireland, Australia and New Zealand get English ahead of their
 browser language, and storage reads are guarded. `404.html` has no detection script: GitHub Pages serves the English
 404 for every path, so a redirect would loop; its language menu points to each language's home page.
+
+## Search
+
+- Titles (`title.*`, 60 letters at most) lead with what people type, such as "Garmin data field for walking and hiking";
+  descriptions (`meta.*`) stay under 175. `tests/built-site` checks both in every language.
+- The home page's HTML names every field, layout and watch, since most crawlers other than Google's run no scripts.
+- `sitemap.xml` has no `lastmod`: it could only say when the site was last built, which search engines learn to ignore.
+
+## Speed
+
+Measured December 2026 on a slow phone (4G, a processor four times slower): first paint 0.6 s, setup page usable at 1.2 s,
+nothing moving. What keeps it there:
+
+- **Only the stylesheet comes before the first paint.** `_includes/preloads.html` then asks for the page's modules and data
+  all at once. As plain `<link>` tags in the head these delayed the first paint by 0.4 s. Its module lists must match what the
+  scripts import (`tests/built-site`).
+- **The page's data** is fetched by that script into `window.pageData`, and `common.js` picks it up, or fetches it again if
+  that failed. A `<link rel="preload" as="fetch">` is downloaded twice by Safari.
+- **The setup page** hides its panels until `composer.js` has drawn them (`.composer.ready`): shown half-empty, they jumped
+  (a layout shift of 0.6, where 0.1 is good). `tests/browser/loading.spec` holds every page to 0.02.
+- **"Jakarta Stand-in"** (`site.css`) is Arial or Roboto scaled to Plus Jakarta Sans, so text keeps its place when the font arrives.
+- **Dated notices** (`data-until`) are followed by `_includes/dated-note.html`, which shows them before the first paint.
 
 ## Local preview
 

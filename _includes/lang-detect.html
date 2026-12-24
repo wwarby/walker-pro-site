@@ -1,6 +1,7 @@
 {%- comment -%}
   Sends a visitor to their language. A language picked in the menu is kept (localStorage "lang") and always
-  wins. Otherwise, on the English pages only: the language of the country Cloudflare places the visitor in (by IP
+  wins. Otherwise, on the English pages only: the browser's language if its time zone is in a country that speaks it
+  (the lookup would say the same, so nobody waits for it), else the language of the country Cloudflare places the visitor in (by IP
   address), else the first of their browser's languages the site has (an English one first means stay), else
   English. That first guess is kept too ("lang-auto"), so the lookup happens once. Search engines and link
   previews are never redirected: they find every language through the hreflang links.
@@ -21,6 +22,9 @@
     function go(target) {
       if (!target || target === here || langs.indexOf(target) < 0) return false;
       var slug = slugs[langs.indexOf(target)];
+      // Not a flash of English on the way
+      html.classList.add('lang-wait');
+      setTimeout(function () { html.classList.remove('lang-wait'); }, 4000);
       location.replace((slug ? '/' + slug : '') + '/' + suffix + location.search + location.hash);
       return true;
     }
@@ -59,6 +63,22 @@
       DO: 'es', HN: 'es', PY: 'es', SV: 'es', NI: 'es', CR: 'es', PA: 'es', UY: 'es', SE: 'sv', TH: 'th',
       CN: 'zh-Hans', SG: 'zh-Hans', TW: 'zh-Hant', HK: 'zh-Hant', MO: 'zh-Hant', MY: 'ms', BN: 'ms'
     };
+    // Time zones that belong to one of those countries
+    var zones = {
+      en: 'Europe/London Europe/Dublin Pacific/Auckland Pacific/Honolulu America/New_York America/Chicago America/Denver America/Phoenix America/Los_Angeles America/Detroit America/Boise America/Anchorage America/Indiana/Indianapolis America/Indianapolis Australia/Sydney Australia/Melbourne Australia/Brisbane Australia/Perth Australia/Adelaide Australia/Hobart Australia/Darwin',
+      de: 'Europe/Berlin Europe/Vienna', fr: 'Europe/Paris', es: 'Europe/Madrid Atlantic/Canary America/Mexico_City', it: 'Europe/Rome',
+      nl: 'Europe/Amsterdam', da: 'Europe/Copenhagen', no: 'Europe/Oslo', sv: 'Europe/Stockholm', fi: 'Europe/Helsinki', pl: 'Europe/Warsaw',
+      cs: 'Europe/Prague', sk: 'Europe/Bratislava', sl: 'Europe/Ljubljana', hr: 'Europe/Zagreb', hu: 'Europe/Budapest', el: 'Europe/Athens',
+      pt: 'Europe/Lisbon America/Sao_Paulo', he: 'Asia/Jerusalem', ru: 'Europe/Moscow', ja: 'Asia/Tokyo', ko: 'Asia/Seoul', th: 'Asia/Bangkok',
+      id: 'Asia/Jakarta', ms: 'Asia/Kuala_Lumpur', 'zh-Hans': 'Asia/Shanghai', 'zh-Hant': 'Asia/Taipei Asia/Hong_Kong'
+    };
+    var likely = fromBrowser() || 'en', zone = '';
+    try { zone = Intl.DateTimeFormat().resolvedOptions().timeZone; } catch (e) { /* the lookup decides */ }
+    if (zone && zones[likely] && zones[likely].split(' ').indexOf(zone) >= 0) {
+      try { localStorage.setItem('lang-auto', likely); } catch (e) { /* private mode */ }
+      go(likely);
+      return;
+    }
     // Hidden for a moment rather than flashing English, never for more than 1.5 seconds
     html.classList.add('lang-wait');
     var settled = false;
