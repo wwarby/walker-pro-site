@@ -65,7 +65,7 @@ export const outOfReach = (page, within = "body") => page.evaluate(async (within
     const box = el.getClientRects()[0];
     if (!box || box.width < 1) continue;
     const at = document.elementFromPoint(box.left + box.width / 2, box.top + box.height / 2);
-    const label = el.closest("label") ?? (el.id && document.querySelector(`label[for="${el.id}"]`));
+    const label = el.closest("label") ?? (el.id ? document.querySelector(`label[for="${el.id}"]`) : null);
     const mine = at && (el.contains(at) || at.contains(el) && at.matches("label, a, button, svg") || label?.contains(at));
     if (!mine) problems.push(`${el.tagName.toLowerCase()}#${el.id}.${el.getAttribute("class")} "${(el.textContent || el.getAttribute("aria-label") || el.dataset.target || "").trim().slice(0, 40)}" is under ${at ? `${at.tagName.toLowerCase()}#${at.id}.${at.getAttribute("class")}` : "nothing: off the screen"}`);
   }
