@@ -26,6 +26,40 @@ test("from the setup page's button to the phone's copy, the code never changes",
   expect(watchShows(seen.copied[0], watchCalled("venu3")).places.s1).toBe("ASCENT");
 });
 
+// Every word and value of a drawn watch, with its colour
+const drawn = (page, watch) => page.locator(`${watch} svg text`).evaluateAll((all) => all.map((t) => [t.textContent, t.getAttribute("fill")]));
+
+test("the phone draws the screen in the colours chosen on the computer", async ({ setup, page }) => {
+  await setup.open();
+  await setup.openPlace("s3");
+  await page.locator("#tab-colour").click();
+  await page.locator('#colour-swatches [data-colour="#ff0000"]').click();
+  await page.locator("#picker-close").click();
+  await expect.poll(async () => watchShows(await setup.code(), watchCalled("fenix7")).colours.s3).toBe("#ff0000");
+  const onComputer = await drawn(page, "#watch");
+  await page.goto(await page.locator("#quick-next").getAttribute("href"));
+  await expect(page.locator("#code-watch svg")).toBeVisible();
+  const onPhone = await drawn(page, "#code-watch");
+  expect(onPhone.map(([, colour]) => colour)).toContain("#ff0000");
+  expect(onPhone).toEqual(onComputer);
+});
+
+for (const id of ["venu3", "fenix7"]) {
+  test(`the setup and code pages draw the same screen for the same code: ${id}`, async ({ setup, page }) => {
+    test.slow();
+    const codes = ["only secondLineShade 0", "only secondLineShade 2", "only s3Colour 49", "only s3Colour 65600"].map((name) => corpora["1.1"].accepted.find((c) => c.name === name).code);
+    for (const code of [...codes, ...corpora["1.3"].accepted.filter((c) => /^(random [1-6]|longest)$/.test(c.name)).map((c) => c.code)]) {
+      await page.goto(`/setup/?code=${code}`);
+      await expect(page.locator("#toast")).toContainText("Screen loaded from your link");
+      await setup.chooseWatch(id);
+      const onComputer = await drawn(page, "#watch");
+      await page.goto(`/code/#c=${code}&w=${id}`);
+      await expect(page.locator("#code")).toHaveText(code);
+      expect(await drawn(page, "#code-watch"), code).toEqual(onComputer);
+    }
+  });
+}
+
 test("Change this screen goes back to the setup page with the same screen", async ({ setup, page }) => {
   await page.goto(`/code/#c=${RANDOM}&w=venu3`);
   await page.locator("#edit").click();
@@ -36,11 +70,11 @@ test("Change this screen goes back to the setup page with the same screen", asyn
 
 test("every shape of link people have opens", async ({ page }) => {
   test.slow();
-  for (const hash of [`c=${RANDOM}`, RANDOM, `c=${RANDOM}&w=a-watch-that-went`, `w=venu3&c=${RANDOM}`, encodeURIComponent(`c=${RANDOM}&w=venu3`), `c=${corpora["1.0"].older[0].code}`, `c=${corpora["1.0"].newer[0].code}`]) {
+  for (const hash of [`c=${RANDOM}`, RANDOM, `c=${RANDOM}&w=a-watch-that-went`, `w=venu3&c=${RANDOM}`, encodeURIComponent(`c=${RANDOM}&w=venu3`), `${RANDOM}==`, encodeURIComponent(`${RANDOM}=`), `c=${corpora["1.0"].older[0].code}`, `c=${corpora["1.0"].newer[0].code}`]) {
     await page.goto("about:blank");
     await page.goto(`/code/#${hash}`);
     await expect(page.locator("#code-card"), hash).toBeVisible();
-    await expect(page.locator("#code"), hash).toHaveText(/^[A-Za-z0-9_-]{60,}$/);
+    await expect(page.locator("#code"), hash).toHaveText(/^[A-Za-z0-9_-]{60,}=*$/);
   }
 });
 

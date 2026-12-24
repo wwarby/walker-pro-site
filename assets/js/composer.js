@@ -6,7 +6,7 @@ import { codeLink, qrSvg } from "./handoff.js";
 import { logUse } from "./usage.js";
 import { recall, remember } from "./storage.js";
 import { t, fieldName, groupName, catalogueName, number } from "./i18n.js";
-import { WHITE, PALETTE, colourProperty, shownColour, setPlaceColour, normaliseColours, snap, hsvToHex, hexToHsv, paletteGrid } from "./colours.js";
+import { coloursOn, drawnColours, secondLineShade, WHITE, PALETTE, colourProperty, shownColour, setPlaceColour, normaliseColours, snap, hsvToHex, hexToHsv, paletteGrid } from "./colours.js";
 
 const [catalogue, devices] = await Promise.all([loadCatalogue(), loadDevices(), ready]);
 const fieldsById = new Map(catalogue.fields.map((f) => [f.id, f]));
@@ -90,7 +90,7 @@ deviceSelect.addEventListener("change", () => {
 const BETA = new URLSearchParams(location.search).has("beta");
 // Fields only the watch's next release draws: offered with ?beta only. A code that already holds one still shows it.
 const BETA_FIELDS = new Set([]);
-const shadeColour = () => (catalogue.shades.find((s) => s.id === Number(settings.secondLineShade)) || catalogue.shades[1]).colour;
+const shadeColour = () => secondLineShade(settings, catalogue.shades);
 
 for (const id of ["units", "paceAveraging", "hrAveraging", "showHrZone", "lineIcons"]) {
   const el = $(`#${id}`);
@@ -496,7 +496,7 @@ let wheelDrawnFor = null;
 // Quick colours on 16-bit watches: the greys, then a bright set (palette colours, the shortest in a code)
 const QUICK = ["#ffffff", "#aaaaaa", "#555555", "#ff5555", "#ffaa00", "#ffff55", "#55ff55", "#55ffff", "#55aaff", "#aa55ff", "#ff55aa"];
 
-const colourCount = () => device.colours || (device.amoled ? 65536 : 64);
+const colourCount = () => coloursOn(device);
 // A place's default colour: white, or for a second line the grey its secondLineShade setting gives
 const defaultColour = (place) => (place.startsWith("t") ? shadeColour() : WHITE);
 const placeColour = (place) => shownColour(settings, place, colourCount()) || snap(defaultColour(place), colourCount());
@@ -1007,8 +1007,7 @@ function render() {
   watch.innerHTML = renderWatch({
     catalogue, width: device.width, height: device.height, shape: device.shape, scaledLabels: device.scaledLabels, metric: metric(), iconBase,
     settings, interactive: true, selected, graph: device.premium ? settings.graph : 0, shown: shownNow,
-    secondLineColour: shadeColour(),
-    colour: (place) => shownColour(settings, place, colourCount()),
+    ...drawnColours(settings, catalogue, device),
   });
   // A layout this site doesn't know (a code from a newer one) shows as Classic, as on the watch
   const chosen = catalogue.layouts[settings.layout] || catalogue.layouts[0];

@@ -3,6 +3,7 @@
 import { loadCatalogue, loadDevices, defaultSettings, iconBase, ready } from "./common.js";
 import { renderWatch } from "./watch.js";
 import { decode, anonymousCode } from "./setupcode.js";
+import { drawnColours } from "./colours.js";
 import { readLink } from "./handoff.js";
 import { t } from "./i18n.js";
 import { logUse } from "./usage.js";
@@ -30,7 +31,7 @@ function show() {
   watch.innerHTML = renderWatch({
     catalogue, width: device.width, height: device.height, shape: device.shape, scaledLabels: device.scaledLabels, iconBase,
     metric: all.units === 2 ? false : all.units === 1 ? true : !/^en-US$/i.test(navigator.language),
-    settings: all, graph: device.premium ? all.graph : 0,
+    settings: all, graph: device.premium ? all.graph : 0, ...drawnColours(all, catalogue, device),
   });
   $("#code").textContent = code;
   $("#edit").href = `../setup/?code=${encodeURIComponent(code)}`;

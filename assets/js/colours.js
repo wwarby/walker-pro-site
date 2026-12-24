@@ -107,6 +107,20 @@ export function shownColour(settings, place, count) {
   return chosen ? snap(chosen, count) : null;
 }
 
+// How many colours a watch shows (devices.json)
+export const coloursOn = (device) => device.colours || (device.amoled ? 65536 : 64);
+
+// The grey (or white) of second lines with no colour of their own: secondLineShade, light grey if it's unknown
+export const secondLineShade = (settings, shades) => (shades.find((s) => s.id === Number(settings.secondLineShade)) || shades[1]).colour;
+
+// Every colour of a setup as one watch shows it, for renderWatch. Any page drawing someone's setup needs these
+export function drawnColours(settings, catalogue, device) {
+  return {
+    secondLineColour: secondLineShade(settings, catalogue.shades),
+    colour: (place) => shownColour(settings, place, coloursOn(device)),
+  };
+}
+
 // Moves beta 15's 16-bit colours (Colour 65 and up) to the settings the site writes now, the nearest 12-bit or palette
 // colour, so a loaded code is written back in today's shorter form. Changes nothing else.
 export function normaliseColours(settings, places) {

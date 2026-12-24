@@ -18,14 +18,16 @@ export function codeLink(code, deviceId) {
 export function readLink(hash = location.hash) {
   let raw = hash.replace(/^#/, "");
   if (!raw) return { code: "", deviceId: "" };
-  if (!raw.includes("=")) {
+  // Not just any "=": a code can carry its own at the end, as padding
+  const isLink = () => /(^|&)[cw]=/.test(raw);
+  if (!isLink()) {
     // A bare code, or a link whose "=" and "&" a messaging app wrote as %3D and %26
     try {
       raw = decodeURIComponent(raw);
     } catch {
       // A stray "%": not a code, and the page says so
     }
-    if (!raw.includes("=")) return { code: raw, deviceId: "" };
+    if (!isLink()) return { code: raw, deviceId: "" };
   }
   const params = new URLSearchParams(raw);
   return { code: params.get("c") || "", deviceId: params.get("w") || "" };
