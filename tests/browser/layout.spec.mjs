@@ -151,7 +151,7 @@ for (const [way, size, left] of [["upright", { width: 393, height: 852 }, 500], 
     await still(page);
     const list = await page.locator("#picker-groups").boundingBox();
     expect(list.y + list.height).toBeLessThanOrEqual(left + 1);
-    expect(list.height).toBeGreaterThan(40);
+    expect(list.height).toBeGreaterThan(100);
   });
 }
 

@@ -2,6 +2,8 @@
 import "./i18n.js";
 
 const base = new URL("../", import.meta.url);
+// Every script the page needs is here and read (_includes/load-failed.html)
+window.pageStarted = true;
 
 // Launch notes and other dated notices show until the end of their data-until day, then stay hidden for good.
 // To end one sooner or later, change its date; to remove it, delete the element.

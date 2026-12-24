@@ -1072,4 +1072,5 @@ button.link:hover { color: #fff; }
   .picker-tabs[hidden] ~ #picker-search { grid-column: 1 / -1; }
   /* The tabs and the search box side by side, what shows beside the value under them */
   .show-switch, .show-note { order: 1; }
+  .picker.tight :is(.picker-top, .show-switch, .show-note) { display: none; }
 }

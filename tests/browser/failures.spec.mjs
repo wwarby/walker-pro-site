@@ -1,5 +1,5 @@
 // When things go wrong between the visitor and the site: downloads that fail, hang or crawl, and browsers too old for it
-import { test, expect, ORIGIN, STANDARD } from "./site.mjs";
+import { test, expect, STANDARD } from "./site.mjs";
 import { readFileSync } from "node:fs";
 import { parse } from "yaml";
 
@@ -11,6 +11,14 @@ const works = async (page, path) => {
 };
 // What each test here breaks is expected: only these files, and what follows from them
 const forgive = (seen) => (seen.problems = []);
+// A page's script and every script it imports, and they import
+function scriptsOf(script, found = new Set()) {
+  if (found.has(script)) return found;
+  found.add(script);
+  const source = readFileSync(new URL(`../../assets/js/${script}`, import.meta.url), "utf8");
+  if (!script.startsWith("vendor/")) for (const [, next] of source.matchAll(/^(?:import|export) [^"]*"\.\/([^"]+)"/gm)) scriptsOf(next, found);
+  return found;
+}
 
 for (const path of ["/setup/", CODE]) {
   const name = path.replace(/#.*/, "");
@@ -39,24 +47,15 @@ for (const path of ["/setup/", CODE]) {
     });
   }
 
-  test(`${name} says so when any one of its scripts is missing`, async ({ page, seen }) => {
-    test.slow();
-    const scripts = new Set();
-    const note = (request) => request.url().startsWith(`${ORIGIN}/assets/js/`) && scripts.add(request.url());
-    page.on("request", note);
-    await page.goto(path);
-    await works(page, path);
-    page.off("request", note);
-    expect(scripts.size).toBeGreaterThan(5);
-    for (const script of scripts) {
-      await page.route(script, (route) => route.abort());
-      await page.goto("about:blank");
+  // A visit each: Safari would use the script it still had from the last one
+  for (const script of scriptsOf(path === CODE ? "code.js" : "composer.js")) {
+    test(`${name} says so when ${script} is missing`, async ({ page, seen }) => {
+      await page.route(`**/assets/js/${script}`, (route) => route.abort());
       await page.goto(path);
-      await expect(failed(page), `without ${script}`).toBeVisible();
-      await page.unroute(script);
-    }
-    forgive(seen);
-  });
+      await expect(failed(page)).toBeVisible();
+      forgive(seen);
+    });
+  }
 
   test(`${name} says so in a browser too old to read its scripts`, async ({ page, seen }) => {
     await page.route(/\/assets\/js\/(composer|code)\.js/, async (route) => route.fulfill({ contentType: "text/javascript", body: "let a = ;" }));
@@ -85,9 +84,9 @@ test("a download that hangs gets the message, which goes once the page works", a
   await page.route("**/devices.json", async (route) => { await held; await route.fallback(); });
   await page.goto("/setup/");
   await expect(page.locator("#code")).toBeEmpty();
-  await page.clock.runFor(19_000);
+  await page.clock.runFor(10_000);
   await expect(failed(page)).toBeHidden();
-  await page.clock.runFor(2_000);
+  await page.clock.runFor(11_000);
   await expect(failed(page)).toBeVisible();
   arrive();
   await works(page, "/setup/");

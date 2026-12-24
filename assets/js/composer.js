@@ -383,6 +383,8 @@ function placePicker() {
     const left = document.documentElement.dir === "rtl" ? 0 : r.left - 8;
     const right = document.documentElement.dir === "rtl" ? r.right + 8 : document.documentElement.clientWidth;
     const seen = inView();
+    // With the keyboard up there's only room for the search box and what it finds
+    picker.classList.toggle("tight", seen.bottom - seen.top < 260);
     Object.assign(s, { top: `${seen.top}px`, left: `${left}px`, width: `${right - left}px`, height: `${seen.bottom - seen.top}px` });
   } else {
     const seen = inView();
