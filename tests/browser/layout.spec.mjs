@@ -47,6 +47,25 @@ for (const { code: lang } of languages) {
   }
 }
 
+// The list of fields has the longest names in the smallest space. The lowest heights are a phone on its side with its keyboard up
+const SIDEWAYS = [[568, 320], [568, 200], [640, 360], [640, 190], [667, 375], [667, 200], [740, 360], [852, 393], [852, 190], [932, 430], [932, 220], [956, 440]];
+for (const { code: lang } of languages) {
+  test(`${lang}: the list of fields fits every screen, and a phone on its side @screens`, async ({ page }) => {
+    test.setTimeout(120_000);
+    await open(page, `${home(lang)}/setup/`);
+    await page.locator('.map-button[data-target="s3"], .slot-button[data-target="s3"]').filter({ visible: true }).first().click();
+    const broken = [];
+    for (const [width, height] of [...WIDTHS.map((w) => [w, 900]), ...SIDEWAYS]) {
+      await page.setViewportSize({ width, height });
+      await settle(page);
+      await still(page);
+      broken.push(...(await looksBroken(page)).map((problem) => `${width}x${height}: ${problem}`));
+    }
+    await expect(page.locator("#picker")).toBeVisible();
+    expect(broken).toEqual([]);
+  });
+}
+
 // Whole screens, height too: phones both ways up, folding phones, tablets, laptops, split windows, big monitors
 const DEVICES = {
   "iPhone SE (1st)": [320, 568], "iPhone SE": [375, 667], "Galaxy S": [360, 780], "iPhone 15": [393, 852], "iPhone 17 Pro Max": [440, 956],
@@ -155,7 +174,13 @@ for (const [way, size, left] of [["upright", { width: 393, height: 852 }, 500], 
       expect(picker.y).toBeGreaterThanOrEqual(pushed - 1);
       expect(list.y + list.height).toBeLessThanOrEqual(pushed + left + 1);
       expect(list.height).toBeGreaterThan(100);
+      const close = await page.locator("#picker-close").boundingBox();
+      expect(close.y).toBeGreaterThanOrEqual(pushed);
+      expect(close.y + close.height).toBeLessThanOrEqual(list.y);
     }
+    await page.locator("#picker-search").fill("zzzz");
+    await page.locator("#picker-close").click();
+    await expect(page.locator("#picker")).toBeHidden();
   });
 }
 

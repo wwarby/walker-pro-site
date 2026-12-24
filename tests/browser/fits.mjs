@@ -7,6 +7,12 @@ export const looksBroken = (page) => page.evaluate(() => {
   if (root.scrollWidth > wide) problems.push(`the page scrolls sideways: ${root.scrollWidth} in ${wide}`);
   const row = document.querySelector(".site-header .wrap");
   if (row.scrollWidth > row.clientWidth) problems.push(`the header overflows: ${row.scrollWidth} in ${row.clientWidth}`);
+  // A list that scrolls down shouldn't slide sideways as well: something in it is too wide
+  for (const el of document.querySelectorAll("body *")) {
+    if (el.scrollWidth <= el.clientWidth + 1 || !el.checkVisibility({ visibilityProperty: true })) continue;
+    const s = getComputedStyle(el);
+    if (/auto|scroll/.test(s.overflowX) && /auto|scroll/.test(s.overflowY) && el.scrollHeight > el.clientHeight + 1) problems.push(`slides sideways, ${el.scrollWidth} in ${el.clientWidth}: ${name(el)}`);
+  }
   // Inside something that scrolls, being out of its frame is how scrolling works
   const scrolls = (el) => {
     for (let up = el.parentElement; up && up !== document.body; up = up.parentElement) {

@@ -42,7 +42,7 @@ test.beforeAll(async () => {
   });
   await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
   origin = `http://localhost:${server.address().port}`;
-  browser = await chromium.launch();
+  browser = await chromium.launch(process.env.PW_CHROMIUM ? { executablePath: process.env.PW_CHROMIUM } : {});
 });
 test.afterAll(async () => {
   await browser?.close();
