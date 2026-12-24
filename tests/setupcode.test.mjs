@@ -93,8 +93,7 @@ test("codes from before line icons show none, and a choice survives a round trip
 test("what was remembered from an earlier visit is kept, less anything a code can't carry", () => {
   for (const { name, code } of codes.accepted) {
     const settings = decode(code, setupKeys);
-    const kept = usable(settings, setupKeys);
-    assert.deepEqual(decode(encode({ ...settings, ...kept }, setupKeys), setupKeys), settings, name);
+    assert.deepEqual(decode(encode(usable(settings, setupKeys), setupKeys), setupKeys), settings, name);
   }
   for (const wrong of [null, undefined, "text", [], {}]) assert.deepEqual(usable(wrong, setupKeys), {});
   for (const { property, type } of setupKeys) {
