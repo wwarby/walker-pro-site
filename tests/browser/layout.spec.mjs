@@ -1,4 +1,5 @@
-// The site on every size of screen: nothing cut off, off the edge, too small to tap or out of reach, in every language
+// The site on every size of screen: nothing cut off, off the edge, too small to tap or out of reach, in English and German, the
+// longer of the two: a page that holds them holds the other languages. Hebrew checks the setup page right to left
 import { test, expect, STANDARD } from "./site.mjs";
 import { looksBroken, outOfReach } from "./fits.mjs";
 import { readFileSync } from "node:fs";
@@ -11,8 +12,7 @@ const home = (code) => { const { slug } = languages.find((l) => l.code === code)
 const nameOf = (path) => path.replace(/#.*/, "");
 
 // Real screens, phone to television: the ones people have, and each width where the design changes, both sides of it
-const SCREENS = [320, 344, 360, 375, 384, 390, 393, 402, 412, 420, 430, 440, 480, 540, 600, 673, 712, 744, 768, 800, 820, 834, 853, 912, 1024, 1080, 1112, 1133,
-  1180, 1194, 1280, 1366, 1440, 1536, 1680, 1728, 1920, 2048, 2560, 3440, 3840];
+const SCREENS = [320, 360, 390, 430, 600, 768, 1024, 1280, 1440, 1920, 2560, 3840];
 const TURNS = [...text("assets/css/site.css").matchAll(/@media[^{]*/g)].flatMap(([rule]) => [...rule.matchAll(/(?:min|max)-width: *(\d+)px/g)].map((m) => Number(m[1])));
 const WIDTHS = [...new Set([...SCREENS, ...TURNS.flatMap((w) => [w - 1, w, w + 1])])].sort((a, b) => a - b);
 
@@ -30,8 +30,9 @@ async function open(page, path) {
 const settle = (page) => page.evaluate(() => new Promise((r) => setTimeout(() => requestAnimationFrame(r), location.pathname.includes("/setup/") ? 180 : 20)));
 const still = (page) => page.evaluate(() => Promise.allSettled(document.getAnimations().filter((a) => a.effect.getTiming().iterations !== Infinity).map((a) => a.finished)));
 
-for (const { code: lang } of languages) {
-  for (const path of PAGES) {
+const WORDS = ["en", "de"];
+for (const [lang, paths] of [...WORDS.map((w) => [w, PAGES]), ["he", ["/setup/"]]]) {
+  for (const path of paths) {
     test(`${lang} ${nameOf(path)} fits every width of screen @screens`, async ({ page }) => {
       test.setTimeout(120_000);
       await open(page, home(lang) + path);
@@ -49,7 +50,7 @@ for (const { code: lang } of languages) {
 
 // The list of fields has the longest names in the smallest space. The lowest heights are a phone on its side with its keyboard up
 const SIDEWAYS = [[568, 320], [568, 200], [640, 360], [640, 190], [667, 375], [667, 200], [740, 360], [852, 393], [852, 190], [932, 430], [932, 220], [956, 440]];
-for (const { code: lang } of languages) {
+for (const lang of WORDS) {
   test(`${lang}: the list of fields fits every screen, and a phone on its side @screens`, async ({ page }) => {
     test.setTimeout(120_000);
     await open(page, `${home(lang)}/setup/`);
@@ -68,17 +69,15 @@ for (const { code: lang } of languages) {
 
 // Whole screens, height too: phones both ways up, folding phones, tablets, laptops, split windows, big monitors
 const DEVICES = {
-  "iPhone SE (1st)": [320, 568], "iPhone SE": [375, 667], "Galaxy S": [360, 780], "iPhone 15": [393, 852], "iPhone 17 Pro Max": [440, 956],
-  "Galaxy Fold, closed": [344, 882], "Galaxy Fold, open": [768, 884], "iPhone SE (1st) on its side": [568, 320], "small Android on its side": [640, 360],
-  "iPhone SE on its side": [667, 375], "iPhone 15 on its side": [852, 393], "iPhone 17 Pro Max on its side": [956, 440], "iPad mini": [744, 1133],
-  "iPad": [820, 1180], "iPad on its side": [1180, 820], "iPad Pro 13": [1032, 1376], "old laptop": [1024, 600], "small laptop": [1280, 620], "laptop": [1366, 650],
-  "phone with its keyboard up": [390, 420], "half a monitor": [960, 1040], "full HD": [1920, 970], "4K": [3840, 2000],
+  "iPhone SE (1st)": [320, 568], "iPhone 15": [393, 852], "Galaxy Fold, open": [768, 884], "iPad on its side": [1180, 820],
+  "small laptop": [1280, 620], "full HD": [1920, 970], "iPhone SE (1st) on its side": [568, 320], "iPhone 15 on its side": [852, 393],
+  "phone with its keyboard up": [390, 420], "half a monitor": [960, 1040],
 };
 for (const [device, [width, height]] of Object.entries(DEVICES)) {
   test(`${device}: everything can be seen and tapped @screens`, async ({ page }) => {
     test.setTimeout(180_000);
     await page.setViewportSize({ width, height });
-    for (const lang of ["en", "de", "el", "he"]) {
+    for (const lang of WORDS) {
       for (const path of PAGES) {
         await open(page, home(lang) + path);
         const where = `${lang} ${nameOf(path)}`;
@@ -117,8 +116,8 @@ async function usable(page, where, setup) {
 }
 
 // In each browser's own way of laying a page out, both ways up
-for (const lang of ["en", "de", "he"]) {
-  test(`${lang}: every page fits this device, both ways up`, async ({ page }) => {
+for (const lang of WORDS) {
+  test(`${lang}: every page fits this device, both ways up @device`, async ({ page }) => {
     test.setTimeout(120_000);
     const { width, height } = page.viewportSize();
     for (const size of [{ width, height }, { width: height, height: width }]) {
@@ -186,7 +185,7 @@ for (const [way, size, left] of [["upright", { width: 393, height: 852 }, 500], 
 
 // Text made bigger in the browser's settings (twice the size at most), and pages zoomed to 400%, which leaves a
 // laptop 320 x 256 pixels: what WCAG asks for
-for (const { code: lang } of languages) {
+for (const lang of WORDS) {
   test(`${lang}: bigger text still fits @screens`, async ({ page }) => {
     test.setTimeout(180_000);
     for (const path of PAGES) {

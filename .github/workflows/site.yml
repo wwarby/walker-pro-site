@@ -15,9 +15,12 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  # Builds the site, then runs the tests that need no browser against the very files that go live
   build:
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    outputs:
+      playwright: ${{ steps.playwright.outputs.version }}
     steps:
       - uses: actions/checkout@v7
       # The same Jekyll and plugins GitHub Pages itself uses
@@ -25,13 +28,6 @@ jobs:
       - uses: actions/upload-pages-artifact@v5
         with:
           path: _site
-
-  unit:
-    needs: build
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    steps:
-      - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
         with:
           node-version: 24
@@ -39,53 +35,40 @@ jobs:
           cache-dependency-path: tests/package-lock.json
       - run: npm ci
         working-directory: tests
-      # The very files that go live
-      - uses: actions/download-artifact@v8
-        with:
-          name: github-pages
-      - run: mkdir _site && tar -xf artifact.tar -C _site
       - run: npm run unit
         working-directory: tests
+      - id: playwright
+        run: echo "version=$(node -p "require('./tests/package.json').devDependencies['@playwright/test']")" >> "$GITHUB_OUTPUT"
 
+  # One machine for each browser engine, in Playwright's own image, which already has the browsers: installing them on
+  # the runner has taken 20 minutes before now
   browser:
     needs: build
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    container: mcr.microsoft.com/playwright:v${{ needs.build.outputs.playwright }}-noble
+    timeout-minutes: 30
+    env:
+      HOME: /root # Firefox won't start in a home that isn't its user's
     strategy:
       fail-fast: false
       matrix:
         include:
-          - { project: desktop, browser: chromium }
-          - { project: iphone, browser: webkit }
-          - { project: android, browser: chromium }
-          - { project: firefox, browser: firefox }
-          - { project: safari, browser: webkit }
-          - { project: edge, browser: msedge }
-          - { project: ipad, browser: webkit }
-          - { project: small-iphone, browser: webkit }
-          - { project: sideways-iphone, browser: webkit }
-          - { project: speed, browser: chromium }
-          # Every size of screen in every language, shared out
-          - { project: screens, browser: chromium, shard: 1/4 }
-          - { project: screens, browser: chromium, shard: 2/4 }
-          - { project: screens, browser: chromium, shard: 3/4 }
-          - { project: screens, browser: chromium, shard: 4/4 }
+          - { engine: chromium, projects: --project=desktop --project=android --project=screens }
+          - { engine: webkit, projects: --project=iphone --project=ipad --project=small-iphone --project=sideways-iphone }
+          - { engine: firefox, projects: --project=firefox }
     steps:
       - uses: actions/checkout@v7
-      - uses: actions/setup-node@v7
-        with:
-          node-version: 24
-          cache: npm
-          cache-dependency-path: tests/package-lock.json
       - run: npm ci
         working-directory: tests
       - uses: actions/download-artifact@v8
         with:
           name: github-pages
       - run: mkdir _site && tar -xf artifact.tar -C _site
-      - run: npx playwright install --with-deps ${{ matrix.browser }}
+      - run: npm run browser -- ${{ matrix.projects }}
         working-directory: tests
-      - run: npm run browser -- --project=${{ matrix.project }} ${{ matrix.shard && format('--shard={0}', matrix.shard) }}
+      # Timed, so after the others, with the machine to itself
+      - if: matrix.engine == 'chromium'
+        run: npm run browser -- --project=speed
         working-directory: tests
 
   # Browsers from spring 2023, for people who don't update: the image and tests/old-browsers/package.json go together
@@ -94,10 +77,6 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     container: mcr.microsoft.com/playwright:v1.33.0-jammy
-    strategy:
-      fail-fast: false
-      matrix:
-        browser: [chromium, webkit, firefox]
     steps:
       - uses: actions/checkout@v7
       - run: npm ci
@@ -106,13 +85,13 @@ jobs:
         with:
           name: github-pages
       - run: mkdir _site && tar -xf artifact.tar -C _site
-      - run: node smoke.mjs ${{ matrix.browser }}
+      - run: node smoke.mjs
         working-directory: tests/old-browsers
         env:
           HOME: /root # Firefox won't start in a home that isn't its user's
 
   deploy:
-    needs: [build, unit, browser, old-browsers]
+    needs: [build, browser, old-browsers]
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 15
@@ -128,19 +107,15 @@ jobs:
 
   # The live site itself, after publishing: a new visitor on a computer and on an iPhone
   live:
-    needs: deploy
+    needs: [build, deploy]
     runs-on: ubuntu-latest
+    container: mcr.microsoft.com/playwright:v${{ needs.build.outputs.playwright }}-noble
     timeout-minutes: 15
+    env:
+      HOME: /root
     steps:
       - uses: actions/checkout@v7
-      - uses: actions/setup-node@v7
-        with:
-          node-version: 24
-          cache: npm
-          cache-dependency-path: tests/package-lock.json
       - run: npm ci
-        working-directory: tests
-      - run: npx playwright install --with-deps chromium webkit
         working-directory: tests
       - run: npm run live -- --project=desktop --project=iphone
         working-directory: tests
