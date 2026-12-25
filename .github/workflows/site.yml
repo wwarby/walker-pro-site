@@ -1,27 +1,21 @@
-# Tests every change to the site in real browsers, and puts it live only if they all pass. The setup page is the only
-# way to set up the watch app, so nothing reaches walker-pro.wwarby.com untested: GitHub Pages deploys from this
-# workflow (repository Settings > Pages > Source: GitHub Actions), never straight from the branch.
-name: Test and deploy
+# Releases the site: builds it, runs every test against that build, and publishes it only if they all pass. Started by
+# hand (see README, Releasing), never by a push or a merge. Repository Settings > Pages > Source must stay "GitHub
+# Actions", or every push to main would put walker-pro.wwarby.com live untested.
+name: Release
 
 on:
-  push:
-    branches: [main]
-  pull_request:
   workflow_dispatch:
-  schedule:
-    - cron: "17 5 * * *" # the live site, once a day: certificates, DNS and hosting can break without a deploy
 
 permissions:
   contents: read
 
-# One deploy at a time, the newest last. The morning check has its own group, so it never displaces a waiting deploy
+# One release at a time, and a newer one never cuts a publish short
 concurrency:
-  group: site-${{ github.event_name == 'schedule' && 'morning' || github.ref }}
-  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+  group: release
+  cancel-in-progress: false
 
 jobs:
   build:
-    if: github.event_name != 'schedule'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -119,7 +113,7 @@ jobs:
 
   deploy:
     needs: [build, unit, browser, old-browsers]
-    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && github.event_name != 'schedule'
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
@@ -132,10 +126,9 @@ jobs:
       - uses: actions/deploy-pages@v5
         id: deploy
 
-  # The live site itself, after each deploy and once a day: a new visitor on a computer and on an iPhone
+  # The live site itself, after publishing: a new visitor on a computer and on an iPhone
   live:
     needs: deploy
-    if: always() && (needs.deploy.result == 'success' || github.event_name == 'schedule')
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:

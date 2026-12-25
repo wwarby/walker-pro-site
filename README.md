@@ -3,8 +3,8 @@
 The website for [Walker Pro](https://walker-pro.wwarby.com), a Garmin Connect IQ data field for walkers, hikers and
 climbers, with the setup page that turns a screen design into a setup code for the app's settings.
 
-A plain Jekyll site on GitHub Pages. Every push to `main` is built and tested in real browsers, and goes live only if every
-test passes (see Tests). Pages, styles and scripts are plain HTML, CSS and JavaScript modules; Jekyll only builds one copy of each page per language.
+A plain Jekyll site on GitHub Pages. Pushing or merging to `main` publishes nothing: the site changes only when it is
+released (see Releasing), and only if every test passes. Pages, styles and scripts are plain HTML, CSS and JavaScript modules; Jekyll only builds one copy of each page per language.
 
 | Path | What |
 | --- | --- |
@@ -30,13 +30,24 @@ test passes (see Tests). Pages, styles and scripts are plain HTML, CSS and JavaS
 | `assets/img/favicon*`, `favicon.ico` | Favicons with rounded corners, built from `assets/img/icon.svg` by `python3 scripts/favicons.py` (needs Chrome and Pillow); never edit them by hand |
 | `assets/fonts/` | Plus Jakarta Sans (variable, Latin and Latin Extended), self-hosted, SIL Open Font License |
 
+## Releasing
+
+Once what should go live is on `main`, start the release, by hand:
+
+```
+gh api -X POST repos/wwarby/walker-pro-site/actions/workflows/site.yml/dispatches -f ref=main
+```
+
+or on GitHub, Actions > Release > Run workflow. `.github/workflows/site.yml` builds the site, runs every test below
+against that very build, publishes it only if all of them pass, then goes through the live site as a new visitor would.
+GitHub emails the repo's owner if it fails. GitHub Pages must stay on "Source: GitHub Actions": the old "deploy from a
+branch" would put every push live untested.
+
 ## Tests
 
-The watch app can only be set up here, so a fault on this site breaks an app people paid for. `.github/workflows/site.yml` runs on every
-push and pull request: it builds the site, runs everything below against that very build, and on `main` deploys that
-build only if all of it passed. Then it goes through the live site as a new visitor would, which it also does every
-morning. GitHub emails the repo's owner when either fails. GitHub Pages must stay on "Source: GitHub
-Actions": the old "deploy from a branch" puts untested changes live.
+The watch app can only be set up here, so a fault on this site breaks an app people paid for. Run `scripts/test.sh`
+before every push, and push only when it passes. Nothing on GitHub runs on a push, a merge or a timer; the tests run
+there only as part of a release.
 
 On this computer (`npm ci` and the browsers are fetched the first time):
 
